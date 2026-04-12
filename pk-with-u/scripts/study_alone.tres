@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_wvwm1")
+card_name = "study alone"
+cost = 1
 metadata/_custom_type_script = "uid://ci8omgctsgi3l"
