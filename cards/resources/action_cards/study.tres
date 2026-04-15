@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://ck8kvlag2tfek"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_mx2ye"]
+
+[resource]
+script = ExtResource("1_mx2ye")
+card_name = "自学"
+card_effect = "知识加1，本回合自学费用变为2"
+card_cost = 1
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

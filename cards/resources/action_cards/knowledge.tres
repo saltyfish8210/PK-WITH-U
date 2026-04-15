@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://elrjj8x4usg3"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_cgbik"]
+
+[resource]
+script = ExtResource("1_cgbik")
+card_name = "知识"
+card_effect = "弃2张牌，下回合加1费"
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

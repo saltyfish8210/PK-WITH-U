@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://7fcd4mhesphq"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_6qjv6"]
+
+[resource]
+script = ExtResource("1_6qjv6")
+card_name = "快乐"
+card_effect = "抽2张牌"
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

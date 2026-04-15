@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b648o8hqn8wdd"]
+
+[ext_resource type="Script" uid="uid://8ukmk3500m0r" path="res://cards/layouts/pkucard_back_layout.gd" id="1_1m1qx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0a68r"]
+bg_color = Color(0, 0.72156864, 0.3019608, 0.4862745)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.06594133, 0.29034972, 1.4439226e-07, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 16
+
+[node name="CardLayout" type="SubViewportContainer" unique_id=110855414]
+offset_right = 80.0
+offset_bottom = 112.0
+script = ExtResource("1_1m1qx")
+metadata/is_layout = true
+metadata/layout_id = "pkucard_back"
+metadata/tags = []
+metadata/_custom_type_script = "uid://dm115oleoggyt"
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1337548610]
+handle_input_locally = false
+size = Vector2i(80, 112)
+render_target_update_mode = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="SubViewport" unique_id=723130572]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0a68r")
+
+[node name="Label" type="Label" parent="SubViewport" unique_id=429537409]
+offset_left = 2.0
+offset_top = 44.0
+offset_right = 78.0
+offset_bottom = 67.0
+text = "PKU Back"
+horizontal_alignment = 1
