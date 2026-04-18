@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="MyCardResource" format=3 uid="uid://b5a7givq1v2s0"]
-
-[ext_resource type="Script" uid="uid://ci8omgctsgi3l" path="res://scripts/card_resource.gd" id="1_wvwm1"]
-
-[resource]
-script = ExtResource("1_wvwm1")
-card_name = "study alone"
-cost = 1
-metadata/_custom_type_script = "uid://ci8omgctsgi3l"
