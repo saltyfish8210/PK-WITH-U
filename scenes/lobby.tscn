@@ -1,0 +1,274 @@
+[gd_scene format=3 uid="uid://27vrxpafci8i"]
+
+[ext_resource type="Theme" uid="uid://di0p2ll65b4pb" path="res://PKUTheme.tres" id="1_o1atq"]
+[ext_resource type="Script" uid="uid://mvdevs7c8ejl" path="res://scripts/lobby.gd" id="1_q60fs"]
+[ext_resource type="FontFile" uid="uid://cwigvea5f0e5h" path="res://assets/fonts/LxgwWenkai/LXGWWenKaiMono-Regular.ttf" id="3_nqcc7"]
+[ext_resource type="FontFile" uid="uid://nl440psxhkw2" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Medium.ttf" id="3_q60fs"]
+[ext_resource type="Texture2D" uid="uid://bum5s4gpnwfay" path="res://assets/img/widget/check_mark.png" id="4_apkv3"]
+[ext_resource type="FontFile" uid="uid://cdj8ulmslfacw" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf" id="4_pc087"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1atq"]
+bg_color = Color(0.8696655, 0.45889962, 0.48651516, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Lobby" type="Control" unique_id=1343292930]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q60fs")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1667910300]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1682976224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1966543193]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=255938322]
+layout_mode = 2
+theme = ExtResource("1_o1atq")
+theme_override_colors/font_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+theme_override_colors/font_shadow_color = Color(0.8509804, 0.53333336, 0.87058824, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/shadow_outline_size = 3
+theme_override_font_sizes/font_size = 60
+text = "联机大厅"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=413317897]
+layout_mode = 2
+theme = ExtResource("1_o1atq")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1688992382]
+layout_mode = 2
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=805071213]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="PlayerSlotsContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=309628404]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 32
+columns = 2
+
+[node name="PlayerSlot1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer" unique_id=1779898900]
+custom_minimum_size = Vector2(300, 160)
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot1" unique_id=430296317]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_o1atq")
+theme_override_fonts/font = ExtResource("3_nqcc7")
+text = "Player1"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusBox" type="Panel" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot1" unique_id=341844749]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_o1atq")
+
+[node name="StatusIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot1/StatusBox" unique_id=276951357]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_apkv3")
+
+[node name="PlayerSlot2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer" unique_id=1934092956]
+custom_minimum_size = Vector2(300, 160)
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot2" unique_id=1648597196]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_o1atq")
+theme_override_fonts/font = ExtResource("3_nqcc7")
+text = "Player2"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusBox" type="Panel" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot2" unique_id=1145562828]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_o1atq")
+
+[node name="StatusIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot2/StatusBox" unique_id=1694455267]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_apkv3")
+
+[node name="PlayerSlot3" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer" unique_id=1792810951]
+custom_minimum_size = Vector2(300, 160)
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot3" unique_id=821239017]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_o1atq")
+theme_override_fonts/font = ExtResource("3_nqcc7")
+text = "Player3"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusBox" type="Panel" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot3" unique_id=1340149577]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_o1atq")
+
+[node name="StatusIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot3/StatusBox" unique_id=131801484]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_apkv3")
+
+[node name="PlayerSlot4" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer" unique_id=1791525702]
+custom_minimum_size = Vector2(300, 160)
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot4" unique_id=282551472]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_o1atq")
+theme_override_fonts/font = ExtResource("3_nqcc7")
+text = "Player4"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusBox" type="Panel" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot4" unique_id=377633742]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_o1atq")
+
+[node name="StatusIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot4/StatusBox" unique_id=2086223625]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_apkv3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1124549473]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=314830870]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="LogRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=195254953]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+theme = ExtResource("1_o1atq")
+theme_override_colors/default_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+theme_override_fonts/normal_font = ExtResource("4_pc087")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+text = "Player1 加入了游戏
+Player2 加入了游戏
+Player1 准备
+Player2 准备
+游戏准备就绪（10秒）
+Player2 离开了游戏
+游戏准备取消
+Player3 加入了游戏
+Player3 准备
+Player1 取消准备
+Player1 准备
+游戏准备就绪（10秒）"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1370904274]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PrepareButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=980995522]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+theme = ExtResource("1_o1atq")
+theme_override_font_sizes/font_size = 20
+text = "PREPARE"
+
+[node name="LeaveButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1165675552]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme = ExtResource("1_o1atq")
+theme_override_font_sizes/font_size = 20
+text = "LEAVE"
+
+[node name="FootLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2032415890]
+layout_mode = 2
+theme = ExtResource("1_o1atq")
+theme_override_colors/font_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+theme_override_fonts/font = ExtResource("3_q60fs")
+theme_override_font_sizes/font_size = 16
+text = "小提示: 使用共同学习可以让多个玩家收益"
+
+[node name="Timer" type="Timer" parent="." unique_id=1012009922]

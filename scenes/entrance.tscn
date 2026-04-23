@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://qqr31gwogfkg"]
+
+[ext_resource type="Theme" uid="uid://di0p2ll65b4pb" path="res://PKUTheme.tres" id="1_ekxnf"]
+[ext_resource type="Script" uid="uid://c8svfk4ye3b81" path="res://scripts/entrance.gd" id="2_bqqt6"]
+[ext_resource type="FontFile" uid="uid://cwigvea5f0e5h" path="res://assets/fonts/LxgwWenkai/LXGWWenKaiMono-Regular.ttf" id="3_gm1gp"]
+[ext_resource type="FontFile" uid="uid://nl440psxhkw2" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Medium.ttf" id="3_j8c1m"]
+[ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="4_aidi3"]
+[ext_resource type="FontFile" uid="uid://cdj8ulmslfacw" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf" id="6_iyrkg"]
+
+[node name="Entrance" type="Control" unique_id=423708459 node_paths=PackedStringArray("name_input", "join_btn", "cancel_btn", "status_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_ekxnf")
+script = ExtResource("2_bqqt6")
+name_input = NodePath("MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer/NameInput")
+join_btn = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/JoinServerBtn")
+cancel_btn = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/CancelJoinServerBtn")
+status_label = NodePath("MarginContainer/VBoxContainer/VBoxContainer/StatusLabel")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1917749035]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.85098, 0.85098, 0.85098, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1441545511]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=14009776]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1411069116]
+layout_mode = 2
+theme = ExtResource("1_ekxnf")
+theme_override_colors/font_shadow_color = Color(0.85098, 0.533333, 0.870588, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/shadow_outline_size = 3
+theme_override_font_sizes/font_size = 120
+text = "PK with U!"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=213132821]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=952604689]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=571327591]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer" unique_id=616573591]
+layout_mode = 2
+text = "Player Name"
+
+[node name="NameInput" type="LineEdit" parent="MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1133103429]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gm1gp")
+placeholder_text = "John Wick..."
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=993104545]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="JoinServerBtn" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1578143404]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_j8c1m")
+text = "加入服务器"
+
+[node name="CancelJoinServerBtn" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=366727950]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_aidi3")
+text = "取消"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=144841170]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Loading..."
+
+[node name="CreateServerBtn" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=769119734]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 20
+text = "Create Server (debug only)"
+
+[node name="FooterLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1258423172]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_fonts/font = ExtResource("6_iyrkg")
+theme_override_font_sizes/font_size = 20
+text = "PK-WITH-U  我能玩完全部的游戏吗？"
+horizontal_alignment = 1
+
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer/NameInput" to="." method="_on_name_input_text_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/JoinServerBtn" to="." method="_on_join_server_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/CancelJoinServerBtn" to="." method="_on_cancel_join_server_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/CreateServerBtn" to="." method="_on_create_server_btn_pressed"]
