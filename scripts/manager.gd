@@ -122,8 +122,10 @@ func _mtp_server_connect_signals() -> void:
 	multiplayer.peer_disconnected.connect(_on_server_peer_disconnected)
 	
 func _mtp_server_disconnect_signals() -> void:
-	multiplayer.peer_connected.disconnect(_on_server_peer_connected)
-	multiplayer.peer_disconnected.disconnect(_on_server_peer_disconnected)
+	if multiplayer.peer_connected.is_connected(_on_server_peer_connected):
+		multiplayer.peer_connected.disconnect(_on_server_peer_connected)
+	if multiplayer.peer_disconnected.is_connected(_on_server_peer_disconnected):
+		multiplayer.peer_disconnected.disconnect(_on_server_peer_disconnected)
 
 func _mtp_client_connect_signals() -> void:
 	_mtp_client_disconnect_signals() # clear cache
@@ -134,11 +136,16 @@ func _mtp_client_connect_signals() -> void:
 	multiplayer.peer_disconnected.connect(_on_client_peer_disconnected)
 	
 func _mtp_client_disconnect_signals() -> void:
-	multiplayer.connected_to_server.disconnect(_on_client_self_connected)
-	multiplayer.connection_failed.disconnect(_on_client_self_connection_failed)
-	multiplayer.server_disconnected.disconnect(_on_client_self_disconnected)
-	multiplayer.peer_connected.disconnect(_on_client_peer_connected)
-	multiplayer.peer_disconnected.disconnect(_on_client_peer_disconnected)
+	if multiplayer.connected_to_server.is_connected(_on_client_self_connected):
+		multiplayer.connected_to_server.disconnect(_on_client_self_connected)
+	if multiplayer.connection_failed.is_connected(_on_client_self_connection_failed):
+		multiplayer.connection_failed.disconnect(_on_client_self_connection_failed)
+	if multiplayer.server_disconnected.is_connected(_on_client_self_disconnected):
+		multiplayer.server_disconnected.disconnect(_on_client_self_disconnected)
+	if multiplayer.peer_connected.is_connected(_on_client_peer_connected):
+		multiplayer.peer_connected.disconnect(_on_client_peer_connected)
+	if multiplayer.peer_disconnected.is_connected(_on_client_peer_disconnected):
+		multiplayer.peer_disconnected.disconnect(_on_client_peer_disconnected)
 
 func _on_server_peer_connected(id: int) -> void:
 	print("[Server] Client connected: %d" % id)
