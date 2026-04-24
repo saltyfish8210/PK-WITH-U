@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="4_aidi3"]
 [ext_resource type="FontFile" uid="uid://cdj8ulmslfacw" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf" id="6_iyrkg"]
 
-[node name="Entrance" type="Control" unique_id=423708459 node_paths=PackedStringArray("name_input", "join_btn", "cancel_btn", "status_label")]
+[node name="Entrance" type="Control" unique_id=423708459 node_paths=PackedStringArray("name_input", "join_button", "cancel_button", "status_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,8 +19,8 @@ size_flags_vertical = 3
 theme = ExtResource("1_ekxnf")
 script = ExtResource("2_bqqt6")
 name_input = NodePath("MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer/NameInput")
-join_btn = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/JoinServerBtn")
-cancel_btn = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/CancelJoinServerBtn")
+join_button = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/JoinServerButton")
+cancel_button = NodePath("MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/CancelJoinButton")
 status_label = NodePath("MarginContainer/VBoxContainer/VBoxContainer/StatusLabel")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1917749035]
@@ -80,13 +80,13 @@ placeholder_text = "John Wick..."
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="JoinServerBtn" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1578143404]
+[node name="JoinServerButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1578143404]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_j8c1m")
 text = "加入服务器"
 
-[node name="CancelJoinServerBtn" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=366727950]
+[node name="CancelJoinButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=366727950]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_aidi3")
 text = "取消"
@@ -96,7 +96,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Loading..."
 
-[node name="CreateServerBtn" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=769119734]
+[node name="CreateServerButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=769119734]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
@@ -112,6 +112,6 @@ text = "PK-WITH-U  我能玩完全部的游戏吗？"
 horizontal_alignment = 1
 
 [connection signal="text_changed" from="MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer/NameInput" to="." method="_on_name_input_text_changed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/JoinServerBtn" to="." method="_on_join_server_btn_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/CancelJoinServerBtn" to="." method="_on_cancel_join_server_btn_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/CreateServerBtn" to="." method="_on_create_server_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/JoinServerButton" to="." method="_on_join_server_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/CancelJoinButton" to="." method="_on_cancel_join_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer/CreateServerButton" to="." method="_on_create_server_button_pressed"]

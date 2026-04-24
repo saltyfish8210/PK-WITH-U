@@ -14,7 +14,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="Lobby" type="Control" unique_id=1343292930]
+[node name="Lobby" type="Control" unique_id=1343292930 node_paths=PackedStringArray("player_slots", "prepare_button", "leave_button", "countdown_timer", "log_text")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q60fs")
+player_slots = [NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot1"), NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot2"), NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot3"), NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PlayerSlotsContainer/PlayerSlot4")]
+prepare_button = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/PrepareButton")
+leave_button = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/LeaveButton")
+countdown_timer = NodePath("CountdownTimer")
+log_text = NodePath("MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/LogRichTextLabel")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1667910300]
 layout_mode = 1
@@ -271,4 +276,8 @@ theme_override_fonts/font = ExtResource("3_q60fs")
 theme_override_font_sizes/font_size = 16
 text = "小提示: 使用共同学习可以让多个玩家收益"
 
-[node name="Timer" type="Timer" parent="." unique_id=1012009922]
+[node name="CountdownTimer" type="Timer" parent="." unique_id=1012009922]
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/PrepareButton" to="." method="_on_prepare_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/LeaveButton" to="." method="_on_leave_button_pressed"]
+[connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]

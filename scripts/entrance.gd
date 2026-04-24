@@ -1,40 +1,40 @@
 extends Control
 
-signal join_server_pressed()
-signal create_server_pressed()
-signal cancel_join_pressed()
+signal join_server()
+signal create_server()
+signal cancel_join()
 
 @export var name_input: LineEdit
-@export var join_btn: Button
-@export var cancel_btn: Button
+@export var join_button: Button
+@export var cancel_button: Button
 @export var status_label: Label
 
-func _ready():
+func _ready() -> void:
 	_on_name_input_text_changed(name_input.text)
-	cancel_btn.hide()
+	cancel_button.hide()
 
-func _on_join_server_btn_pressed():
-	join_server_pressed.emit()
-	disable_join_btn()
-	cancel_btn.show()
-
-func _on_name_input_text_changed(new_text):
-	if len(new_text) > 2:
-		enable_join_btn()
+func _on_name_input_text_changed(new_text: String) -> void:
+	if new_text.length() > 2:
+		enable_join_button()
 	else:
-		disable_join_btn()
+		disable_join_button()
 
-func _on_create_server_btn_pressed():
-	create_server_pressed.emit()
+func _on_join_server_button_pressed() -> void:
+	join_server.emit()
+	disable_join_button()
+	cancel_button.show()
+
+func _on_create_server_button_pressed() -> void:
+	create_server.emit()
+
+func _on_cancel_join_button_pressed() -> void:
+	cancel_join.emit()
 
 func update_status_label(text: String) -> void:
 	status_label.text = text
 
-func enable_join_btn() -> void:
-	join_btn.disabled = false
-	
-func disable_join_btn() -> void:
-	join_btn.disabled = true
+func enable_join_button() -> void:
+	join_button.disabled = false
 
-func _on_cancel_join_server_btn_pressed():
-	cancel_join_pressed.emit()
+func disable_join_button() -> void:
+	join_button.disabled = true
