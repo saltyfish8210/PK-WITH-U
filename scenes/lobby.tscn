@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://mvdevs7c8ejl" path="res://scripts/lobby.gd" id="1_q60fs"]
 [ext_resource type="FontFile" uid="uid://cwigvea5f0e5h" path="res://assets/fonts/LxgwWenkai/LXGWWenKaiMono-Regular.ttf" id="3_nqcc7"]
 [ext_resource type="FontFile" uid="uid://nl440psxhkw2" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Medium.ttf" id="3_q60fs"]
-[ext_resource type="Texture2D" uid="uid://bum5s4gpnwfay" path="res://assets/img/widget/check_mark.png" id="4_apkv3"]
+[ext_resource type="Texture2D" uid="uid://bum5s4gpnwfay" path="res://assets/img/widget/check.png" id="4_apkv3"]
 [ext_resource type="FontFile" uid="uid://cdj8ulmslfacw" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf" id="4_pc087"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1atq"]

@@ -1,13 +1,13 @@
 extends Node
 
-enum UIState { ENTRANCE, LOBBY, GAMEWORLD, BACKEND }
+enum UIState { ENTRANCE, LOBBY, BOARD, BACKEND }
 
 @export var entrance: Control
 @export var lobby: Control
 
 var enet = ENetMultiplayerPeer.new()
 var my_id: int = 0
-var game_world: Node3D
+var game_board: Control
 var state: UIState
 
 func _ready() -> void:
@@ -107,13 +107,12 @@ func create_game_world() -> void:
 		# create card functionality manager (child of world)
 		state = UIState.BACKEND
 	else:
-		# TODO
-		# var game_world_scene = load("res://scenes/game_world.gd")
-		# game_world = game_world_scene.instantiate()
-		# game_world.player_a/b/c/d_id = ...
+		var board_scene = load("res://scenes/board.tscn")
+		game_board = board_scene.instantiate()
+		# game_world.player_a/b/c/d_id = ...3
 		# game_world.player_role = enum {PLAYER.A/B/C/D}
-		# add_child(game_world)
-		state = UIState.GAMEWORLD
+		add_child(game_board)
+		state = UIState.BOARD
 
 #region Multiplayer Signals
 func _mtp_server_connect_signals() -> void:
