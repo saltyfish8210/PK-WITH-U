@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkr514daj1a1k"
-path="res://.godot/imported/ugly_map.png-6168da0092df9e83f873145d15a49b88.ctex"
+uid="uid://clybliitscgda"
+path="res://.godot/imported/cross.png-c5a449f78027964d364352ab2190e9ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/board/ugly_map.png"
-dest_files=["res://.godot/imported/ugly_map.png-6168da0092df9e83f873145d15a49b88.ctex"]
+source_file="res://assets/img/widget/cross.png"
+dest_files=["res://.godot/imported/cross.png-c5a449f78027964d364352ab2190e9ae.ctex"]
 
 [params]
 

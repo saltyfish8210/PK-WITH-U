@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://t5vlxyiuwm6k"]
+
+[ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="1_l64a6"]
+[ext_resource type="Texture2D" uid="uid://c2763rag60x2k" path="res://assets/img/avatar/lazypool.png" id="1_v4bhi"]
+[ext_resource type="Texture2D" uid="uid://c4nonljmglt8r" path="res://assets/img/widget/happiness.png" id="2_rxbpg"]
+[ext_resource type="Texture2D" uid="uid://bct3erwgdtbnb" path="res://assets/img/widget/health.png" id="3_d0d8i"]
+[ext_resource type="Texture2D" uid="uid://cwd526yiscprw" path="res://assets/img/widget/knowledge.png" id="4_v4bhi"]
+
+[node name="Avatar" type="HBoxContainer" unique_id=1568038150]
+offset_right = 94.0
+offset_bottom = 24.0
+
+[node name="AvatarName" type="VBoxContainer" parent="." unique_id=685915579]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="AvatarName" unique_id=589409701]
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("1_v4bhi")
+
+[node name="Name" type="Label" parent="AvatarName" unique_id=1181430911]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_l64a6")
+text = "lazypool"
+
+[node name="Attributes" type="VBoxContainer" parent="." unique_id=1811218752]
+layout_mode = 2
+
+[node name="Happiness" type="HBoxContainer" parent="Attributes" unique_id=1854576702]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Attributes/Happiness" unique_id=889569235]
+layout_mode = 2
+texture = ExtResource("2_rxbpg")
+
+[node name="Num" type="Label" parent="Attributes/Happiness" unique_id=493098237]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "3"
+
+[node name="Health" type="HBoxContainer" parent="Attributes" unique_id=2055070856]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Attributes/Health" unique_id=1101987982]
+layout_mode = 2
+texture = ExtResource("3_d0d8i")
+
+[node name="Num" type="Label" parent="Attributes/Health" unique_id=108802679]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "5"
+
+[node name="Knowledge" type="HBoxContainer" parent="Attributes" unique_id=304180590]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Attributes/Knowledge" unique_id=1609356806]
+layout_mode = 2
+texture = ExtResource("4_v4bhi")
+
+[node name="Num" type="Label" parent="Attributes/Knowledge" unique_id=1735558227]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "3"
