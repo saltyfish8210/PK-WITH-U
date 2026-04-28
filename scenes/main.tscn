@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://5ruqmm3fjsuc"]
 
-[ext_resource type="Script" uid="uid://1ghqi5xuyf81" path="res://scripts/manager.gd" id="1_y3puj"]
-[ext_resource type="PackedScene" uid="uid://qqr31gwogfkg" path="res://scenes/entrance.tscn" id="2_b3vlv"]
-[ext_resource type="PackedScene" uid="uid://27vrxpafci8i" path="res://scenes/lobby.tscn" id="3_u52xp"]
+[ext_resource type="Script" uid="uid://1ghqi5xuyf81" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://qqr31gwogfkg" path="res://scenes/entrance/entrance.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://27vrxpafci8i" path="res://scenes/lobby/lobby.tscn" id="3_tbgi4"]
 
 [node name="Manager" type="Node" unique_id=1304836091 node_paths=PackedStringArray("entrance", "lobby")]
-script = ExtResource("1_y3puj")
+script = ExtResource("1_sugp2")
 entrance = NodePath("Entrance")
 lobby = NodePath("Lobby")
 
-[node name="Entrance" parent="." unique_id=1038494615 instance=ExtResource("2_b3vlv")]
+[node name="Entrance" parent="." unique_id=1038494615 instance=ExtResource("2_jyhfs")]
 
-[node name="Lobby" parent="." unique_id=1343292930 instance=ExtResource("3_u52xp")]
+[node name="Lobby" parent="." unique_id=1343292930 instance=ExtResource("3_tbgi4")]
 
 [connection signal="cancel_join" from="Entrance" to="." method="_on_entrance_cancel_join"]
 [connection signal="create_server" from="Entrance" to="." method="_on_entrance_create_server"]

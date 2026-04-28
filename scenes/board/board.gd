@@ -2,7 +2,7 @@ extends Control
 
 @export var test_card_deck_manager: CardDeckManager
 @export var draw_pile: CardPile
-@export var hand_pile: CardHand
+@export var hand_pile: PKUCardHand
 @export var drop_pile: CardPile
 
 func _ready() -> void:
@@ -13,3 +13,14 @@ func _on_draw_button_pressed() -> void:
 	for card in hand_pile.cards:
 		if !card.is_front_face:
 			card.flip()
+
+func _on_endtrun_button_pressed() -> void:
+	pass
+
+func _on_drop_button_pressed() -> void:
+	var card = hand_pile.selected
+	if card != null:
+		card.position_offset = Vector2.ZERO
+		card.move_to(drop_pile)
+		for i in drop_pile.cards.size():
+			drop_pile.cards[i].z_index = i

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qqr31gwogfkg"]
 
 [ext_resource type="Theme" uid="uid://di0p2ll65b4pb" path="res://PKUTheme.tres" id="1_ekxnf"]
-[ext_resource type="Script" uid="uid://c8svfk4ye3b81" path="res://scripts/entrance.gd" id="2_bqqt6"]
+[ext_resource type="Script" uid="uid://c8svfk4ye3b81" path="res://scenes/entrance/entrance.gd" id="2_bqqt6"]
 [ext_resource type="FontFile" uid="uid://cwigvea5f0e5h" path="res://assets/fonts/LxgwWenkai/LXGWWenKaiMono-Regular.ttf" id="3_gm1gp"]
 [ext_resource type="FontFile" uid="uid://nl440psxhkw2" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Medium.ttf" id="3_j8c1m"]
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="4_aidi3"]
