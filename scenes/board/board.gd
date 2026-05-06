@@ -15,7 +15,7 @@ func _on_draw_button_pressed() -> void:
 			card.flip()
 
 func _on_endtrun_button_pressed() -> void:
-	pass
+	rpc_id(1, "player_end_action")
 
 func _on_drop_button_pressed() -> void:
 	var card = hand_pile.selected

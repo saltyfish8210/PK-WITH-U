@@ -4,15 +4,6 @@
 
 [resource]
 script = ExtResource("1_8h6k2")
-_version = 2
-_scan_rulesets = Array[Dictionary]([{
-&"allowed_file_extensions": Array[String]([".tres", ".res"]),
-&"class_restrictions": Array[StringName]([]),
-&"recursive_scan": true,
-&"scan_directories": Array[String](["res://Cards/Decks"]),
-&"scan_regex_exclude": "",
-&"scan_regex_include": ""
-}])
 _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://d0uugxlfes3lp": &"library"
 })
