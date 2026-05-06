@@ -4,9 +4,12 @@ extends Control
 @export var draw_pile: CardPile
 @export var hand_pile: PKUCardHand
 @export var drop_pile: CardPile
+@export var turn_manager: TurnManager
 
 func _ready() -> void:
 	test_card_deck_manager.setup()
+	if multiplayer.is_server():
+		turn_manager.start_game(multiplayer.get_peers())
 
 func _on_draw_button_pressed() -> void:
 	await draw_pile.deal_to(hand_pile, 5, 0.3, 0.1)
@@ -15,7 +18,7 @@ func _on_draw_button_pressed() -> void:
 			card.flip()
 
 func _on_endtrun_button_pressed() -> void:
-	rpc_id(1, "player_end_action")
+	turn_manager.player_end_action.rpc_id(1)
 
 func _on_drop_button_pressed() -> void:
 	var card = hand_pile.selected

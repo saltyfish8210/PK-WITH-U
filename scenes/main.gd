@@ -101,13 +101,17 @@ func create_game_world() -> void:
 	entrance.hide()
 	lobby.hide()
 	if multiplayer.is_server():
+		var board_scene = load("res://scenes/board/board.tscn")
+		game_board = board_scene.instantiate()
+		add_child(game_board)
 		# TODO
 		# switch to backend
 		# create turn manager (child of world)
 		# create card functionality manager (child of world)
 		state = UIState.BACKEND
+		
 	else:
-		var board_scene = load("res://scenes/board.tscn")
+		var board_scene = load("res://scenes/board/board.tscn")
 		game_board = board_scene.instantiate()
 		# game_world.player_a/b/c/d_id = ...3
 		# game_world.player_role = enum {PLAYER.A/B/C/D}

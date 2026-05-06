@@ -57,7 +57,7 @@ corner_radius_bottom_left = 20
 script = ExtResource("10_jngt6")
 metadata/_custom_type_script = "uid://cle02hultetj5"
 
-[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("test_card_deck_manager", "draw_pile", "hand_pile", "drop_pile")]
+[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("test_card_deck_manager", "draw_pile", "hand_pile", "drop_pile", "turn_manager")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,6 +69,7 @@ test_card_deck_manager = NodePath("TestCardDeckManager")
 draw_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
 hand_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel/CardHand")
 drop_pile = NodePath("MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
+turn_manager = NodePath("TurnManager")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=579357866]
 layout_mode = 1
