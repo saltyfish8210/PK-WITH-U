@@ -27,7 +27,7 @@
 ```gdscript
 @rpc("authority", "call_local", "reliable")
 func do_something():
-    pass
+	pass
 ```
 4. **命名规范**：
 - 信号处理：`_on_<对象>_<信号>`
