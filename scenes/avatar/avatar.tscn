@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://t5vlxyiuwm6k"]
 
+[ext_resource type="Script" uid="uid://bisowcucn1ytr" path="res://scenes/avatar/avatar.gd" id="1_e5oh2"]
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="1_l64a6"]
 [ext_resource type="Texture2D" uid="uid://c2763rag60x2k" path="res://assets/img/avatar/lazypool.png" id="1_v4bhi"]
 [ext_resource type="Texture2D" uid="uid://c4nonljmglt8r" path="res://assets/img/widget/happiness.png" id="2_rxbpg"]
 [ext_resource type="Texture2D" uid="uid://bct3erwgdtbnb" path="res://assets/img/widget/health.png" id="3_d0d8i"]
 [ext_resource type="Texture2D" uid="uid://cwd526yiscprw" path="res://assets/img/widget/knowledge.png" id="4_v4bhi"]
 [ext_resource type="Script" uid="uid://daa1fqisrioqu" path="res://scenes/avatar/player_data.gd" id="6_ndeeq"]
+[ext_resource type="Script" uid="uid://db11bteose4o7" path="res://scenes/avatar/player_hud.gd" id="8_gw514"]
 
-[node name="Avatar" type="HBoxContainer" unique_id=1568038150]
+[node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data")]
 offset_right = 94.0
 offset_bottom = 24.0
+script = ExtResource("1_e5oh2")
+player_data = NodePath("PlayerData")
 
 [node name="AvatarName" type="VBoxContainer" parent="." unique_id=685915579]
 layout_mode = 2
@@ -65,5 +69,19 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "3"
 
-[node name="PlayerData" type="Node" parent="." unique_id=1042343831]
+[node name="PlayerData" type="Node" parent="." unique_id=1042343831 node_paths=PackedStringArray("player_hud")]
 script = ExtResource("6_ndeeq")
+player_hud = NodePath("../PlayerHUD")
+
+[node name="PlayerHUD" type="Control" parent="." unique_id=2077202897 node_paths=PackedStringArray("player_data", "name_label", "knowledge_label", "happiness_label", "health_label")]
+layout_mode = 2
+script = ExtResource("8_gw514")
+player_data = NodePath("../PlayerData")
+name_label = NodePath("../AvatarName/Name")
+knowledge_label = NodePath("../Attributes/Knowledge/Num")
+happiness_label = NodePath("../Attributes/Happiness/Num")
+health_label = NodePath("../Attributes/Health/Num")
+
+[connection signal="happiness_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_happiness_changed"]
+[connection signal="health_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_health_changed"]
+[connection signal="knowledge_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_knowledge_changed"]

@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 CG="*uid://di2oxtaq5vhmh"
 Global="*uid://7j4ot8jqi2hu"
+IdName="*uid://3rt6dkyhlfw8"
 
 [dotnet]
 

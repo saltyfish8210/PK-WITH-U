@@ -12,6 +12,8 @@ enum Phase {
 	TURN_END
 }
 
+@export var player_avatar: Avatar
+
 signal turn_started(round_num: int)
 signal action_phase_started(action_name: String, order: Array)
 signal active_player_changed(peer_id: int)
@@ -164,7 +166,7 @@ func end_turn():
 	turn_ended.emit(current_round)
 
 	# 接口：处理回合结束效果（增减属性等）
-	process_turn_end_effects()
+	process_turn_end_effects.rpc()
 
 	if current_round >= 16:
 		end_game()
@@ -174,26 +176,25 @@ func end_turn():
 		await get_tree().create_timer(1.0).timeout
 		begin_turn()
 
-func process_turn_end_effects():
-	# 例如：PlayerStats.apply_turn_end_decay()
-	pass
-
 func end_game():
 	rpc_id(1, "rpc_debug_msg","游戏结束")
 	rpc("rpc_game_ended")
 	# 比满足度等
 	pass
 
-# ---------- 客户端 RPC 响应 ----------
+# ---------- RPC 方法 ----------
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_game_started(round_num: int):
 	current_round = round_num
-	# UI 更新
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_turn_started(round_num: int):
 	current_round = round_num
 	turn_started.emit(round_num)
+
+@rpc("authority", "call_remote", "reliable")
+func process_turn_end_effects():
+	player_avatar.apply_turn_decay()
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_facility_selection_started():

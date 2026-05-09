@@ -5,9 +5,11 @@ extends Control
 @export var hand_pile: PKUCardHand
 @export var drop_pile: CardPile
 @export var turn_manager: TurnManager
+@export var player_avatar: Avatar
 
 func _ready() -> void:
 	test_card_deck_manager.setup()
+	player_avatar.initialize()
 	if multiplayer.is_server():
 		turn_manager.start_game(multiplayer.get_peers())
 

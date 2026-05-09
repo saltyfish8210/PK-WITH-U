@@ -104,6 +104,8 @@ func create_game_world() -> void:
 		var board_scene = load("res://scenes/board/board.tscn")
 		game_board = board_scene.instantiate()
 		add_child(game_board)
+		game_board.hide()
+		
 		# TODO
 		# switch to backend
 		# create turn manager (child of world)
