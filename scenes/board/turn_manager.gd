@@ -13,6 +13,12 @@ enum Phase {
 }
 
 @export var player_avatar: Avatar
+@export var end_button: Button
+@export var draw_button: Button
+@export var drop_button: Button
+@export var hand_pile: PKUCardHand
+@export var draw_pile: CardPile
+@export var drop_pile: CardPile
 
 signal turn_started(round_num: int)
 signal action_phase_started(action_name: String, order: Array)
@@ -62,12 +68,20 @@ func select_facilities():
 	current_phase = Phase.FACILITY_SELECT
 	rpc_id(1, "rpc_debug_msg","选择设施")
 	rpc("rpc_facility_selection_started")
-	# 测试用：开始行动
-	start_action_phase()
-	# 示例：FacilityManager 在所有人选完后调用 turn_manager.on_all_facilities_selected()
+	FacilityManager.start_selection()
+	# 测试用：选完设施
+	#on_all_facilities_selected()
 
 func on_all_facilities_selected():
-	# 由设施选择模块调用
+	rpc("_rpc_build_local_deck")
+	if not multiplayer.is_server():
+		return
+	FacilityManager.broadcast_choices()
+	# 继续流程：构建牌堆并开始行动阶段
+	call_deferred("_continue_to_action_phase")
+
+func _continue_to_action_phase() -> void:
+	rpc("_rpc_build_local_deck")
 	start_action_phase()
 
 # ---------- 行动阶段流程 ----------
@@ -156,6 +170,7 @@ func clean_up_action():
 	current_action_index += 1
 	# 短暂延迟，确保客户端接收到清理消息
 	await get_tree().create_timer(0.5).timeout
+	process_action_end_effects.rpc()
 	start_action_phase()
 
 # ---------- 回合结束 ----------
@@ -163,6 +178,7 @@ func end_turn():
 	current_phase = Phase.TURN_END
 	rpc_id(1, "rpc_debug_msg","回合结束")
 	rpc("rpc_turn_ended", current_round)
+	rpc("_rpc_clear_selected_facilities")
 	turn_ended.emit(current_round)
 
 	# 接口：处理回合结束效果（增减属性等）
@@ -194,7 +210,11 @@ func rpc_turn_started(round_num: int):
 
 @rpc("authority", "call_remote", "reliable")
 func process_turn_end_effects():
-	player_avatar.apply_turn_decay()
+	player_avatar.apply_turn_effects()
+	
+@rpc("authority", "call_remote", "reliable")
+func process_action_end_effects():
+	player_avatar.apply_action_effects()
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_facility_selection_started():
@@ -218,8 +238,9 @@ func rpc_active_player_changed(peer_id: int):
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_player_finished_action(peer_id: int):
-	# 可选：在 UI 上标记该玩家已完成本行动阶段
-	pass
+	if peer_id == multiplayer.get_unique_id():
+		if player_avatar and player_avatar.card_manager:
+			player_avatar.card_manager.discard_all()
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_action_phase_cleaned_up():
@@ -235,15 +256,59 @@ func rpc_game_ended():
 	# 显示结束界面
 	pass
 
+@rpc("authority", "call_remote", "reliable")
+func _rpc_build_local_deck() -> void:
+	# 调用本地玩家的 CardManager 构建牌堆
+	if player_avatar and player_avatar.card_manager:
+		player_avatar.card_manager.build_deck()
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_clear_selected_facilities() -> void:
+	if player_avatar and player_avatar.player_data:
+		player_avatar.player_data.selected_facilities.clear()
+
 @rpc("any_peer", "call_local", "reliable")
 func rpc_debug_msg(msg: String):
 	print("[server] ", msg)
 
 # ---------- 辅助函数 ----------
-func enable_action_ui(enabled: bool):
-	var button = get_node_or_null("../EndTurnButton")
-	if button:
-		button.disabled = not enabled
+func enable_action_ui(enabled: bool) -> void:
+	if not end_button:
+		return
+
+	if enabled:
+		# 轮到本地玩家：启用抽牌按钮，禁用结束行动按钮
+		if draw_button:
+			draw_button.disabled = false
+			if not draw_button.pressed.is_connected(_on_draw_button_pressed):
+				draw_button.pressed.connect(_on_draw_button_pressed)
+		end_button.disabled = true
+		drop_button.disabled = true
+	else:
+		# 非本地玩家或行动结束：两个按钮都禁用，断开抽牌信号
+		if draw_button:
+			draw_button.disabled = true
+			if draw_button.pressed.is_connected(_on_draw_button_pressed):
+				draw_button.pressed.disconnect(_on_draw_button_pressed)
+		end_button.disabled = true
+		drop_button.disabled = true
+
+func _on_draw_button_pressed() -> void:
+	# 本地抽牌
+	if player_avatar and player_avatar.card_manager:
+		player_avatar.card_manager.draw_cards(5)
+	for card in hand_pile.cards:
+		if !card.is_front_face:
+			card.flip()
+	# 抽牌按钮完成任务，禁用并断开信号
+	if draw_button:
+		draw_button.disabled = true
+		if draw_button.pressed.is_connected(_on_draw_button_pressed):
+			draw_button.pressed.disconnect(_on_draw_button_pressed)
+	if end_button:
+		end_button.disabled = false
+	if drop_button:
+		drop_button.disabled = false
 
 func _update_ui_for_new_phase():
 	# 重置 UI 状态

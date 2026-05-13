@@ -11,6 +11,7 @@ class_name PlayerData
 @export var initial_money: int = 2000
 @export var knowledge_decay: int = 2
 @export var happiness_decay: int = 1
+@export var max_actionpoint: int = 3
 
 var player_id: int
 var player_name: String
@@ -19,7 +20,9 @@ var happiness: int
 var health: int
 var money: int
 var satisfaction: int = 0
+var actionpoint: int
 
+var selected_facilities: Array[String] = []
 var owned_games: Array[String] = []
 var abilities: Array[String] = []
 var statuses: Array[String] = []
@@ -42,7 +45,9 @@ func initialize() -> void:
 	happiness = initial_happiness
 	health = initial_health
 	money = initial_money
+	actionpoint = max_actionpoint
 	satisfaction = 0
+	selected_facilities += ["library"]
 	player_hud.initialize_display()
 
 func modify_knowledge(delta: int) -> void:
@@ -80,29 +85,15 @@ func modify_satisfaction(delta: int) -> void:
 	satisfaction_changed.emit(satisfaction)
 	# _sync_satisfaction.rpc(satisfaction)
 
-func apply_turn_decay() -> void:
+func apply_turn_effects() -> void:
 	if multiplayer.is_server():
 		return
 	modify_knowledge(-knowledge_decay)
 	modify_happiness(-happiness_decay)
 
+func apply_action_effects() -> void:
+	actionpoint = max_actionpoint
 # ---------- RPC 方法 ----------
-@rpc("authority", "call_remote", "reliable")
-func sync_all(server_knowledge: int, server_happiness: int, server_health: int, server_money: int, server_satisfaction: int) -> void:
-	if multiplayer.is_server():
-		return
-	knowledge = server_knowledge
-	happiness = server_happiness
-	health = server_health
-	money = server_money
-	satisfaction = server_satisfaction
-	knowledge_changed.emit(knowledge)
-	happiness_changed.emit(happiness)
-	health_changed.emit(health)
-	money_changed.emit(money)
-	satisfaction_changed.emit(satisfaction)
-
-## 以下是单项同步
 @rpc("authority", "call_remote", "reliable")
 func _sync_knowledge(value: int) -> void:
 	if multiplayer.is_server():

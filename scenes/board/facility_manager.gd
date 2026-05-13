@@ -1,0 +1,98 @@
+extends Node
+
+const FACILITY_IDS: Array[String] = ["library"]
+
+# 暂存：peer_id -> Array[String]
+var _pending_choices: Dictionary = {}
+
+signal all_players_selected()
+signal show_ui_request()
+
+
+# ---------- 公开方法 ----------
+
+## 服务器调用，开始下回合选择
+func start_selection() -> void:
+	if not multiplayer.is_server():
+		return
+	_pending_choices.clear()
+	rpc("_show_facility_ui")
+
+
+## 客户端提交选择
+func submit_choices(facility_ids: Array[String]) -> void:
+	var peer_id = multiplayer.get_unique_id()
+	print("%d"% peer_id)
+	_request_choices.rpc_id(1, peer_id, facility_ids)
+
+
+## 广播选择结果（由 TurnManager 调用）
+func broadcast_choices() -> void:
+	if not multiplayer.is_server():
+		return
+	rpc("_receive_all_choices", _pending_choices)
+
+
+## 根据 avatar 获得卡牌（静态工具，不变）
+static func get_cards_for_player(avatar: Avatar) -> Array[String]:
+	var ids: Array[String] = []
+	if not avatar or not avatar.player_data:
+		return ids
+
+	for facility_id in avatar.player_data.selected_facilities:
+		var pool: Array[String] = []
+		match facility_id:
+			"library":
+				pool.append_array(_repeat("study", 15))
+				pool.append_array(_repeat("crowding", 5))
+			# 其他设施...
+			_:
+				continue
+		if pool.size() > 5:
+			pool.shuffle()
+			pool = pool.slice(0, 5)
+		ids.append_array(pool)
+
+	ids.shuffle()
+	return ids
+
+
+# ---------- RPC ----------
+
+@rpc("authority", "call_remote", "reliable")
+func _show_facility_ui() -> void:
+	show_ui_request.emit()
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_choices(peer_id: int, facility_ids: Array[String]) -> void:
+	if not multiplayer.is_server():
+		return
+	_pending_choices[peer_id] = facility_ids
+	var total_players = multiplayer.get_peers().size()
+	if _pending_choices.size() == total_players:
+		print("finished")
+		all_players_selected.emit()
+
+
+## 客户端接收全量选择，更新自己的 PlayerData
+@rpc("authority", "call_remote", "reliable")
+func _receive_all_choices(all_choices: Dictionary) -> void:
+	if multiplayer.is_server():
+		return
+	var my_id = multiplayer.get_unique_id()
+	if all_choices.has(my_id):
+		# 更新 PlayerData
+		var avatar = get_tree().get_first_node_in_group("local_avatar") as Avatar
+		if avatar and avatar.player_data:
+			avatar.player_data.selected_facilities = all_choices[my_id].duplicate()
+			# 可选：发出信号以确保 CardManager 后续读取最新值
+
+
+# ---------- 内部工具 ----------
+
+static func _repeat(item: String, times: int) -> Array[String]:
+	var arr: Array[String] = []
+	arr.resize(times)
+	arr.fill(item)
+	return arr

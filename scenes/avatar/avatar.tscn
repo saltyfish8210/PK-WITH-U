@@ -8,12 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://cwd526yiscprw" path="res://assets/img/widget/knowledge.png" id="4_v4bhi"]
 [ext_resource type="Script" uid="uid://daa1fqisrioqu" path="res://scenes/avatar/player_data.gd" id="6_ndeeq"]
 [ext_resource type="Script" uid="uid://db11bteose4o7" path="res://scenes/avatar/player_hud.gd" id="8_gw514"]
+[ext_resource type="Script" uid="uid://cpu54qxwcf7xu" path="res://scenes/avatar/card_manager.gd" id="9_wpnwg"]
+[ext_resource type="Resource" uid="uid://fpehkbe160wp" path="res://cards/YardCards.tres" id="10_1qfub"]
 
-[node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data")]
+[node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data", "card_manager")]
 offset_right = 94.0
 offset_bottom = 24.0
 script = ExtResource("1_e5oh2")
 player_data = NodePath("PlayerData")
+card_manager = NodePath("CardManager")
 
 [node name="AvatarName" type="VBoxContainer" parent="." unique_id=685915579]
 layout_mode = 2
@@ -81,6 +84,11 @@ name_label = NodePath("../AvatarName/Name")
 knowledge_label = NodePath("../Attributes/Knowledge/Num")
 happiness_label = NodePath("../Attributes/Happiness/Num")
 health_label = NodePath("../Attributes/Health/Num")
+
+[node name="CardManager" type="Node" parent="." unique_id=489620309 node_paths=PackedStringArray("avatar")]
+script = ExtResource("9_wpnwg")
+CARD_REGISTRY = ExtResource("10_1qfub")
+avatar = NodePath("..")
 
 [connection signal="happiness_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_happiness_changed"]
 [connection signal="health_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_health_changed"]

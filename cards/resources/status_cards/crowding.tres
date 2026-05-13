@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://b0wp7mocoaec0"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_t861s"]
+
+[resource]
+script = ExtResource("1_t861s")
+card_name = "拥挤"
+card_type = 2
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

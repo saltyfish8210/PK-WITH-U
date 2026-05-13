@@ -5,7 +5,9 @@ class_name PKUCardResource extends CardResource
 @export var card_effect: String;
 @export var card_desc: String;
 @export var card_texture: Texture2D;
-@export_range(0,2) var card_cost: int = 0;
+@export_range(0,5) var card_cost: int = 0;
+
+@export var effects: Array[Dictionary] = []
 
 enum CardType {
 	ACTION_TYPE,

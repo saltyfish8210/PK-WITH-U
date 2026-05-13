@@ -11,8 +11,10 @@
 [ext_resource type="Script" uid="uid://bd88gl8rst8gu" path="res://scenes/board/hand.gd" id="9_vq54c"]
 [ext_resource type="Script" uid="uid://cle02hultetj5" path="res://addons/simple_cards/shape/premade_shapes/stack_shape.gd" id="10_jngt6"]
 [ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="11_j2n54"]
+[ext_resource type="PackedScene" uid="uid://ro8jqarq24v" path="res://scenes/facility/facility_button.tscn" id="12_kug5n"]
 [ext_resource type="Resource" uid="uid://d0uugxlfes3lp" path="res://cards/decks/library.tres" id="12_mvp8v"]
 [ext_resource type="Script" uid="uid://dy6aq445ux5gu" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
+[ext_resource type="Script" uid="uid://d3pbjds5xai2u" path="res://scenes/board/facility_selection_ui.gd" id="14_dj4mb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv4ni"]
 corner_radius_top_left = 20
@@ -57,7 +59,7 @@ corner_radius_bottom_left = 20
 script = ExtResource("10_jngt6")
 metadata/_custom_type_script = "uid://cle02hultetj5"
 
-[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("test_card_deck_manager", "draw_pile", "hand_pile", "drop_pile", "turn_manager", "player_avatar")]
+[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("test_card_deck_manager", "draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,6 +70,7 @@ script = ExtResource("1_w0prs")
 test_card_deck_manager = NodePath("TestCardDeckManager")
 draw_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
 hand_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel/CardHand")
+discard_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer/DiscardZonePanel/DiscardPile")
 drop_pile = NodePath("MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
 turn_manager = NodePath("TurnManager")
 player_avatar = NodePath("MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
@@ -273,7 +276,6 @@ theme_override_colors/font_hover_color = Color(0.40451097, 0.40451103, 0.4045120
 theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 32
 text = "结束回合"
-flat = true
 
 [node name="HandMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/SelfContainer" unique_id=1030286814]
 layout_mode = 2
@@ -306,7 +308,7 @@ theme_override_constants/margin_top = 18
 theme_override_constants/margin_bottom = 18
 
 [node name="DrawZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer" unique_id=505836421]
-custom_minimum_size = Vector2(111, 0)
+custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mvl7x")
 
@@ -331,20 +333,75 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.5
 grow_horizontal = 2
 grow_vertical = 2
-flat = true
 
-[node name="TestCardDeckManager" type="Node" parent="." unique_id=1795604600 node_paths=PackedStringArray("starting_pile")]
+[node name="DiscardMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/SelfContainer" unique_id=749844946]
+layout_mode = 2
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="DiscardZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer" unique_id=1546328170]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mvl7x")
+
+[node name="DiscardPile" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer/DiscardZonePanel" unique_id=1299972470]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_c3r7o")
+script = ExtResource("6_xu7li")
+show_cards = true
+shape = SubResource("Resource_ba0us")
+max_cards = 255
+metadata/_custom_type_script = "uid://d2l8uaoel5whd"
+
+[node name="FacilitySelectionUI" type="Control" parent="MarginContainer" unique_id=1270654777 node_paths=PackedStringArray("button_container", "confirm_button")]
+layout_mode = 2
+script = ExtResource("14_dj4mb")
+button_container = NodePath("VBoxContainer")
+facility_button_scene = ExtResource("12_kug5n")
+confirm_button = NodePath("ConfirmButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/FacilitySelectionUI" unique_id=1058110882]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/FacilitySelectionUI" unique_id=1214938568]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="TestCardDeckManager" type="Node" parent="." unique_id=1795604600]
 script = ExtResource("11_j2n54")
 deck = ExtResource("12_mvp8v")
-starting_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
 metadata/_custom_type_script = "uid://bisyk4bowdvsf"
 
-[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar")]
+[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile")]
 script = ExtResource("13_hxlvt")
 player_avatar = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
+end_button = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton")
+draw_button = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawButton")
+drop_button = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropButton")
+hand_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel/CardHand")
+draw_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
+drop_pile = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropButton" to="." method="_on_drop_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton" to="." method="_on_endtrun_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawButton" to="." method="_on_draw_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawButton" to="TurnManager" method="_on_draw_button_pressed"]
