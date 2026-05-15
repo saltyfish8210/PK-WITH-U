@@ -6,4 +6,8 @@
 script = ExtResource("1_cgbik")
 card_name = "知识"
 card_effect = "弃2张牌，下回合加1费"
+effects = Array[Dictionary]([{
+"count": 2,
+"type": "draw_cards"
+}])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

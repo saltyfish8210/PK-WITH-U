@@ -365,7 +365,9 @@ max_cards = 255
 metadata/_custom_type_script = "uid://d2l8uaoel5whd"
 
 [node name="FacilitySelectionUI" type="Control" parent="MarginContainer" unique_id=1270654777 node_paths=PackedStringArray("button_container", "confirm_button")]
+visible = false
 layout_mode = 2
+size_flags_stretch_ratio = 0.0
 script = ExtResource("14_dj4mb")
 button_container = NodePath("VBoxContainer")
 facility_button_scene = ExtResource("12_kug5n")

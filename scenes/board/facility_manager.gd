@@ -22,7 +22,6 @@ func start_selection() -> void:
 ## 客户端提交选择
 func submit_choices(facility_ids: Array[String]) -> void:
 	var peer_id = multiplayer.get_unique_id()
-	print("%d"% peer_id)
 	_request_choices.rpc_id(1, peer_id, facility_ids)
 
 
@@ -71,7 +70,6 @@ func _request_choices(peer_id: int, facility_ids: Array[String]) -> void:
 	_pending_choices[peer_id] = facility_ids
 	var total_players = multiplayer.get_peers().size()
 	if _pending_choices.size() == total_players:
-		print("finished")
 		all_players_selected.emit()
 
 

@@ -19,7 +19,7 @@ var knowledge: int
 var happiness: int
 var health: int
 var money: int
-var satisfaction: int = 0
+var satisfaction: int
 var actionpoint: int
 
 var selected_facilities: Array[String] = []
@@ -31,6 +31,7 @@ signal knowledge_changed(new_value: int)
 signal happiness_changed(new_value: int)
 signal health_changed(new_value: int)
 signal money_changed(new_value: int)
+signal actionpoint_changed(new_value: int)
 signal satisfaction_changed(new_value: int)
 
 func _ready() -> void:
@@ -47,7 +48,6 @@ func initialize() -> void:
 	money = initial_money
 	actionpoint = max_actionpoint
 	satisfaction = 0
-	selected_facilities += ["library"]
 	player_hud.initialize_display()
 
 func modify_knowledge(delta: int) -> void:
@@ -78,6 +78,12 @@ func modify_money(delta: int) -> void:
 	money_changed.emit(money)
 	#_sync_money.rpc(money)
 
+func modify_actionpoint(delta: int) -> void:
+	if multiplayer.is_server():
+		return
+	actionpoint = maxi(actionpoint + delta, 0)
+	actionpoint_changed.emit(actionpoint)
+
 func modify_satisfaction(delta: int) -> void:
 	if multiplayer.is_server():
 		return
@@ -92,7 +98,7 @@ func apply_turn_effects() -> void:
 	modify_happiness(-happiness_decay)
 
 func apply_action_effects() -> void:
-	actionpoint = max_actionpoint
+	modify_actionpoint(max_actionpoint - actionpoint)
 # ---------- RPC 方法 ----------
 @rpc("authority", "call_remote", "reliable")
 func _sync_knowledge(value: int) -> void:

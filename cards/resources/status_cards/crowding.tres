@@ -6,4 +6,5 @@
 script = ExtResource("1_t861s")
 card_name = "拥挤"
 card_type = 2
+card_cost = 1
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

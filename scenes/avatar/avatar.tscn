@@ -72,11 +72,23 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "3"
 
+[node name="ActionPoint" type="HBoxContainer" parent="Attributes" unique_id=1063023940]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Attributes/ActionPoint" unique_id=1686965672]
+layout_mode = 2
+texture = ExtResource("2_rxbpg")
+
+[node name="Num" type="Label" parent="Attributes/ActionPoint" unique_id=1139296538]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "3"
+
 [node name="PlayerData" type="Node" parent="." unique_id=1042343831 node_paths=PackedStringArray("player_hud")]
 script = ExtResource("6_ndeeq")
 player_hud = NodePath("../PlayerHUD")
 
-[node name="PlayerHUD" type="Control" parent="." unique_id=2077202897 node_paths=PackedStringArray("player_data", "name_label", "knowledge_label", "happiness_label", "health_label")]
+[node name="PlayerHUD" type="Control" parent="." unique_id=2077202897 node_paths=PackedStringArray("player_data", "name_label", "knowledge_label", "happiness_label", "health_label", "actionpoint_label")]
 layout_mode = 2
 script = ExtResource("8_gw514")
 player_data = NodePath("../PlayerData")
@@ -84,12 +96,14 @@ name_label = NodePath("../AvatarName/Name")
 knowledge_label = NodePath("../Attributes/Knowledge/Num")
 happiness_label = NodePath("../Attributes/Happiness/Num")
 health_label = NodePath("../Attributes/Health/Num")
+actionpoint_label = NodePath("../Attributes/ActionPoint/Num")
 
 [node name="CardManager" type="Node" parent="." unique_id=489620309 node_paths=PackedStringArray("avatar")]
 script = ExtResource("9_wpnwg")
 CARD_REGISTRY = ExtResource("10_1qfub")
 avatar = NodePath("..")
 
+[connection signal="actionpoint_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_actionpoint_changed"]
 [connection signal="happiness_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_happiness_changed"]
 [connection signal="health_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_health_changed"]
 [connection signal="knowledge_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_knowledge_changed"]

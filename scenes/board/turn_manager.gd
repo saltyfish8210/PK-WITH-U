@@ -60,6 +60,7 @@ func begin_turn():
 func trigger_events():
 	# 例如：EventManager.trigger_fixed_events(current_round)
 	rpc_id(1, "rpc_debug_msg","触发事件")
+	EventManager.trigger_events(current_round)
 	# 选择设施
 	select_facilities()
 
@@ -249,6 +250,7 @@ func rpc_action_phase_cleaned_up():
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_turn_ended(round_num: int):
+	EventManager.end_of_turn()
 	turn_ended.emit(round_num)
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -297,9 +299,6 @@ func _on_draw_button_pressed() -> void:
 	# 本地抽牌
 	if player_avatar and player_avatar.card_manager:
 		player_avatar.card_manager.draw_cards(5)
-	for card in hand_pile.cards:
-		if !card.is_front_face:
-			card.flip()
 	# 抽牌按钮完成任务，禁用并断开信号
 	if draw_button:
 		draw_button.disabled = true
