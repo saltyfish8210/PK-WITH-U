@@ -59,7 +59,7 @@ corner_radius_bottom_left = 20
 script = ExtResource("10_jngt6")
 metadata/_custom_type_script = "uid://cle02hultetj5"
 
-[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("test_card_deck_manager", "draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar")]
+[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar", "card_selection_ui", "card_confirm_button", "player_list", "player_vbox", "player_confirm_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,13 +67,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_w0prs")
-test_card_deck_manager = NodePath("TestCardDeckManager")
 draw_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
 hand_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel/CardHand")
 discard_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer/DiscardZonePanel/DiscardPile")
 drop_pile = NodePath("MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
 turn_manager = NodePath("TurnManager")
 player_avatar = NodePath("MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
+card_selection_ui = NodePath("MarginContainer/CardSelectionUI")
+card_confirm_button = NodePath("MarginContainer/CardSelectionUI/ConfirmButton")
+player_list = NodePath("MarginContainer/PlayerSelectionUI")
+player_vbox = NodePath("MarginContainer/PlayerSelectionUI/VBoxContainer")
+player_confirm_button = NodePath("MarginContainer/PlayerSelectionUI/ConfirmButton")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=579357866]
 layout_mode = 1
@@ -368,6 +372,7 @@ metadata/_custom_type_script = "uid://d2l8uaoel5whd"
 visible = false
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
+mouse_filter = 2
 script = ExtResource("14_dj4mb")
 button_container = NodePath("VBoxContainer")
 facility_button_scene = ExtResource("12_kug5n")
@@ -382,6 +387,50 @@ offset_bottom = 123.5
 scale = Vector2(4, 4)
 
 [node name="ConfirmButton" type="Button" parent="MarginContainer/FacilitySelectionUI" unique_id=1214938568]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="CardSelectionUI" type="Control" parent="MarginContainer" unique_id=984691215]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CardSelectionUI" unique_id=1926142218]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/CardSelectionUI" unique_id=31099957]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="PlayerSelectionUI" type="Control" parent="MarginContainer" unique_id=946848823]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PlayerSelectionUI" unique_id=783436081]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/PlayerSelectionUI" unique_id=1034581231]
 layout_mode = 0
 offset_left = 814.0
 offset_top = 353.5
@@ -405,5 +454,7 @@ draw_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginC
 drop_pile = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropButton" to="." method="_on_drop_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton" to="." method="_on_endtrun_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton" to="TurnManager" method="_on_endtrun_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawButton" to="TurnManager" method="_on_draw_button_pressed"]
+[connection signal="pressed" from="MarginContainer/CardSelectionUI/ConfirmButton" to="." method="_on_confirm_selection"]
+[connection signal="pressed" from="MarginContainer/PlayerSelectionUI/ConfirmButton" to="." method="_on_player_confirm"]

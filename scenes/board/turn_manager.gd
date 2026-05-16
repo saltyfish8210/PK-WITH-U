@@ -295,10 +295,14 @@ func enable_action_ui(enabled: bool) -> void:
 		end_button.disabled = true
 		drop_button.disabled = true
 
+func _on_endtrun_button_pressed() -> void:
+	player_end_action.rpc_id(1)
+
 func _on_draw_button_pressed() -> void:
 	# 本地抽牌
 	if player_avatar and player_avatar.card_manager:
-		player_avatar.card_manager.draw_cards(5)
+		player_avatar.card_manager.draw_cards(5 + player_avatar.player_data.next_turn_draw_bonus)
+		player_avatar.player_data.next_turn_draw_bonus = 0
 	# 抽牌按钮完成任务，禁用并断开信号
 	if draw_button:
 		draw_button.disabled = true

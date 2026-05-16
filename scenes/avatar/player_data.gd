@@ -22,8 +22,12 @@ var money: int
 var satisfaction: int
 var actionpoint: int
 
+var next_turn_actionpoint_bonus: int
+var next_turn_draw_bonus: int
+
 var selected_facilities: Array[String] = []
 var owned_games: Array[String] = []
+var ability_cards: Dictionary = {}
 var abilities: Array[String] = []
 var statuses: Array[String] = []
 
@@ -48,6 +52,8 @@ func initialize() -> void:
 	money = initial_money
 	actionpoint = max_actionpoint
 	satisfaction = 0
+	next_turn_actionpoint_bonus = 0
+	next_turn_draw_bonus = 0
 	player_hud.initialize_display()
 
 func modify_knowledge(delta: int) -> void:
@@ -98,7 +104,10 @@ func apply_turn_effects() -> void:
 	modify_happiness(-happiness_decay)
 
 func apply_action_effects() -> void:
-	modify_actionpoint(max_actionpoint - actionpoint)
+	modify_actionpoint(max_actionpoint - actionpoint + next_turn_actionpoint_bonus)
+	next_turn_actionpoint_bonus = 0
+
+
 # ---------- RPC 方法 ----------
 @rpc("authority", "call_remote", "reliable")
 func _sync_knowledge(value: int) -> void:

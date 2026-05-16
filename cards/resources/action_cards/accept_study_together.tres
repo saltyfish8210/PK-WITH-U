@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://dkbqddet6cpd0"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_iwold"]
+
+[resource]
+script = ExtResource("1_iwold")
+card_name = "接受共同学习"
+card_effect = "知识+1，给予你这张牌的玩家知识+1"
+card_cost = 1
+effects = Array[Dictionary]([{
+"type": "modify_knowledge",
+"value": 1
+}, {
+"type": "modify_giver_knowledge",
+"value": 1
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

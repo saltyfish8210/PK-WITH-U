@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://rbxbpchkfe81"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_4nc16"]
+
+[resource]
+script = ExtResource("1_4nc16")
+card_name = "共同学习"
+card_effect = "选择1名玩家，向其抽牌堆顶部放入1张 接受共同学习"
+card_cost = 1
+effects = Array[Dictionary]([{
+"effects": [{
+"card_id": "accept_study_together",
+"type": "add_card_to_target"
+}],
+"type": "select_player"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

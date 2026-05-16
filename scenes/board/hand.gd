@@ -1,8 +1,22 @@
 class_name PKUCardHand extends CardHand
 
 var selected: Card
+var _selection_disabled: bool = false
+
+func disable_selection() -> void:
+	_selection_disabled = true
+	# 立即取消当前选中状态（如果有）
+	if selected:
+		_set_clicked(selected, false)
+		selected = null
+		arrange()
+
+func enable_selection() -> void:
+	_selection_disabled = false
 
 func _handle_clicked_card(card: Card) -> void:
+	if _selection_disabled:
+		return  
 	for c in cards:
 		_set_clicked(c, false)
 	_set_clicked(card, true)

@@ -42,7 +42,8 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 		var pool: Array[String] = []
 		match facility_id:
 			"library":
-				pool.append_array(_repeat("study", 15))
+				pool.append_array(_repeat("study", 10))
+				pool.append_array(_repeat("study_together", 5))
 				pool.append_array(_repeat("crowding", 5))
 			# 其他设施...
 			_:

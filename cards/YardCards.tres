@@ -8,11 +8,15 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://7fcd4mhesphq": &"happiness",
 &"uid://b0wp7mocoaec0": &"crowding",
 &"uid://ck8kvlag2tfek": &"study",
-&"uid://elrjj8x4usg3": &"knowledge"
+&"uid://dkbqddet6cpd0": &"accept_study_together",
+&"uid://elrjj8x4usg3": &"knowledge",
+&"uid://rbxbpchkfe81": &"study_together"
 })
 _string_ids_to_uids = Dictionary[StringName, StringName]({
+&"accept_study_together": &"uid://dkbqddet6cpd0",
 &"crowding": &"uid://b0wp7mocoaec0",
 &"happiness": &"uid://7fcd4mhesphq",
 &"knowledge": &"uid://elrjj8x4usg3",
-&"study": &"uid://ck8kvlag2tfek"
+&"study": &"uid://ck8kvlag2tfek",
+&"study_together": &"uid://rbxbpchkfe81"
 })

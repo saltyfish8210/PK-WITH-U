@@ -6,4 +6,11 @@
 script = ExtResource("1_6qjv6")
 card_name = "快乐"
 card_effect = "抽2张牌"
+effects = Array[Dictionary]([{
+"count": 2,
+"type": "select_cards_to_discard"
+}, {
+"type": "next_turn_actionpoint_bonus",
+"value": 1
+}])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"
