@@ -1,4 +1,3 @@
-# card_manager.gd
 class_name CardManager
 extends Node
 
@@ -6,6 +5,8 @@ extends Node
 
 # ---------- 编辑器绑定 ----------
 @export var avatar: Avatar
+@export var data: PlayerData
+@export var status_manager: StatusManager
 @export var visual_draw_pile: CardPile       
 @export var visual_hand_pile: PKUCardHand       
 @export var visual_discard_pile: CardPile   
@@ -31,24 +32,30 @@ func _ready() -> void:
 
 # ==================== 回合牌堆构建 ====================
 func build_deck() -> void:
+	status_manager.tick_statuses()
 	clear_all()
 
 	var card_ids: Array[String] = []
-	if avatar.player_data.knowledge > 0:
-		for i in avatar.player_data.knowledge:
+	if data.knowledge > 0:
+		for i in data.knowledge:
 			card_ids.append("knowledge")
-	if avatar.player_data.happiness > 0:
-		for i in avatar.player_data.happiness:
+	if data.happiness > 0:
+		for i in data.happiness:
 			card_ids.append("happiness")
-	if not avatar.player_data.ability_cards.is_empty():
-		for id in avatar.player_data.ability_cards.keys():
+	if not data.ability_cards.is_empty():
+		for id in data.ability_cards.keys():
 			card_ids.append("id")
 	card_ids.append_array(EventManager.get_event_cards_for_player(avatar))
 	card_ids.append_array(FacilityManager.get_cards_for_player(avatar))
 	card_ids.append_array(GameManager.get_turn_cards_for_player(avatar))
 	card_ids.append_array(AbilityManager.get_turn_cards_for_player(avatar))
 
+	await get_tree().create_timer(0.5).timeout
+	card_ids.shuffle()
+
 	for id in card_ids:
+		if id == "crowding" and data.statuses.get("early_sleep", 0) > 0:
+			id = "smooth"
 		var resource := CARD_REGISTRY.load_entry(id) as PKUCardResource
 		if not resource:
 			continue
@@ -73,11 +80,19 @@ func draw_cards(count: int) -> void:
 	hand_changed.emit()
 
 func discard_all() -> void:
-	if hand_cards.is_empty():
-		return
+	for card in visual_drop_pile.cards.duplicate():
+		if is_instance_valid(card):
+			card.move_to(visual_discard_pile, 0.3)
+			if card.get_parent() and card.get_parent() is CardContainer:
+				card.position_offset = Vector2.ZERO
+				(card.get_parent() as CardContainer).arrange()
+
 	for card in hand_cards:
 		if is_instance_valid(card):
 			card.move_to(visual_discard_pile, 0.3)
+			if card.get_parent() and card.get_parent() is CardContainer:
+				card.position_offset = Vector2.ZERO
+				(card.get_parent() as CardContainer).arrange()
 	hand_cards.clear()
 	hand_changed.emit()
 
@@ -100,19 +115,80 @@ func play_card(card: Card) -> void:
 	hand_changed.emit()
 	_start_effects(card.card_data)
 
+func can_play(card: Card) -> bool:
+	var res = card.card_data
+	if not res is PKUCardResource:
+		return false
+	var pku = res as PKUCardResource
+	
+	if pku.card_cost > data.actionpoint:
+		return false
 
-# ==================== 新的效果处理链（可暂停） ====================
+	if pku.card_id == "study_alone" and data.statuses.get("study_alone", 0):
+		if pku.card_cost + 1 > data.actionpoint:
+			return false
+
+	if pku.money_cost > data.money:
+		return false
+
+	if pku.card_id == "stay_up" and data.statuses.get("early_sleep", 0) > 0:
+		return false
+
+	if pku.card_id == "early_sleep" and data.statuses.get("stay_up", 0) > 0:
+		return false
+
+	if pku.tags.has("study"):
+		for hc in hand_cards:
+			if hc.card_data is PKUCardResource and (hc.card_data as PKUCardResource).tags.has("call"):
+				return false   # 手中有呼唤牌，无法打出学习牌
+
+	for eff in pku.effects:
+		var type: String = eff.get("type", "")
+		match type:
+			"select_cards_to_discard":
+				# 检查手牌数量是否足够
+				if hand_cards.size() < eff["count"]:
+					return false
+			"select_cards_from_draw":
+				# 检查抽牌堆中符合类型的卡牌数量是否足够
+				var filter = eff.get("card_type", "")
+				var available = 0
+				for c in visual_draw_pile.cards:
+					var cr = c.card_data as PKUCardResource
+					if cr and (filter == "" or cr.card_type_str == filter):
+						available += 1
+				if available < eff["count"]:
+					return false
+			"select_player":
+				if not _can_select_player():
+					return false
+	return true
+
+func add_card_to_hand(card_id: String) -> void:
+	if not visual_hand_pile: return
+	var resource := CARD_REGISTRY.load_entry(card_id) as PKUCardResource
+	if not resource: return
+	var card := Card.new(resource)
+	card.move_to(visual_hand_pile, 0.3)
+	if not card.is_front_face:
+		card.flip()
+	hand_cards.append(card)
+	hand_changed.emit()
+
+# ==================== 效果处理链（可暂停） ====================
 
 func _start_effects(resource: CardResource) -> void:
 	if not resource is PKUCardResource:
 		return
 	var pku_card := resource as PKUCardResource
-	var pdata := avatar.player_data
 
 	# 扣费
-	pdata.modify_actionpoint(-pku_card.card_cost)
+	data.modify_actionpoint(-pku_card.card_cost)
+	data.modify_money(-pku_card.money_cost)
+	if pku_card.card_id == "study_alone" and data.statuses.get("study_alone", 0):
+		data.modify_actionpoint(-1)
 
-	if pku_card.card_type == PKUCardResource.CardType.ABILITY_TYPE:
+	if pku_card.card_type_str == "ability":
 		_handle_ability_play(pku_card)
 
 	# 初始化待处理列表
@@ -130,15 +206,15 @@ func _process_next_effect() -> void:
 		match type:
 			# ---------- 立即完成的效果（原有基础上补全） ----------
 			"modify_knowledge":
-				avatar.player_data.modify_knowledge(eff["value"])
+				data.modify_knowledge(eff["value"])
 			"modify_happiness":
-				avatar.player_data.modify_happiness(eff["value"])
+				data.modify_happiness(eff["value"])
 			"modify_health":
-				avatar.player_data.modify_health(eff["value"])
+				data.modify_health(eff["value"])
 			"modify_money":
-				avatar.player_data.modify_money(eff["value"])
+				data.modify_money(eff["value"])
 			"modify_actionpoint":
-				avatar.player_data.modify_actionpoint(eff["value"])
+				data.modify_actionpoint(eff["value"])
 			"modify_giver_knowledge":
 				rpc_id(_pending_card_resource.card_giver, "rpc_modify_knowledge", eff["value"])
 			"modify_giver_happiness":
@@ -150,22 +226,41 @@ func _process_next_effect() -> void:
 			"modify_giver_actionpoint":
 				rpc_id(_pending_card_resource.card_giver, "rpc_modify_actionpoint", eff["value"])
 			"next_turn_actionpoint_bonus":
-				avatar.player_data.next_turn_actionpoint_bonus += eff["value"]
+				data.next_turn_actionpoint_bonus += eff["value"]
 			"next_turn_draw_bonus":
-				avatar.player_data.next_turn_draw_bonus += eff["value"]
+				data.next_turn_draw_bonus += eff["value"]
 			"draw_cards":
 				draw_cards_immediate(eff["count"])
 			"add_card_to_self":
 				add_card_to_draw_pile(eff["card_id"])
-			"add_card_to_random_player":
-				_add_card_to_random_player(eff["card_id"])
 			"discard_cards_in_hand":
 				discard_cards_from_hand(eff["card_ids"])
-
+			"add_card_to_hand":
+				add_card_to_hand(eff["card_id"])
+			"set_status":
+				var key = eff["status"]
+				var val = eff.get("value", 0)
+				status_manager.change_player_status(key, val)
+			"stay_up":
+				status_manager.change_player_status("stay_up", eff["count"])
+			"study_alone":
+				status_manager.change_player_status("study_alone", eff["count"])
+			"early_sleep":
+				status_manager.change_player_status("early_sleep", eff["count"])
+			"consume_all_of_card_id":
+				consume_all_of_card_id(eff["card_id"])
+			"progress_game":
+				_progress_game(eff["game_id"])
+			"add_random_card_from_pool":
+				var pool: Array = eff.get("pool", [])
+				var count = eff.get("count", 0)
+				_add_random_card_from_pool(pool, count)
+			"discard_all_status_and_draw":
+				_discard_all_status_and_draw()
 			# ---------- 需要交互的效果：暂停执行 ----------
 			"select_cards_to_discard":
 				hand_selection_requested.emit(eff["count"], true)
-				return   # 暂停，等待回调
+				return   
 			"select_player":
 				player_selection_requested.emit(_pending_card_resource, eff)
 				return
@@ -222,17 +317,7 @@ func on_draw_selected(selected_cards: Array[Card]) -> void:
 	_process_next_effect()
 
 
-# ---------- 新增辅助方法 ----------
-
-func _add_card_to_random_player(card_id: String) -> void:
-	var avatars = get_tree().get_nodes_in_group("avatars")
-	var others: Array[Avatar] = []
-	for a in avatars:
-		if a != avatar:
-			others.append(a)
-	if others.is_empty(): return
-	var target: Avatar = others[randi() % others.size()]
-	target.card_manager.add_card_to_draw_pile(card_id)
+# ---------- 辅助方法 ----------
 
 func _apply_effect_on_target(sub_eff: Dictionary, target_peer_id: int) -> void:
 	match sub_eff["type"]:
@@ -268,22 +353,105 @@ func discard_cards_from_hand(card_ids: Array[String]) -> void:
 		hand_changed.emit()
 
 func _handle_ability_play(ability: PKUCardResource) -> void:
-	var pdata = avatar.player_data
 	var id = ability.card_id
 	var need = ability.required_count
 
 	# 递增已打出次数
-	var current = pdata.ability_cards.get(id, 0) + 1
-	pdata.ability_cards[id] = current
+	var current = data.ability_cards.get(id, 0) + 1
+	data.ability_cards[id] = current
 
 	if current >= need:
 		# 达到次数要求，获得能力
-		if not pdata.abilities.has(id):
-			pdata.abilities.append(id)
-		pdata.ability_cards.erase(id)
+		if not data.abilities.has(id):
+			data.abilities.append(id)
+		data.ability_cards.erase(id)
 
 func draw_cards_immediate(count: int) -> void:
 	draw_cards(count)
+
+func consume_all_of_card_id(target_id: String) -> void:
+	var to_move: Array[Card] = []
+	# 收集抽牌堆中的
+	if visual_draw_pile:
+		for card in visual_draw_pile.cards:
+			if card.card_data and card.card_data.card_id == target_id:
+				to_move.append(card)
+	# 收集手牌中的
+	for card in hand_cards:
+		if card.card_data and card.card_data.card_id == target_id:
+			to_move.append(card)
+	# 移动到弃牌堆
+	for card in to_move:
+		if is_instance_valid(card):
+			card.move_to(visual_discard_pile, 0.3)
+			# move_to 会自动从原 CardPile 移除，但手牌逻辑数组需要手动移除
+			if card in hand_cards:
+				hand_cards.erase(card)
+
+	if not to_move.is_empty():
+		hand_changed.emit()
+
+func _progress_game(game_id: String) -> void:
+	if not data.owned_games.has(game_id) or data.owned_games[game_id] <= 0:
+		return
+	data.owned_games[game_id] -= 1
+	if data.owned_games[game_id] == 0:
+		# 游戏通关奖励
+		data.modify_satisfaction(10)
+
+func _discard_all_status_and_draw() -> void:
+	var discarded = 0
+	var to_discard: Array[Card] = []
+	for card in hand_cards:
+		if card.card_data is PKUCardResource and (card.card_data as PKUCardResource).card_type_str == "status":
+			to_discard.append(card)
+	for card in to_discard:
+		card.move_to(visual_discard_pile, 0.3)
+		hand_cards.erase(card)
+		discarded += 1
+	if discarded > 0:
+		hand_changed.emit()
+		draw_cards(discarded)
+
+func _add_random_card_from_pool(pool: Array, count: int) -> void:
+	if pool.is_empty(): return
+	var working_pool = pool.duplicate()
+	for _i in range(count):
+		if working_pool.is_empty():
+			break
+		var idx = randi() % working_pool.size()
+		var chosen = working_pool[idx]
+		add_card_to_hand(chosen)
+		working_pool.remove_at(idx)
+
+func _can_select_player() -> bool:
+	# 检查是否存在至少一个其他玩家
+	var peers = multiplayer.get_peers()
+	var my_id = multiplayer.get_unique_id()
+	var has_other = false
+	if my_id == 1:
+		has_other = peers.size() > 0
+	else:
+		has_other = peers.size() > 1 or (peers.size() == 1 and not peers.has(1))
+	if not has_other:
+		return false
+
+	var tm = get_tree().get_first_node_in_group("turn_manager") as TurnManager	
+	if not tm or tm.action_order.is_empty():
+		return false
+
+	var my_idx = tm.action_order.find(my_id)
+	if my_idx == -1:
+		return false
+
+	# 构建候选目标：行动顺序晚于自己，且未被免疫
+	for i in range(my_idx + 1, tm.action_order.size()):
+		var target_id = tm.action_order[i]
+		var st = tm.player_statuses.get(target_id, {})
+		if st.get("immune_to_target", 0) == 0:
+			return true # 只要存在一个合法目标即可
+
+	return false
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_add_card_to_draw_pile(card_id: String, card_giver: int) -> void:
@@ -292,16 +460,16 @@ func rpc_add_card_to_draw_pile(card_id: String, card_giver: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_knowledge(value: int) -> void:
-	avatar.player_data.modify_knowledge(value)
+	data.modify_knowledge(value)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_happiness(value: int) -> void:
-	avatar.player_data.modify_happiness(value)
+	data.modify_happiness(value)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_health(value: int) -> void:
-	avatar.player_data.modify_health(value)
+	data.modify_health(value)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_money(value: int) -> void:
-	avatar.player_data.modify_money(value)
+	data.modify_money(value)

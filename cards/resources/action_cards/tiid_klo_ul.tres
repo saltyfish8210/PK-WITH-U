@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://6rl7oxegvxqc"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_k3n1l"]
+
+[resource]
+script = ExtResource("1_k3n1l")
+card_id = "tiid_klo_ul"
+card_name = "延缓时间 Tiid Klo Ul "
+card_type_str = "action"
+effects = Array[Dictionary]([{
+"status": "action_roll_bonus",
+"type": "set_status",
+"value": 1
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

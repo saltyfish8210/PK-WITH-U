@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://6obtvcotbqpe"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_ulbp6"]
+
+[resource]
+script = ExtResource("1_ulbp6")
+card_id = "stay_up"
+card_name = "熬夜"
+card_type_str = "action"
+required_count = 1
+card_cost = 1
+effects = Array[Dictionary]([{
+"status": "stay_up",
+"type": "set_status"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

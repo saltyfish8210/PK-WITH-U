@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://ki20bhyeyiqv"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_35ft6"]
+
+[resource]
+script = ExtResource("1_35ft6")
+card_id = "feim_zii_gron"
+card_name = "幻灵虚化 Feim Zii Gron"
+card_type_str = "action"
+effects = Array[Dictionary]([{
+"status": "immune_to_target",
+"type": "set_status",
+"value": 1
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

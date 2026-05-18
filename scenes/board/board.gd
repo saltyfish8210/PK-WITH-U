@@ -9,6 +9,7 @@ extends Control
 
 # ---------- 新增 UI ----------
 @export var card_selection_ui: Control
+@export var draw_selection_vbox: VBoxContainer
 @export var card_confirm_button: Button
 @export var player_list: Control
 @export var player_vbox: VBoxContainer
@@ -16,24 +17,31 @@ extends Control
 
 # ---------- 选择状态 ----------
 var players: Array = []
-var _selection_mode: String = ""                    # "hand"/"player"/"draw"
+var players_name: Dictionary = {}
+var _selection_mode: String = ""                    # "hand"/"draw"/"player"
 var _selection_count: int = 0
 var _selected_cards: Array[Card] = []
 var _hand_signal_connections: Array[Dictionary] = []
 var _player_selected_id: int = -1        # 当前选中的目标玩家 peer_id，-1 表示未选中
 var _player_buttons: Array[Button] = []  # 动态创建的按钮引用
+var _draw_selected_cards: Array[Card] = []
+var _draw_buttons: Array[Button] = []
+var _draw_selection_count: int = 0
+var _draw_selection_type: String = ""
 
 
 func _ready() -> void:
 	player_avatar.add_to_group("local_avatar")
+	turn_manager.add_to_group("turn_manager")
 	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
+	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
 	player_avatar.initialize()
 
 	if multiplayer.is_server():
 		turn_manager.start_game(multiplayer.get_peers())
 
 	if not multiplayer.is_server():
-		rpc_record_players.rpc(IdName.local_player_id)
+		rpc_record_players.rpc(IdName.local_player_id, IdName.local_player_name)
 		var cm := player_avatar.card_manager as CardManager
 		if cm:
 			cm.visual_draw_pile = draw_pile
@@ -51,18 +59,15 @@ func _ready() -> void:
 	if player_list:
 		player_list.visible = false
 
-
-# ---------- 结束回合 ----------
-#func _on_endtrun_button_pressed() -> void:
-#	turn_manager.player_end_action.rpc_id(1)
-
-
 # ---------- 打牌按钮 ----------
 func _on_drop_button_pressed() -> void:
 	if _selection_mode != "":
 		return          # 选择模式中不允许普通出牌
 	var card = hand_pile.selected
 	if card != null:
+		if not player_avatar.card_manager.can_play(card):
+			return
+		
 		card.position_offset = Vector2.ZERO
 		player_avatar.card_manager.play_card(card)
 		card.move_to(drop_pile)
@@ -77,15 +82,28 @@ func _on_hand_selection_requested(count: int, for_discard: bool) -> void:
 	_selected_cards.clear()
 	hand_pile.disable_selection()
 	_connect_hand_card_signals()
+	turn_manager.end_button.disabled = true
 	if card_selection_ui:
 		card_selection_ui.visible = true
 		card_confirm_button.disabled = true
 
+func _on_draw_selection_requested(count: int, card_type_filter: String) -> void:
+	_selection_mode = "draw"
+	_draw_selection_count = count
+	_draw_selection_type = card_type_filter
+	_draw_selected_cards.clear()
+	turn_manager.end_button.disabled = true
+	_show_draw_buttons()
+	if card_selection_ui:
+		card_selection_ui.visible = true
 
 func _on_player_selection_requested(card_data: PKUCardResource, effect: Dictionary) -> void:
 	_selection_mode = "player"
 	_player_selected_id = -1
+	turn_manager.end_button.disabled = true
 	_show_player_buttons()
+
+# ======================== 选择玩家 ========================
 
 func _show_player_buttons() -> void:
 	if not player_vbox or not player_list:
@@ -94,14 +112,26 @@ func _show_player_buttons() -> void:
 	for btn in _player_buttons:
 		btn.queue_free()
 	_player_buttons.clear()
+
+	var my_id = multiplayer.get_unique_id()
 	var others: Array[int] = []
 	for pid in players:
-		if pid != player_avatar.get_multiplayer_authority():
+		var st = turn_manager.player_statuses.get(pid, {})
+		if pid != my_id and st.get("immune_to_target", 0) == 0:
 			others.append(pid)
 
+	# 获取自己在行动顺序中的索引
+	var my_idx = turn_manager.action_order.find(my_id) if turn_manager else -1
+
 	for pid in others:
+		# 仅当目标玩家行动顺序晚于自己时才显示
+		if my_idx != -1:
+			var pid_idx = turn_manager.action_order.find(pid)
+			if pid_idx <= my_idx:   # 只允许索引大于自己的玩家
+				continue
+
 		var btn = Button.new()
-		var player_name = "Player " + str(pid)
+		var player_name = players_name[pid]
 		btn.text = player_name
 		btn.toggle_mode = true
 		btn.pressed.connect(_on_player_button_pressed.bind(btn, pid))
@@ -135,10 +165,8 @@ func _cleanup_player_selection() -> void:
 	player_list.visible = false
 	_selection_mode = ""
 	_player_selected_id = -1
+	turn_manager.end_button.disabled = false
 
-func _on_draw_selection_requested(count: int, card_type_filter: String) -> void:
-	# 留空，后续实现
-	print("Draw selection not implemented yet")
 
 
 func _on_confirm_selection() -> void:
@@ -147,11 +175,12 @@ func _on_confirm_selection() -> void:
 			player_avatar.card_manager.on_hand_selected(_selected_cards)
 			_cleanup_hand_selection()
 		"draw":
-			# 未实现
-			pass
+			player_avatar.card_manager.on_draw_selected(_draw_selected_cards)
+			_cleanup_draw_selection()
 	if card_selection_ui:
 		card_selection_ui.visible = false
 
+# ======================== 选择手牌 ========================
 
 ## 卡牌被点击（多选）
 func _on_hand_card_clicked(card: Card) -> void:
@@ -205,7 +234,57 @@ func _cleanup_hand_selection() -> void:
 	hand_pile.enable_selection()
 	_selection_mode = ""
 	_selection_count = 0
+	turn_manager.end_button.disabled = false
+
+# ======================== 选择抽牌堆 ========================
+
+func _show_draw_buttons() -> void:
+	if not draw_selection_vbox:
+		return
+	for btn in _draw_buttons:
+		btn.queue_free()
+	_draw_buttons.clear()
+
+	if not draw_pile or draw_pile.cards.is_empty():
+		return
+
+	for card in draw_pile.cards:
+		if not card or not card.card_data:
+			continue
+		if not card.card_data.card_type_str == _draw_selection_type:
+			continue
+		var btn = Button.new()
+		btn.text = card.card_data.card_name if card.card_data.card_name else "Unknown"
+		btn.toggle_mode = true
+		btn.pressed.connect(_on_draw_button_toggled.bind(btn, card))
+		draw_selection_vbox.add_child(btn)
+		_draw_buttons.append(btn)
+
+	card_confirm_button.disabled = true
+
+func _on_draw_button_toggled(btn: Button, card: Card) -> void:
+	if btn.button_pressed:
+		if _draw_selected_cards.size() >= _draw_selection_count:
+			btn.set_pressed_no_signal(false)
+			return
+		if not _draw_selected_cards.has(card):
+			_draw_selected_cards.append(card)
+	else:
+		_draw_selected_cards.erase(card)
+
+	card_confirm_button.disabled = (_draw_selected_cards.size() != _draw_selection_count)
+
+func _cleanup_draw_selection() -> void:
+	for btn in _draw_buttons:
+		btn.queue_free()
+	_draw_buttons.clear()
+	_draw_selected_cards.clear()
+	_selection_mode = ""
+	_draw_selection_count = 0
+	turn_manager.end_button.disabled = false
+
 
 @rpc("any_peer", "call_local", "reliable")
-func rpc_record_players(pid: int):
+func rpc_record_players(pid: int, pname: String):
 	players.append(pid)
+	players_name[pid] = pname

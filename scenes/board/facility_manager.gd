@@ -1,6 +1,6 @@
 extends Node
 
-const FACILITY_IDS: Array[String] = ["library"]
+const FACILITY_IDS: Array[String] = ["library", "canteen", "dormitory"]
 
 # 暂存：peer_id -> Array[String]
 var _pending_choices: Dictionary = {}
@@ -39,12 +39,19 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 		return ids
 
 	for facility_id in avatar.player_data.selected_facilities:
+		print("%s"% facility_id)
 		var pool: Array[String] = []
 		match facility_id:
 			"library":
-				pool.append_array(_repeat("study", 10))
+				pool.append_array(_repeat("study_alone", 10))
 				pool.append_array(_repeat("study_together", 5))
 				pool.append_array(_repeat("crowding", 5))
+			"canteen":
+				pool.append_array(_repeat("simple_meal", 15))
+				pool.append_array(_repeat("crowding", 5))
+			"dormitory":
+				pool.append_array(_repeat("stay_up", 1))
+				pool.append_array(_repeat("early_sleep", 1))
 			# 其他设施...
 			_:
 				continue
@@ -52,6 +59,7 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 			pool.shuffle()
 			pool = pool.slice(0, 5)
 		ids.append_array(pool)
+		pool.clear()
 
 	ids.shuffle()
 	return ids

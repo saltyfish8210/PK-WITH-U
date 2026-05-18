@@ -30,11 +30,13 @@ signal turn_ended(round_num: int)
 # ---------- 变量 ----------
 var players: Array = []             # 玩家 peer_id 列表
 var current_round: int = 1
-var current_action_index: int = 0   # 0:早, 1:中, 2:晚
-var action_names = ["morning", "afternoon", "evening"]
+var current_action_index: int = 0   # 0:早, 1:中, 2:晚, 3:午夜
+var action_names = ["morning", "afternoon", "evening", "midnight"]
 var current_phase: Phase = Phase.WAITING_TO_START
 var action_order: Array = []        # 本行动阶段玩家顺序
 var active_player_idx: int = -1
+
+var player_statuses: Dictionary = {}
 
 # ---------- 游戏启动 ----------
 func start_game(player_peer_ids: Array):
@@ -46,12 +48,20 @@ func start_game(player_peer_ids: Array):
 	current_action_index = 0
 	rpc_id(1, "rpc_debug_msg","游戏开始")
 	rpc("rpc_game_started", current_round)
+	GameManager.start_selection()
+	#begin_turn()
+
+func on_all_games_selected():
+	if not multiplayer.is_server():
+		return
+	GameManager.broadcast_choices()
+	# 广播后即可开始真正的回合流程
 	begin_turn()
 
 # ---------- 回合开始 ----------
 func begin_turn():
 	current_phase = Phase.TURN_EVENT
-	rpc_id(1, "rpc_debug_msg","回合开始")
+	rpc_id(1, "rpc_debug_msg","第%d回合开始" % current_round)
 	rpc("rpc_turn_started", current_round)
 	# 触发事件
 	trigger_events()
@@ -74,7 +84,6 @@ func select_facilities():
 	#on_all_facilities_selected()
 
 func on_all_facilities_selected():
-	rpc("_rpc_build_local_deck")
 	if not multiplayer.is_server():
 		return
 	FacilityManager.broadcast_choices()
@@ -87,20 +96,36 @@ func _continue_to_action_phase() -> void:
 
 # ---------- 行动阶段流程 ----------
 func start_action_phase():
-	if current_action_index >= 3:
+	if current_action_index >= 4:
 		end_turn()
 		return
 
 	current_phase = Phase.ACTION_SETUP
 	var action_name = action_names[current_action_index]
+	var active_players = players.duplicate()
+
+	if current_action_index == 3:   # midnight
+		active_players.clear()
+		for p in players:
+			var statuses = player_statuses.get(p, {})
+			if statuses.get("stay_up", 0) > 0:
+				active_players.append(p)
+		if active_players.is_empty():
+			clean_up_action()
+			return
 
 	# ---------- 随机逻辑：1d8 骰子，大者优先，骰值相同内部完全随机 ----------
 	# 1. 为每个玩家掷 1d8（1~8 整数）
 	var player_rolls = []
-	for p in players:
+	for p in active_players:
+		var st = player_statuses.get(p, {})
+		var bonus = 0
+		if st.get("action_roll_bonus", 0) > 0:
+			bonus += 3
+		print("%d bonus: %d"% [p, bonus])
 		player_rolls.append({
 			"peer": p,
-			"roll": randi_range(1, 8)
+			"roll": randi_range(1, 8) + bonus
 		})
 
 	# 2. 按骰值降序排序
@@ -165,7 +190,7 @@ func player_end_action():
 # 行动阶段清理
 func clean_up_action():
 	current_phase = Phase.ACTION_CLEANUP
-	rpc_id(1, "rpc_debug_msg","行动结束")
+	rpc_id(1, "rpc_debug_msg","%s行动结束" % action_names[current_action_index])
 	rpc("rpc_action_phase_cleaned_up")
 	action_phase_ended.emit(action_names[current_action_index])
 	current_action_index += 1
@@ -177,7 +202,7 @@ func clean_up_action():
 # ---------- 回合结束 ----------
 func end_turn():
 	current_phase = Phase.TURN_END
-	rpc_id(1, "rpc_debug_msg","回合结束")
+	rpc_id(1, "rpc_debug_msg","第%d回合结束" % current_round)
 	rpc("rpc_turn_ended", current_round)
 	rpc("_rpc_clear_selected_facilities")
 	turn_ended.emit(current_round)
@@ -272,6 +297,11 @@ func _rpc_clear_selected_facilities() -> void:
 @rpc("any_peer", "call_local", "reliable")
 func rpc_debug_msg(msg: String):
 	print("[server] ", msg)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_update_status(statuses: Dictionary) -> void:
+	var sender_id = multiplayer.get_remote_sender_id()
+	player_statuses[sender_id] = statuses
 
 # ---------- 辅助函数 ----------
 func enable_action_ui(enabled: bool) -> void:

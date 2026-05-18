@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://ce6bbwypguvyp"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_38tn8"]
+
+[resource]
+script = ExtResource("1_38tn8")
+card_id = "simple_meal"
+card_name = "普通饭菜"
+card_type_str = "action"
+card_effect = "选择并消耗抽牌堆中的2张状态牌，下回合+1费，下回合额外抽1张牌"
+effects = Array[Dictionary]([{
+"card_type": "status",
+"count": 2,
+"type": "select_cards_from_draw"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

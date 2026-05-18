@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://db11bteose4o7" path="res://scenes/avatar/player_hud.gd" id="8_gw514"]
 [ext_resource type="Script" uid="uid://cpu54qxwcf7xu" path="res://scenes/avatar/card_manager.gd" id="9_wpnwg"]
 [ext_resource type="Resource" uid="uid://fpehkbe160wp" path="res://cards/YardCards.tres" id="10_1qfub"]
+[ext_resource type="Script" uid="uid://do8u1c0oj8rrf" path="res://scenes/avatar/status_manager.gd" id="11_sysro"]
 
 [node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data", "card_manager")]
 offset_right = 94.0
@@ -98,10 +99,17 @@ happiness_label = NodePath("../Attributes/Happiness/Num")
 health_label = NodePath("../Attributes/Health/Num")
 actionpoint_label = NodePath("../Attributes/ActionPoint/Num")
 
-[node name="CardManager" type="Node" parent="." unique_id=489620309 node_paths=PackedStringArray("avatar")]
+[node name="CardManager" type="Node" parent="." unique_id=489620309 node_paths=PackedStringArray("avatar", "data", "status_manager")]
 script = ExtResource("9_wpnwg")
 CARD_REGISTRY = ExtResource("10_1qfub")
 avatar = NodePath("..")
+data = NodePath("../PlayerData")
+status_manager = NodePath("../StatusManager")
+
+[node name="StatusManager" type="Node" parent="." unique_id=336697530 node_paths=PackedStringArray("avatar", "data")]
+script = ExtResource("11_sysro")
+avatar = NodePath("..")
+data = NodePath("../PlayerData")
 
 [connection signal="actionpoint_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_actionpoint_changed"]
 [connection signal="happiness_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_happiness_changed"]

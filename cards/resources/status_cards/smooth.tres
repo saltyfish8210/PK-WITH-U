@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://dero1mmyso73e"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_bjtas"]
+
+[resource]
+script = ExtResource("1_bjtas")
+card_id = "smooth"
+card_name = "通畅"
+card_type = 2
+card_type_str = "status"
+card_cost = 1
+effects = Array[Dictionary]([{
+"count": 1,
+"type": "draw_cards"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

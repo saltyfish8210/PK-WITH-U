@@ -26,10 +26,10 @@ var next_turn_actionpoint_bonus: int
 var next_turn_draw_bonus: int
 
 var selected_facilities: Array[String] = []
-var owned_games: Array[String] = []
+var owned_games: Dictionary = {}
 var ability_cards: Dictionary = {}
 var abilities: Array[String] = []
-var statuses: Array[String] = []
+var statuses: Dictionary = {} 
 
 signal knowledge_changed(new_value: int)
 signal happiness_changed(new_value: int)

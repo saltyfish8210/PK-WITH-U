@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://c4kkktllygeo2"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_2au1s"]
+
+[resource]
+script = ExtResource("1_2au1s")
+card_id = "early_sleep"
+card_name = "早睡"
+card_type_str = "action"
+card_cost = 1
+effects = Array[Dictionary]([{
+"status": "early_sleep",
+"type": "set_status",
+"value": 2
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

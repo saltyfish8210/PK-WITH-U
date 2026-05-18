@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c8315v58tr66b" path="res://addons/simple_cards/card/card_resource/card_resource.gd" id="1_ir3wb"]
 [ext_resource type="Script" uid="uid://lhb5ry3o8icy" path="res://addons/simple_cards/deck/card_deck.gd" id="2_ah10i"]
-[ext_resource type="Resource" uid="uid://ck8kvlag2tfek" path="res://cards/resources/action_cards/study.tres" id="2_i343m"]
+[ext_resource type="Resource" uid="uid://ck8kvlag2tfek" path="res://cards/resources/action_cards/study_alone.tres" id="2_i343m"]
 
 [resource]
 script = ExtResource("2_ah10i")

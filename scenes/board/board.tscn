@@ -13,8 +13,10 @@
 [ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="11_j2n54"]
 [ext_resource type="PackedScene" uid="uid://ro8jqarq24v" path="res://scenes/facility/facility_button.tscn" id="12_kug5n"]
 [ext_resource type="Resource" uid="uid://d0uugxlfes3lp" path="res://cards/decks/library.tres" id="12_mvp8v"]
+[ext_resource type="Script" uid="uid://dew7f7pia4ddf" path="res://scenes/board/game_selection_ui.gd" id="13_55xd5"]
 [ext_resource type="Script" uid="uid://dy6aq445ux5gu" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
 [ext_resource type="Script" uid="uid://d3pbjds5xai2u" path="res://scenes/board/facility_selection_ui.gd" id="14_dj4mb"]
+[ext_resource type="PackedScene" uid="uid://dyigwebfvjhod" path="res://scenes/game/game_button.tscn" id="14_xu7li"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv4ni"]
 corner_radius_top_left = 20
@@ -59,7 +61,7 @@ corner_radius_bottom_left = 20
 script = ExtResource("10_jngt6")
 metadata/_custom_type_script = "uid://cle02hultetj5"
 
-[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar", "card_selection_ui", "card_confirm_button", "player_list", "player_vbox", "player_confirm_button")]
+[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar", "card_selection_ui", "draw_selection_vbox", "card_confirm_button", "player_list", "player_vbox", "player_confirm_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,6 +76,7 @@ drop_pile = NodePath("MarginContainer/VBoxContainer/MidContainer/CenterContainer
 turn_manager = NodePath("TurnManager")
 player_avatar = NodePath("MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
 card_selection_ui = NodePath("MarginContainer/CardSelectionUI")
+draw_selection_vbox = NodePath("MarginContainer/CardSelectionUI/VBoxContainer")
 card_confirm_button = NodePath("MarginContainer/CardSelectionUI/ConfirmButton")
 player_list = NodePath("MarginContainer/PlayerSelectionUI")
 player_vbox = NodePath("MarginContainer/PlayerSelectionUI/VBoxContainer")
@@ -431,6 +434,32 @@ offset_bottom = 123.5
 scale = Vector2(4, 4)
 
 [node name="ConfirmButton" type="Button" parent="MarginContainer/PlayerSelectionUI" unique_id=1034581231]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="GameSelectionUI" type="Control" parent="MarginContainer" unique_id=2001872735 node_paths=PackedStringArray("button_container", "confirm_button")]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+script = ExtResource("13_55xd5")
+button_container = NodePath("VBoxContainer")
+facility_button_scene = ExtResource("14_xu7li")
+confirm_button = NodePath("ConfirmButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GameSelectionUI" unique_id=2019739543]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/GameSelectionUI" unique_id=870281520]
 layout_mode = 0
 offset_left = 814.0
 offset_top = 353.5

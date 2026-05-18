@@ -4,7 +4,9 @@
 
 [resource]
 script = ExtResource("1_6qjv6")
+card_id = "happiness"
 card_name = "快乐"
+card_type_str = "action"
 card_effect = "抽2张牌"
 effects = Array[Dictionary]([{
 "count": 2,

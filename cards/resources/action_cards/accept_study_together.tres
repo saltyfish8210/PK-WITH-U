@@ -4,7 +4,9 @@
 
 [resource]
 script = ExtResource("1_iwold")
+card_id = "accept_study_together"
 card_name = "接受共同学习"
+card_type_str = "action"
 card_effect = "知识+1，给予你这张牌的玩家知识+1"
 card_cost = 1
 effects = Array[Dictionary]([{
@@ -14,4 +16,5 @@ effects = Array[Dictionary]([{
 "type": "modify_giver_knowledge",
 "value": 1
 }])
+tags = Array[String](["study"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

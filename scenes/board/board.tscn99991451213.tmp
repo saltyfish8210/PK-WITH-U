@@ -1,0 +1,489 @@
+[gd_scene format=3 uid="uid://uxefa4daopgk"]
+
+[ext_resource type="Script" uid="uid://grsav6158ryt" path="res://scenes/board/board.gd" id="1_w0prs"]
+[ext_resource type="Texture2D" uid="uid://bx4xi3pbl14dc" path="res://assets/img/widget/sun.png" id="2_hxlvt"]
+[ext_resource type="Texture2D" uid="uid://cs7771xmkbidr" path="res://assets/img/widget/moon.png" id="3_dj4mb"]
+[ext_resource type="Texture2D" uid="uid://cy3wcnjnlyqwg" path="res://assets/img/widget/star.png" id="4_kug5n"]
+[ext_resource type="PackedScene" uid="uid://t5vlxyiuwm6k" path="res://scenes/avatar/avatar.tscn" id="5_55xd5"]
+[ext_resource type="Script" uid="uid://d2l8uaoel5whd" path="res://addons/simple_cards/containers/pile/card_pile.gd" id="6_xu7li"]
+[ext_resource type="Script" uid="uid://b1s6x4iyt2pps" path="res://addons/simple_cards/shape/premade_shapes/line_shape.gd" id="7_bo4hw"]
+[ext_resource type="FontFile" uid="uid://cdj8ulmslfacw" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf" id="8_ctilb"]
+[ext_resource type="Script" uid="uid://bd88gl8rst8gu" path="res://scenes/board/hand.gd" id="9_vq54c"]
+[ext_resource type="Script" uid="uid://cle02hultetj5" path="res://addons/simple_cards/shape/premade_shapes/stack_shape.gd" id="10_jngt6"]
+[ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="11_j2n54"]
+[ext_resource type="PackedScene" uid="uid://ro8jqarq24v" path="res://scenes/facility/facility_button.tscn" id="12_kug5n"]
+[ext_resource type="Resource" uid="uid://d0uugxlfes3lp" path="res://cards/decks/library.tres" id="12_mvp8v"]
+[ext_resource type="Script" uid="uid://dew7f7pia4ddf" path="res://scenes/board/game_selection_ui.gd" id="13_55xd5"]
+[ext_resource type="Script" uid="uid://dy6aq445ux5gu" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
+[ext_resource type="Script" uid="uid://d3pbjds5xai2u" path="res://scenes/board/facility_selection_ui.gd" id="14_dj4mb"]
+[ext_resource type="PackedScene" uid="uid://dyigwebfvjhod" path="res://scenes/game/game_button.tscn" id="14_xu7li"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv4ni"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n230i"]
+
+[sub_resource type="Resource" id="Resource_mwcd8"]
+script = ExtResource("7_bo4hw")
+metadata/_custom_type_script = "uid://b1s6x4iyt2pps"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3r7o"]
+bg_color = Color(0.8595064, 0.71431255, 0.37018424, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 8
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxjtj"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wmvsh"]
+
+[sub_resource type="Resource" id="Resource_w0prs"]
+script = ExtResource("7_bo4hw")
+metadata/_custom_type_script = "uid://b1s6x4iyt2pps"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mvl7x"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c3r7o"]
+
+[sub_resource type="Resource" id="Resource_ba0us"]
+script = ExtResource("10_jngt6")
+metadata/_custom_type_script = "uid://cle02hultetj5"
+
+[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar", "card_selection_ui", "draw_selection_vbox", "card_confirm_button", "player_list", "player_vbox", "player_confirm_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w0prs")
+draw_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
+hand_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel/CardHand")
+discard_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer/DiscardZonePanel/DiscardPile")
+drop_pile = NodePath("MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
+turn_manager = NodePath("TurnManager")
+player_avatar = NodePath("MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
+card_selection_ui = NodePath("MarginContainer/CardSelectionUI")
+draw_selection_vbox = NodePath("MarginContainer/CardSelectionUI/VBoxContainer")
+card_confirm_button = NodePath("MarginContainer/CardSelectionUI/ConfirmButton")
+player_list = NodePath("MarginContainer/PlayerSelectionUI")
+player_vbox = NodePath("MarginContainer/PlayerSelectionUI/VBoxContainer")
+player_confirm_button = NodePath("MarginContainer/PlayerSelectionUI/ConfirmButton")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=579357866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1201782490]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=534376356]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TopContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1387006371]
+layout_mode = 2
+
+[node name="TurnIndicator" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopContainer" unique_id=93683875]
+layout_mode = 2
+
+[node name="SunIndicator" type="TextureRect" parent="MarginContainer/VBoxContainer/TopContainer/TurnIndicator" unique_id=1197221313]
+layout_mode = 2
+texture = ExtResource("2_hxlvt")
+
+[node name="MoonIndicator" type="TextureRect" parent="MarginContainer/VBoxContainer/TopContainer/TurnIndicator" unique_id=622701449]
+layout_mode = 2
+texture = ExtResource("3_dj4mb")
+
+[node name="StarIndicator" type="TextureRect" parent="MarginContainer/VBoxContainer/TopContainer/TurnIndicator" unique_id=1781751849]
+layout_mode = 2
+texture = ExtResource("4_kug5n")
+
+[node name="MidContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=326110676]
+layout_mode = 2
+alignment = 1
+
+[node name="LeftContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MidContainer" unique_id=70367067]
+layout_mode = 2
+theme_override_constants/margin_top = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MidContainer/LeftContainer" unique_id=1947974481]
+layout_mode = 2
+
+[node name="PlayerLeftAvatar" parent="MarginContainer/VBoxContainer/MidContainer/LeftContainer/VBoxContainer" unique_id=1568038150 instance=ExtResource("5_55xd5")]
+layout_mode = 2
+
+[node name="CenterContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MidContainer" unique_id=828686174]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 105
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 105
+
+[node name="DropZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer" unique_id=2139241975]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fv4ni")
+
+[node name="DropPile" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel" unique_id=1404689267]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_n230i")
+script = ExtResource("6_xu7li")
+show_cards = true
+face_up = true
+shape = SubResource("Resource_mwcd8")
+max_cards = 255
+metadata/_custom_type_script = "uid://d2l8uaoel5whd"
+
+[node name="DropButton" type="Button" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel" unique_id=1476525136]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="RightContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MidContainer" unique_id=1892091276]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MidContainer/RightContainer" unique_id=597040541]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="PlayerUpAvatar" parent="MarginContainer/VBoxContainer/MidContainer/RightContainer/VBoxContainer" unique_id=2062497607 instance=ExtResource("5_55xd5")]
+layout_mode = 2
+
+[node name="PlayerRightAvatar" parent="MarginContainer/VBoxContainer/MidContainer/RightContainer/VBoxContainer" unique_id=1766071474 instance=ExtResource("5_55xd5")]
+layout_mode = 2
+
+[node name="BottomContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=95290199]
+layout_mode = 2
+
+[node name="ActionPointLabel" type="Label" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=97724970]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
+theme_override_font_sizes/font_size = 24
+text = "AP"
+
+[node name="ActionPoint1" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=559576801]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint2" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=331737729]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint3" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=1632856128]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint4" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=524748478]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint5" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=2028996778]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint6" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=682516686]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint7" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=1609510180]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint8" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=531833529]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint9" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=1649306436]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint10" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=1439595532]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint11" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=558346747]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="ActionPoint12" type="Panel" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=339015197]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=400734256]
+layout_mode = 2
+
+[node name="SelfContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1628334100]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/SelfContainer" unique_id=1247358365]
+layout_mode = 2
+
+[node name="PlayerDownAvatar" parent="MarginContainer/VBoxContainer/SelfContainer/VBoxContainer" unique_id=1695241026 instance=ExtResource("5_55xd5")]
+layout_mode = 2
+
+[node name="EndtrunButton" type="Button" parent="MarginContainer/VBoxContainer/SelfContainer/VBoxContainer" unique_id=1472319708]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.40451097, 0.40451103, 0.40451208, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
+theme_override_font_sizes/font_size = 32
+text = "结束回合"
+
+[node name="HandMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/SelfContainer" unique_id=1030286814]
+layout_mode = 2
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="HandZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer" unique_id=1401016482]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dxjtj")
+
+[node name="CardHand" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel" unique_id=1958407991]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wmvsh")
+script = ExtResource("9_vq54c")
+shape = SubResource("Resource_w0prs")
+max_cards = 255
+metadata/_custom_type_script = "uid://bd88gl8rst8gu"
+
+[node name="DrawMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/SelfContainer" unique_id=774096410]
+layout_mode = 2
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="DrawZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer" unique_id=505836421]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mvl7x")
+
+[node name="DrawPile" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel" unique_id=159665256]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_c3r7o")
+script = ExtResource("6_xu7li")
+show_cards = true
+shape = SubResource("Resource_ba0us")
+max_cards = 255
+metadata/_custom_type_script = "uid://d2l8uaoel5whd"
+
+[node name="DrawButton" type="Button" parent="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel" unique_id=2141094555]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DiscardMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/SelfContainer" unique_id=749844946]
+layout_mode = 2
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="DiscardZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer" unique_id=1546328170]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mvl7x")
+
+[node name="DiscardPile" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer/DiscardZonePanel" unique_id=1299972470]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_c3r7o")
+script = ExtResource("6_xu7li")
+show_cards = true
+shape = SubResource("Resource_ba0us")
+max_cards = 255
+metadata/_custom_type_script = "uid://d2l8uaoel5whd"
+
+[node name="FacilitySelectionUI" type="Control" parent="MarginContainer" unique_id=1270654777 node_paths=PackedStringArray("button_container", "confirm_button")]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+script = ExtResource("14_dj4mb")
+button_container = NodePath("VBoxContainer")
+facility_button_scene = ExtResource("12_kug5n")
+confirm_button = NodePath("ConfirmButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/FacilitySelectionUI" unique_id=1058110882]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/FacilitySelectionUI" unique_id=1214938568]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="CardSelectionUI" type="Control" parent="MarginContainer" unique_id=984691215]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CardSelectionUI" unique_id=1926142218]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/CardSelectionUI" unique_id=31099957]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="PlayerSelectionUI" type="Control" parent="MarginContainer" unique_id=946848823]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PlayerSelectionUI" unique_id=783436081]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/PlayerSelectionUI" unique_id=1034581231]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="GameSelectionUI" type="Control" parent="MarginContainer" unique_id=2001872735 node_paths=PackedStringArray("button_container", "confirm_button")]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+script = ExtResource("13_55xd5")
+button_container = NodePath("VBoxContainer")
+facility_button_scene = ExtResource("14_xu7li")
+confirm_button = NodePath("ConfirmButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GameSelectionUI" unique_id=2019739543]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 28.5
+offset_right = 391.75
+offset_bottom = 123.5
+scale = Vector2(4, 4)
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/GameSelectionUI" unique_id=870281520]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 353.5
+offset_right = 931.0
+offset_bottom = 451.0
+text = "确认"
+
+[node name="TestCardDeckManager" type="Node" parent="." unique_id=1795604600]
+script = ExtResource("11_j2n54")
+deck = ExtResource("12_mvp8v")
+metadata/_custom_type_script = "uid://bisyk4bowdvsf"
+
+[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile")]
+script = ExtResource("13_hxlvt")
+player_avatar = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
+end_button = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton")
+draw_button = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawButton")
+drop_button = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropButton")
+hand_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel/CardHand")
+draw_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
+drop_pile = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropButton" to="." method="_on_drop_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton" to="TurnManager" method="_on_endtrun_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawButton" to="TurnManager" method="_on_draw_button_pressed"]
+[connection signal="pressed" from="MarginContainer/CardSelectionUI/ConfirmButton" to="." method="_on_confirm_selection"]
+[connection signal="pressed" from="MarginContainer/PlayerSelectionUI/ConfirmButton" to="." method="_on_player_confirm"]
