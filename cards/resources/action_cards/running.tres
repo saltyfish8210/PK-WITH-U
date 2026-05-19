@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cny4rdxirpakk"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_a14pn"]
+
+[resource]
+script = ExtResource("1_a14pn")
+card_id = "running"
+card_name = "跑步"
+card_type_str = "action"
+card_cost = 3
+effects = Array[Dictionary]([{
+"type": "modify_mileage",
+"value": 10
+}, {
+"ability_id": "healthy_body",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

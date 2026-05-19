@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://c1yejs5u2ysp4"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_8grbi"]
+
+[resource]
+script = ExtResource("1_8grbi")
+card_id = "watch_moon_box"
+card_name = "《大话西游》"
+card_type = 1
+card_type_str = "ability"
+card_cost = 1
+effects = Array[Dictionary]([{
+"ability_id": "moon_box",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

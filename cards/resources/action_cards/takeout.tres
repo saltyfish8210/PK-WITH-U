@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://b1nmmvbf23vmr"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_1bx3e"]
+
+[resource]
+script = ExtResource("1_1bx3e")
+card_id = "takeout"
+card_name = "外卖"
+card_type_str = "action"
+effects = Array[Dictionary]([{
+"type": "modify_actionpoint",
+"value": 1
+}, {
+"count": 1,
+"type": "draw_cards"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

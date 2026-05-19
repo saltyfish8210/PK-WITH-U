@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://bjr8tuf7lsbv8"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_f5mxv"]
+
+[resource]
+script = ExtResource("1_f5mxv")
+card_id = "read_run_talk"
+card_name = "《当我谈跑步时我谈些什么》"
+card_type = 1
+card_type_str = "ability"
+card_cost = 1
+effects = Array[Dictionary]([{
+"ability_id": "run_talk",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

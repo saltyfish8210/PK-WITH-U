@@ -22,4 +22,5 @@ effects = Array[Dictionary]([{
 "pool": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul"],
 "type": "add_random_card_from_pool"
 }])
+tags = Array[String](["game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

@@ -11,7 +11,7 @@ class_name PlayerData
 @export var initial_health: int = 5
 @export var initial_money: int = 2000
 @export var knowledge_decay: int = 2
-@export var happiness_decay: int = 1
+@export var happiness_decay: int = 2
 @export var max_actionpoint: int = 3
 
 var player_id: int
@@ -22,10 +22,11 @@ var health: int
 var money: int
 var satisfaction: int
 var actionpoint: int
+var mileage: int 
 var _propagating: bool = false
 
-var next_turn_actionpoint_bonus: int
-var next_turn_draw_bonus: int
+var next_action_actionpoint_bonus: int
+var next_action_draw_bonus: int
 
 var selected_facilities: Array[String] = []
 var owned_games: Dictionary = {}
@@ -39,6 +40,7 @@ signal health_changed(new_value: int)
 signal money_changed(new_value: int)
 signal actionpoint_changed(new_value: int)
 signal satisfaction_changed(new_value: int)
+signal mileage_changed(new_value: int)
 
 func _ready() -> void:
 	pass
@@ -54,12 +56,15 @@ func initialize() -> void:
 	money = initial_money
 	actionpoint = max_actionpoint
 	satisfaction = 0
-	next_turn_actionpoint_bonus = 0
-	next_turn_draw_bonus = 0
+	next_action_actionpoint_bonus = 0
+	next_action_draw_bonus = 0
+	mileage = -1
 	player_hud.initialize_display()
 
 func modify_knowledge(delta: int) -> void:
 	if multiplayer.is_server():
+		return
+	if delta < 0 and statuses.get("defending", 0) > 0:
 		return
 	var old = knowledge
 	knowledge = clampi(knowledge + delta, 0, max_knowledge)
@@ -91,6 +96,7 @@ func modify_money(delta: int) -> void:
 	if multiplayer.is_server():
 		return
 	money = maxi(money + delta, 0)
+	print("money: %d" % money)
 	money_changed.emit(money)
 	#_sync_money.rpc(money)
 
@@ -107,15 +113,26 @@ func modify_satisfaction(delta: int) -> void:
 	satisfaction_changed.emit(satisfaction)
 	# _sync_satisfaction.rpc(satisfaction)
 
-func apply_turn_effects() -> void:
+func modify_mileage(delta: int) -> void:
+	if multiplayer.is_server():
+		return
+	if mileage < 0:
+		return
+	mileage = maxi(mileage + delta, 0)   # 里程不低于0
+	print("mile: %d" % mileage)
+	mileage_changed.emit(mileage)
+
+func apply_turn_effects(current_round: int) -> void:
 	if multiplayer.is_server():
 		return
 	modify_knowledge(-knowledge_decay)
 	modify_happiness(-happiness_decay)
+	if current_round % 4 == 0:
+		modify_money(2000)
 
 func apply_action_effects() -> void:
-	modify_actionpoint(max_actionpoint - actionpoint + next_turn_actionpoint_bonus)
-	next_turn_actionpoint_bonus = 0
+	modify_actionpoint(max_actionpoint - actionpoint + next_action_actionpoint_bonus)
+	next_action_actionpoint_bonus = 0
 
 
 # ---------- RPC 方法 ----------
@@ -151,12 +168,14 @@ func _sync_money(value: int) -> void:
 func _portal_propagate(type: String, delta: int) -> void:
 	if _propagating: return
 	if not card_manager: return
+	var gived = []
 	var my_id = IdName.local_player_id
 	for card in card_manager.hand_cards:
 		if card.card_data and (card.card_data as PKUCardResource).card_id == "portal":
 			var giver = (card.card_data as PKUCardResource).card_giver
-			if giver != -1 and giver != my_id:
+			if giver != -1 and giver != my_id and not giver in gived:
 				_propagating = true
+				giver.append(giver)
 				if type == "knowledge":
 					card_manager.rpc_id(giver, "rpc_modify_knowledge", delta)
 				elif type == "happiness":

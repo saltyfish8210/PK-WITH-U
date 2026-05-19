@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://b8qwjtc3bimfu"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_1skc1"]
+
+[resource]
+script = ExtResource("1_1skc1")
+card_id = "watch_after_sun"
+card_name = "《晒后假日》"
+card_type = 1
+card_type_str = "ability"
+card_cost = 1
+effects = Array[Dictionary]([{
+"ability_id": "aftersun",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

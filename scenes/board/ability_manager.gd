@@ -1,28 +1,49 @@
+# ability_manager.gd
 extends Node
 
 # ---------- 所有能力 ID 列表 ----------
 const ALL_ABILITY_IDS: Array[String] = [
 	"early_bird",
-	"strong_body",
-	"same_happiness",
+	"night_cat",
 	"guitar",
 	"dragonborn",
-	"ai"
+	"ai",
+	"portal",
+	"healthy_body",
+	"untouchable",
+	"aftersun",
+	"moon_box",
+	"crime",
+	"solitude",
+	"run_talk",
+	"grind_king"
 ]
 
 const ABILITY_INIT_COUNT = {
-	"same_happiness": 3,   
-	# 其他需要累积触发的能力...
+	"healthy_body": 6,   
+	"guitar": 1,
+	"untouchable": 3,
+	"aftersun": 2,
+	"moon_box": 2,
+	"crime": 3,
+	"solitude": 3,
+	"run_talk": 2,
+	"night_cat": 6,
+	"early_bird": 6,
+	"grind_king": 6
 }
 
 # 每回合提供额外卡牌的能力配置（ID -> 卡牌列表）
 const ABILITY_EXTRA_CARDS = {
-	"dragonborn": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul"]
+	"dragonborn": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul"],
+	"aftersun": ["happiness", "pain"],
+	"moon_box": ["moonlight_box"]
 }
 
 
 static func get_ability_initial_count(ability_id: String) -> int:
-	return ABILITY_INIT_COUNT[ability_id] 
+	return ABILITY_INIT_COUNT.get(ability_id, 1)
+
 
 func changer_player_ability(ability_id: String, data: PlayerData, i: int) -> void:
 	data.abilities[ability_id] = data.abilities.get(ability_id, 0) + i
@@ -32,6 +53,7 @@ func changer_player_ability(ability_id: String, data: PlayerData, i: int) -> voi
 	if tm:
 		tm.player_abilities[IdName.local_player_id] = data.abilities.duplicate()
 		tm.rpc_update_ability.rpc(data.abilities.duplicate())
+
 
 # 返回本回合应加入牌库的卡牌 ID
 static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
@@ -43,7 +65,7 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 
 	# 已获得的能力提供的额外卡牌
 	for ability_id in data.abilities:
-		if data.abilities[ability_id] == 0:         # 只处理已完成的能力
+		if data.abilities[ability_id] == 0:
 			if ABILITY_EXTRA_CARDS.has(ability_id):
 				ids.append_array(ABILITY_EXTRA_CARDS[ability_id])
 
@@ -90,20 +112,34 @@ static func on_action_end(avatar: Avatar, action_name: String) -> void:
 static func _apply_turn_start_effect(ability_id: String, avatar: Avatar, round: int) -> void:
 	match ability_id:
 		"guitar":
-			if round % 2 == 0:
-				avatar.player_data.modify_happiness(1)
-		# 其他能力效果可继续添加
+			avatar.player_data.modify_happiness(1)
+		"portal":
+			var cm = avatar.card_manager
+			if cm:
+				var my_id = avatar.get_multiplayer_authority()
+				var peers = cm.multiplayer.get_peers()
+				for pid in peers:
+					if pid != my_id and pid != 1:
+						for i in range(3):
+							cm.rpc_id(pid, "rpc_add_card_to_draw_pile", "portal", false)
+		# aftersun 和 moon_box 已通过 ABILITY_EXTRA_CARDS 自动添加，无需单独处理
 
 static func _apply_turn_end_effect(ability_id: String, avatar: Avatar, round: int) -> void:
-	# 示例：同乐（需要跨玩家数据，暂不实现）
+	# 暂无
 	pass
 
 static func _apply_action_start_effect(ability_id: String, avatar: Avatar, action_name: String) -> void:
 	match ability_id:
-		"strong_body":
+		"healthy_body":
 			avatar.player_data.modify_actionpoint(1)
 		"ai":
 			_apply_ai_effect(avatar)
+		"crime":
+			if avatar.player_data.happiness <= 1:
+				avatar.player_data.modify_actionpoint(1)
+		"night_cat":
+			if action_name == "midnight":
+				avatar.player_data.modify_actionpoint(1)
 
 static func _apply_action_end_effect(ability_id: String, avatar: Avatar, action_name: String) -> void:
 	# 暂无
@@ -116,11 +152,9 @@ static func _apply_ai_effect(avatar: Avatar) -> void:
 
 	var playable_cards: Array[Card] = []
 	for card in cm.visual_draw_pile.cards:
-		# 忽略费用检查，但必须满足其他条件（状态、标签、交互等）
-		if not cm.can_play(card, true):   # 注意：CardManager.can_play 需要支持 ignore_cost 参数
+		if not cm.can_play(card, true):
 			continue
 
-		# 排除需要手动交互的卡牌（效果类型以 "select_" 开头）
 		var card_resource = card.card_data as PKUCardResource
 		if card_resource:
 			var has_interactive = false
@@ -135,5 +169,11 @@ static func _apply_ai_effect(avatar: Avatar) -> void:
 
 	if not playable_cards.is_empty():
 		var chosen = playable_cards[randi() % playable_cards.size()]
-		print("ai 打出 %s" % chosen.card_data.card_name)
 		cm.play_card_from_draw_free(chosen)
+
+
+# ---------- 工具方法 ----------
+
+# 检查某能力是否激活
+static func is_ability_active(avatar: Avatar, ability_id: String) -> bool:
+	return avatar.player_data.abilities.get(ability_id, -1) == 0

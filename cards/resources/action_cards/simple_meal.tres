@@ -6,8 +6,14 @@
 script = ExtResource("1_38tn8")
 card_id = "simple_meal"
 card_name = "普通饭菜"
+card_type = null
 card_type_str = "action"
-card_effect = "选择并消耗抽牌堆中的2张状态牌，下回合+1费，下回合额外抽1张牌"
+card_effect = null
+card_desc = null
+card_giver = null
+required_count = null
+card_cost = null
+money_cost = 250
 effects = Array[Dictionary]([{
 "card_type": "status",
 "count": 2,
@@ -16,4 +22,7 @@ effects = Array[Dictionary]([{
 "type": "modify_actionpoint",
 "value": "1"
 }])
+tags = null
+front_layout_name = null
+back_layout_name = null
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

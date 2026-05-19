@@ -64,7 +64,6 @@ func begin_turn():
 	current_phase = Phase.TURN_EVENT
 	rpc_id(1, "rpc_debug_msg","第%d回合开始" % current_round)
 	rpc("rpc_turn_started", current_round)
-	process_turn_start_effects.rpc(current_round)
 	# 触发事件
 	trigger_events()
 
@@ -94,6 +93,7 @@ func on_all_facilities_selected():
 
 func _continue_to_action_phase() -> void:
 	rpc("_rpc_build_local_deck")
+	process_turn_start_effects.rpc(current_round)
 	start_action_phase()
 
 # ---------- 行动阶段流程 ----------
@@ -120,10 +120,8 @@ func start_action_phase():
 	# 1. 为每个玩家掷 1d8（1~8 整数）
 	var player_rolls = []
 	for p in active_players:
-		var st = player_statuses.get(p, {})
-		var bonus = 0
-		if st.get("action_roll_bonus", 0) > 0:
-			bonus += 3
+		var bonus = _get_roll_bonus(p)
+		
 		print("%d bonus: %d"% [p, bonus])
 		player_rolls.append({
 			"peer": p,
@@ -243,7 +241,7 @@ func process_turn_start_effects(round: int):
 
 @rpc("authority", "call_remote", "reliable")
 func process_turn_end_effects(round: int):
-	player_avatar.apply_turn_effects()
+	player_avatar.apply_turn_effects(current_round)
 	AbilityManager.on_turn_end(player_avatar, round)
 
 @rpc("authority", "call_remote", "reliable")
@@ -317,7 +315,7 @@ func rpc_update_status(statuses: Dictionary) -> void:
 	player_statuses[sender_id] = statuses
 
 @rpc("any_peer", "call_remote", "reliable")
-func rpc_update_ability(abiities: Array) -> void:
+func rpc_update_ability(abiities: Dictionary) -> void:
 	var sender_id = multiplayer.get_remote_sender_id()
 	player_abilities[sender_id] = abiities
 
@@ -349,8 +347,11 @@ func _on_endtrun_button_pressed() -> void:
 func _on_draw_button_pressed() -> void:
 	# 本地抽牌
 	if player_avatar and player_avatar.card_manager:
-		player_avatar.card_manager.draw_cards(5 + player_avatar.player_data.next_turn_draw_bonus)
-		player_avatar.player_data.next_turn_draw_bonus = 0
+		var draw_bonus = player_avatar.player_data.next_action_draw_bonus
+		if player_avatar.player_data.abilities.get("healthy_body", -1) == 0:
+			draw_bonus += 1
+		player_avatar.card_manager.draw_cards(5 + draw_bonus)
+		player_avatar.player_data.next_action_draw_bonus = 0
 	# 抽牌按钮完成任务，禁用并断开信号
 	if draw_button:
 		draw_button.disabled = true
@@ -360,6 +361,16 @@ func _on_draw_button_pressed() -> void:
 		end_button.disabled = false
 	if drop_button:
 		drop_button.disabled = false
+
+func _get_roll_bonus(p: int) -> int:
+	var bonus = 0
+	var st = player_statuses.get(p, {})
+	var ab = player_abilities.get(p, {})
+	if st.get("action_roll_bonus", 0) > 0:
+		bonus += 3
+	if ab.get("early_bird", -1) == 0 and action_names[current_action_index] == "morning":
+		bonus += 3
+	return bonus
 
 func _update_ui_for_new_phase():
 	# 重置 UI 状态

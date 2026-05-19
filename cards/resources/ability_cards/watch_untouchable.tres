@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cprrcxi72pxn2"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_o8q0q"]
+
+[resource]
+script = ExtResource("1_o8q0q")
+card_id = "watch_untouchable"
+card_name = "《触不可及》"
+card_type = 1
+card_type_str = "ability"
+card_cost = 1
+effects = Array[Dictionary]([{
+"ability_id": "untouchable",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

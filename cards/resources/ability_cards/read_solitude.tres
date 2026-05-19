@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://bwiqphw2crsk8"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_wro4o"]
+
+[resource]
+script = ExtResource("1_wro4o")
+card_id = "read_solitude"
+card_name = "《百年孤独》"
+card_type = 1
+card_type_str = "ability"
+card_cost = 1
+effects = Array[Dictionary]([{
+"ability_id": "solitude",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

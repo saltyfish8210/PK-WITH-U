@@ -120,19 +120,25 @@ func _show_player_buttons() -> void:
 		if pid != my_id and st.get("immune_to_target", 0) == 0:
 			others.append(pid)
 
-	# 获取自己在行动顺序中的索引
+	# 百年孤独能力：允许选择自己
+	if AbilityManager.is_ability_active(player_avatar, "solitude"):
+		if not others.has(my_id):
+			others.append(my_id)
+
 	var my_idx = turn_manager.action_order.find(my_id) if turn_manager else -1
 
 	for pid in others:
-		# 仅当目标玩家行动顺序晚于自己时才显示
-		if my_idx != -1:
+		# 行动顺序限制（仅对其他人）
+		if my_idx != -1 and pid != my_id:
 			var pid_idx = turn_manager.action_order.find(pid)
-			if pid_idx <= my_idx:   # 只允许索引大于自己的玩家
+			if pid_idx <= my_idx:
 				continue
 
 		var btn = Button.new()
-		var player_name = players_name[pid]
-		btn.text = player_name
+		if pid == my_id:
+			btn.text = "you"
+		else:
+			btn.text = players_name[pid]
 		btn.toggle_mode = true
 		btn.pressed.connect(_on_player_button_pressed.bind(btn, pid))
 		player_vbox.add_child(btn)

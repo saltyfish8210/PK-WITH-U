@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cbysxa6pca242"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_bnw2t"]
+
+[resource]
+script = ExtResource("1_bnw2t")
+card_id = "order_takeout"
+card_name = "点外卖"
+card_type_str = "action"
+money_cost = 500
+effects = Array[Dictionary]([{
+"type": "modify_happiness",
+"value": 1
+}, {
+"card_id": "take_out",
+"type": "add_card_to_self"
+}, {
+"card_id": "mistake_takeout",
+"count": 1,
+"type": "add_card_to_all_others"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

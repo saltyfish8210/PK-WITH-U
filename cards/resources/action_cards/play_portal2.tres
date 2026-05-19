@@ -24,4 +24,5 @@ effects = Array[Dictionary]([{
 "count": 1,
 "type": "select_card_from_hand_to_draw_top"
 }])
+tags = Array[String](["game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

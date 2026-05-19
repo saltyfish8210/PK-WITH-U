@@ -15,11 +15,12 @@ effects = Array[Dictionary]([{
 "card_id": "call_of_portal2",
 "type": "consume_all_of_card_id"
 }, {
-"game_id": "portal2",
+"game_id": "portal2_together",
 "type": "progress_game"
 }, {
 "card_id": "portal",
 "count": 2,
 "type": "add_card_to_all_others"
 }])
+tags = Array[String](["game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

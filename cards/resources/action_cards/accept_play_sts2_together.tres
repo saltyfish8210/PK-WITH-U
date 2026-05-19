@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://bw2dsijgxl5b1"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_3qr3m"]
+
+[resource]
+script = ExtResource("1_3qr3m")
+card_id = "accept_play_sts2_together"
+card_name = "握吉他"
+card_type_str = "action"
+card_cost = 1
+effects = Array[Dictionary]([{
+"type": "modify_happiness",
+"value": 1
+}, {
+"count": 1,
+"pool": ["strike", "defend"],
+"type": "add_random_card_from_pool"
+}])
+tags = Array[String](["game"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

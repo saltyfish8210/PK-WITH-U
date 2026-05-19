@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://dkbqddet6cpd0"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_iwold"]
+
+[resource]
+script = ExtResource("1_iwold")
+card_id = "accept_running_together"
+card_name = "接受一起跑步"
+card_type_str = "action"
+card_cost = 2
+effects = Array[Dictionary]([{
+"type": "modify_mileage",
+"value": 20
+}, {
+"type": "modify_giver_mileage",
+"value": 20
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://bi2kwbxufof5h"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_qkifp"]
+
+[resource]
+script = ExtResource("1_qkifp")
+card_id = "running_together"
+card_name = "一起跑步"
+card_type_str = "action"
+card_cost = 2
+effects = Array[Dictionary]([{
+"effects": [{
+"card_id": "accept_running_together",
+"type": "add_card_to_target"
+}],
+"type": "select_player"
+}])
+tags = Array[String](["together"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

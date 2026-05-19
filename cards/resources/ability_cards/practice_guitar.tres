@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://hssqvdhfnkq6"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_oboev"]
+
+[resource]
+script = ExtResource("1_oboev")
+card_id = "practice_guitar"
+card_name = "练吉他"
+card_type = 1
+card_type_str = "ability"
+card_cost = 1
+money_cost = 1500
+effects = Array[Dictionary]([{
+"ability_id": "guitar",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

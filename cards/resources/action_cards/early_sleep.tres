@@ -12,5 +12,8 @@ effects = Array[Dictionary]([{
 "status": "early_sleep",
 "type": "set_status",
 "value": 2
+}, {
+"ability_id": "early_bird",
+"type": "progress_ability"
 }])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"
