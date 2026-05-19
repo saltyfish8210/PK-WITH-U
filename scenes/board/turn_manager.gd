@@ -30,13 +30,14 @@ signal turn_ended(round_num: int)
 # ---------- 变量 ----------
 var players: Array = []             # 玩家 peer_id 列表
 var current_round: int = 1
-var current_action_index: int = 0   # 0:早, 1:中, 2:晚, 3:午夜
-var action_names = ["morning", "afternoon", "evening", "midnight"]
+var current_action_index: int = 0   # 0:早, 1:中, 2:晚, 3:午夜 4:无
+var action_names = ["morning", "afternoon", "evening", "midnight", ""]
 var current_phase: Phase = Phase.WAITING_TO_START
 var action_order: Array = []        # 本行动阶段玩家顺序
 var active_player_idx: int = -1
 
 var player_statuses: Dictionary = {}
+var player_abilities: Dictionary = {}
 
 # ---------- 游戏启动 ----------
 func start_game(player_peer_ids: Array):
@@ -63,6 +64,7 @@ func begin_turn():
 	current_phase = Phase.TURN_EVENT
 	rpc_id(1, "rpc_debug_msg","第%d回合开始" % current_round)
 	rpc("rpc_turn_started", current_round)
+	process_turn_start_effects.rpc(current_round)
 	# 触发事件
 	trigger_events()
 
@@ -162,7 +164,8 @@ func start_current_player_action():
 	var current_player = action_order[active_player_idx]
 	rpc_id(1, "rpc_debug_msg", "玩家 %d 行动" % current_player)
 	rpc("rpc_active_player_changed", current_player)
-
+	process_action_start_effects.rpc_id(current_player, action_names[current_action_index])
+	
 	# 通知发牌系统给当前玩家发牌
 	player_draw_phase.emit(current_player)
 
@@ -196,7 +199,7 @@ func clean_up_action():
 	current_action_index += 1
 	# 短暂延迟，确保客户端接收到清理消息
 	await get_tree().create_timer(0.5).timeout
-	process_action_end_effects.rpc()
+	process_action_end_effects.rpc(action_names[current_action_index])
 	start_action_phase()
 
 # ---------- 回合结束 ----------
@@ -208,7 +211,7 @@ func end_turn():
 	turn_ended.emit(current_round)
 
 	# 接口：处理回合结束效果（增减属性等）
-	process_turn_end_effects.rpc()
+	process_turn_end_effects.rpc(current_round)
 
 	if current_round >= 16:
 		end_game()
@@ -235,12 +238,22 @@ func rpc_turn_started(round_num: int):
 	turn_started.emit(round_num)
 
 @rpc("authority", "call_remote", "reliable")
-func process_turn_end_effects():
-	player_avatar.apply_turn_effects()
-	
+func process_turn_start_effects(round: int):
+	AbilityManager.on_turn_start(player_avatar, round)
+
 @rpc("authority", "call_remote", "reliable")
-func process_action_end_effects():
+func process_turn_end_effects(round: int):
+	player_avatar.apply_turn_effects()
+	AbilityManager.on_turn_end(player_avatar, round)
+
+@rpc("authority", "call_remote", "reliable")
+func process_action_start_effects(action_name: String):
+	AbilityManager.on_action_start(player_avatar, action_name)
+
+@rpc("authority", "call_remote", "reliable")
+func process_action_end_effects(action_name: String):
 	player_avatar.apply_action_effects()
+	AbilityManager.on_action_end(player_avatar, action_name)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_facility_selection_started():
@@ -302,6 +315,11 @@ func rpc_debug_msg(msg: String):
 func rpc_update_status(statuses: Dictionary) -> void:
 	var sender_id = multiplayer.get_remote_sender_id()
 	player_statuses[sender_id] = statuses
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_update_ability(abiities: Array) -> void:
+	var sender_id = multiplayer.get_remote_sender_id()
+	player_abilities[sender_id] = abiities
 
 # ---------- 辅助函数 ----------
 func enable_action_ui(enabled: bool) -> void:

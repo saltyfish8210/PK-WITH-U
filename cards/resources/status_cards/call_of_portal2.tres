@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://dhl7hji2fun3c"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_hkgxc"]
+
+[resource]
+script = ExtResource("1_hkgxc")
+card_id = "call_of_portal2"
+card_name = "传送门2的呼唤"
+card_type = 2
+card_type_str = "status"
+card_cost = 1
+effects = Array[Dictionary]([{
+"card_id": ["play_portal2", "play_portal2_together"],
+"count": 1,
+"type": "add_random_card_from_pool"
+}])
+tags = Array[String](["call"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

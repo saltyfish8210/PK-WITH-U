@@ -9,6 +9,8 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://6rl7oxegvxqc": &"tiid_klo_ul",
 &"uid://7fcd4mhesphq": &"happiness",
 &"uid://b0wp7mocoaec0": &"crowding",
+&"uid://b8vvi83j70n6d": &"play_portal2",
+&"uid://byy0rrqql2ykh": &"portal",
 &"uid://c4kkktllygeo2": &"early_sleep",
 &"uid://cb2km4lof5bcx": &"play_tes5",
 &"uid://ce6bbwypguvyp": &"simple_meal",
@@ -18,6 +20,7 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://dero1mmyso73e": &"smooth",
 &"uid://dkbqddet6cpd0": &"accept_study_together",
 &"uid://elrjj8x4usg3": &"knowledge",
+&"uid://ffn24gefo4d0": &"play_portal2_together",
 &"uid://ki20bhyeyiqv": &"feim_zii_gron",
 &"uid://rbxbpchkfe81": &"study_together"
 })
@@ -30,7 +33,10 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"fus_ro_dah": &"uid://cl2rgg73qh5kq",
 &"happiness": &"uid://7fcd4mhesphq",
 &"knowledge": &"uid://elrjj8x4usg3",
+&"play_portal2": &"uid://b8vvi83j70n6d",
+&"play_portal2_together": &"uid://ffn24gefo4d0",
 &"play_tes5": &"uid://cb2km4lof5bcx",
+&"portal": &"uid://byy0rrqql2ykh",
 &"simple_meal": &"uid://ce6bbwypguvyp",
 &"smooth": &"uid://dero1mmyso73e",
 &"stay_up": &"uid://6obtvcotbqpe",

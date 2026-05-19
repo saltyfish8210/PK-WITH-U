@@ -22,7 +22,7 @@ var _pending_effect_index: int = 0
 var _pending_card_resource: PKUCardResource = null
 
 # 信号：通知 UI 进行选择
-signal hand_selection_requested(count: int, for_discard: bool)
+signal hand_selection_requested(count: int)
 signal player_selection_requested(card_data: PKUCardResource, effect: Dictionary)
 signal draw_selection_requested(count: int, card_type_filter: String)
 
@@ -115,18 +115,20 @@ func play_card(card: Card) -> void:
 	hand_changed.emit()
 	_start_effects(card.card_data)
 
-func can_play(card: Card) -> bool:
+func can_play(card: Card, skip_cost: bool = false) -> bool:
 	var res = card.card_data
 	if not res is PKUCardResource:
 		return false
 	var pku = res as PKUCardResource
-	
-	if pku.card_cost > data.actionpoint:
-		return false
 
-	if pku.card_id == "study_alone" and data.statuses.get("study_alone", 0):
-		if pku.card_cost + 1 > data.actionpoint:
+	if not skip_cost:
+		if pku.card_cost > data.actionpoint:
 			return false
+
+	if not skip_cost:
+		if pku.card_id == "study_alone" and data.statuses.get("study_alone", 0):
+			if pku.card_cost + 1 > data.actionpoint:
+				return false
 
 	if pku.money_cost > data.money:
 		return false
@@ -149,16 +151,13 @@ func can_play(card: Card) -> bool:
 				# 检查手牌数量是否足够
 				if hand_cards.size() < eff["count"]:
 					return false
-			"select_cards_from_draw":
-				# 检查抽牌堆中符合类型的卡牌数量是否足够
-				var filter = eff.get("card_type", "")
-				var available = 0
-				for c in visual_draw_pile.cards:
-					var cr = c.card_data as PKUCardResource
-					if cr and (filter == "" or cr.card_type_str == filter):
-						available += 1
-				if available < eff["count"]:
+			"select_card_from_hand_to_draw_top":
+				if hand_cards.is_empty():
 					return false
+			"select_card_from_draw_to_hand":
+				pass
+			"select_cards_from_draw_to_discard":
+				pass
 			"select_player":
 				if not _can_select_player():
 					return false
@@ -177,16 +176,17 @@ func add_card_to_hand(card_id: String) -> void:
 
 # ==================== 效果处理链（可暂停） ====================
 
-func _start_effects(resource: CardResource) -> void:
+func _start_effects(resource: CardResource, skip_cost: bool = false) -> void:
 	if not resource is PKUCardResource:
 		return
 	var pku_card := resource as PKUCardResource
 
 	# 扣费
-	data.modify_actionpoint(-pku_card.card_cost)
-	data.modify_money(-pku_card.money_cost)
-	if pku_card.card_id == "study_alone" and data.statuses.get("study_alone", 0):
-		data.modify_actionpoint(-1)
+	if not skip_cost:
+		data.modify_actionpoint(-pku_card.card_cost)
+		data.modify_money(-pku_card.money_cost)
+		if pku_card.card_id == "study_alone" and data.statuses.get("study_alone", 0):
+			data.modify_actionpoint(-1)
 
 	if pku_card.card_type_str == "ability":
 		_handle_ability_play(pku_card)
@@ -241,12 +241,6 @@ func _process_next_effect() -> void:
 				var key = eff["status"]
 				var val = eff.get("value", 0)
 				status_manager.change_player_status(key, val)
-			"stay_up":
-				status_manager.change_player_status("stay_up", eff["count"])
-			"study_alone":
-				status_manager.change_player_status("study_alone", eff["count"])
-			"early_sleep":
-				status_manager.change_player_status("early_sleep", eff["count"])
 			"consume_all_of_card_id":
 				consume_all_of_card_id(eff["card_id"])
 			"progress_game":
@@ -257,15 +251,35 @@ func _process_next_effect() -> void:
 				_add_random_card_from_pool(pool, count)
 			"discard_all_status_and_draw":
 				_discard_all_status_and_draw()
+			"add_card_to_all_others":
+				_add_card_to_all_others(eff["card_id"])
 			# ---------- 需要交互的效果：暂停执行 ----------
 			"select_cards_to_discard":
-				hand_selection_requested.emit(eff["count"], true)
-				return   
+				hand_selection_requested.emit(eff["count"])
+				return  
+			"select_card_from_hand_to_draw_top":
+				hand_selection_requested.emit(eff["count"])
+				return
+			"select_cards_from_draw_to_discard":
+				var filter = eff.get("card_type", "")
+				var available = 0
+				if visual_draw_pile:
+					for c in visual_draw_pile.cards:
+						var cr = c.card_data as PKUCardResource
+						if cr and (filter == "" or cr.card_type_str == filter):
+							available += 1
+				if available > 0:
+					var actual_count = mini(eff["count"], available)
+					draw_selection_requested.emit(actual_count, filter)
+					return
+			"select_card_from_draw_to_hand":
+				var available = visual_draw_pile.cards.size() if visual_draw_pile else 0
+				if available > 0:
+					var actual_count = mini(eff["count"], available)
+					draw_selection_requested.emit(actual_count, eff.get("card_type", ""))
+					return
 			"select_player":
 				player_selection_requested.emit(_pending_card_resource, eff)
-				return
-			"select_cards_from_draw":
-				draw_selection_requested.emit(eff["count"], eff.get("card_type", ""))
 				return
 
 			_:
@@ -280,15 +294,20 @@ func _process_next_effect() -> void:
 
 # ---------- 选择完成后的回调 ----------
 
-## 手牌选择完成（discard 模式）
+## 手牌选择完成
 func on_hand_selected(selected_cards: Array[Card]) -> void:
-	#var eff = _pending_effects[_pending_effect_index]
-	#var count: int = eff["count"]
-	# 弃掉选中的牌
-	for card in selected_cards:
-		if card in hand_cards:
-			card.move_to(visual_discard_pile, 0.3)
-			hand_cards.erase(card)
+	var eff = _pending_effects[_pending_effect_index]
+	match eff["type"]:
+		"select_cards_to_discard":
+			for card in selected_cards:
+				if card in hand_cards:
+					card.move_to(visual_discard_pile, 0.3)
+					hand_cards.erase(card)
+		"select_card_from_hand_to_draw_top":
+			for card in selected_cards:
+				if card in hand_cards:
+					card.move_to(visual_draw_pile, 0, 0)  # index=0 插入顶部
+					hand_cards.erase(card)
 	hand_changed.emit()
 	_pending_effect_index += 1
 	_process_next_effect()
@@ -310,9 +329,20 @@ func on_player_selected(target_peer_id: int) -> void:
 
 ## 抽牌堆选择完成（弃掉选中的牌）
 func on_draw_selected(selected_cards: Array[Card]) -> void:
-	for card in selected_cards:
-		if is_instance_valid(card) and card.get_parent() == visual_draw_pile:
-			card.move_to(visual_discard_pile, 0.3)
+	var eff = _pending_effects[_pending_effect_index]
+	match eff["type"]:
+		"select_cards_from_draw_to_discard":
+			for card in selected_cards:
+				if is_instance_valid(card) and card.get_parent() == visual_draw_pile:
+					card.move_to(visual_discard_pile, 0.3)
+		"select_card_from_draw_to_hand":
+			for card in selected_cards:
+				if is_instance_valid(card) and card.get_parent() == visual_draw_pile:
+					card.move_to(visual_hand_pile, 0.3)
+					if not card.is_front_face:
+						card.flip()
+					hand_cards.append(card)
+			hand_changed.emit()
 	_pending_effect_index += 1
 	_process_next_effect()
 
@@ -332,13 +362,38 @@ func _apply_effect_on_target(sub_eff: Dictionary, target_peer_id: int) -> void:
 		"modify_money":
 			rpc_id(target_peer_id, "rpc_modify_money", sub_eff["value"])
 
-func add_card_to_draw_pile(card_id: String) -> void:
+func _progress_game(game_id: String) -> void:
+	if not data.owned_games.has(game_id) or data.owned_games[game_id] <= 0:
+		return
+	data.owned_games[game_id] -= 1
+	if data.owned_games[game_id] == 0:
+		print("%s 通关" % game_id)
+		match game_id:
+			"tes5":
+				AbilityManager.changer_player_ability("dragonborn", data)
+			"portal2":
+				AbilityManager.changer_player_ability("ai", data)
+
+func play_card_from_draw_free(card: Card) -> void:
+	if not card or card.get_parent() != visual_draw_pile:
+		return
+	card.move_to(visual_drop_pile, 0.3)
+	_start_effects(card.card_data, true)
+
+func add_card_to_draw_pile(card_id: String, to_top: bool = true) -> void:
 	if not visual_draw_pile: return
 	var resource := CARD_REGISTRY.load_entry(card_id) as PKUCardResource
 	if not resource: return
+	# 注意：直接修改从 Registry 加载的资源会污染全局，建议后续改为 resource.duplicate()
 	resource.card_giver = IdName.card_givar_id
 	var card := Card.new(resource)
-	card.move_to(visual_draw_pile, 0, 0)   # 索引0为顶部
+	
+	if to_top:
+		card.move_to(visual_draw_pile, 0, 0)      # 索引 0 为顶部
+	else:
+		# 随机插入位置：0 到 cards.size() 之间（含两端）
+		var random_index = randi() % (visual_draw_pile.cards.size() + 1)
+		card.move_to(visual_draw_pile, 0, random_index)
 
 func discard_cards_from_hand(card_ids: Array[String]) -> void:
 	var to_remove: Array[Card] = []
@@ -390,14 +445,6 @@ func consume_all_of_card_id(target_id: String) -> void:
 
 	if not to_move.is_empty():
 		hand_changed.emit()
-
-func _progress_game(game_id: String) -> void:
-	if not data.owned_games.has(game_id) or data.owned_games[game_id] <= 0:
-		return
-	data.owned_games[game_id] -= 1
-	if data.owned_games[game_id] == 0:
-		# 游戏通关奖励
-		data.modify_satisfaction(10)
 
 func _discard_all_status_and_draw() -> void:
 	var discarded = 0
@@ -453,10 +500,17 @@ func _can_select_player() -> bool:
 
 	return false
 
+func _add_card_to_all_others(card_id: String) -> void:
+	var peers = multiplayer.get_peers()
+	var my_id = IdName.local_player_id
+	for pid in peers:
+		if pid != my_id and pid != 1:
+			rpc_id(pid, "rpc_add_card_to_draw_pile", card_id, my_id, false)
+
 @rpc("any_peer", "call_remote", "reliable")
-func rpc_add_card_to_draw_pile(card_id: String, card_giver: int) -> void:
-	add_card_to_draw_pile(card_id)
+func rpc_add_card_to_draw_pile(card_id: String, card_giver: int, to_top: bool = true) -> void:
 	IdName.card_givar_id = card_giver
+	add_card_to_draw_pile(card_id, to_top)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_knowledge(value: int) -> void:

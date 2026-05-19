@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://b8vvi83j70n6d"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_fmnyi"]
+
+[resource]
+script = ExtResource("1_fmnyi")
+card_id = "play_portal2"
+card_name = "玩传送门2"
+card_type_str = "action"
+card_cost = 1
+effects = Array[Dictionary]([{
+"type": "modify_happiness",
+"value": 1
+}, {
+"card_id": "call_of_portal2",
+"type": "consume_all_of_card_id"
+}, {
+"game_id": "portal2",
+"type": "progress_game"
+}, {
+"count": 1,
+"type": "select_card_from_draw_to_hand"
+}, {
+"count": 1,
+"type": "select_card_from_hand_to_draw_top"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

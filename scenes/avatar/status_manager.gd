@@ -6,7 +6,7 @@ extends Node
 
 func change_player_status(type: String, i: int) -> void:
 	data.statuses[type] = data.statuses.get(type, 0) + i
-	print("%s: %d"% [type, data.statuses[type]])
+	print("%s in %s: %d"% [data.player_name, type, data.statuses[type]])
 	var tm = get_tree().get_first_node_in_group("turn_manager")
 	if tm:
 		tm.player_statuses[IdName.local_player_id] = data.statuses.duplicate()

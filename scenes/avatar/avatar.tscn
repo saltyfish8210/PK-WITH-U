@@ -85,9 +85,10 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "3"
 
-[node name="PlayerData" type="Node" parent="." unique_id=1042343831 node_paths=PackedStringArray("player_hud")]
+[node name="PlayerData" type="Node" parent="." unique_id=1042343831 node_paths=PackedStringArray("player_hud", "card_manager")]
 script = ExtResource("6_ndeeq")
 player_hud = NodePath("../PlayerHUD")
+card_manager = NodePath("../CardManager")
 
 [node name="PlayerHUD" type="Control" parent="." unique_id=2077202897 node_paths=PackedStringArray("player_data", "name_label", "knowledge_label", "happiness_label", "health_label", "actionpoint_label")]
 layout_mode = 2

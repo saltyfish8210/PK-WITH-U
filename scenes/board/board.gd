@@ -76,7 +76,7 @@ func _on_drop_button_pressed() -> void:
 
 # ==================== 选择交互 ====================
 
-func _on_hand_selection_requested(count: int, for_discard: bool) -> void:
+func _on_hand_selection_requested(count: int) -> void:
 	_selection_mode = "hand"
 	_selection_count = count
 	_selected_cards.clear()
@@ -177,8 +177,6 @@ func _on_confirm_selection() -> void:
 		"draw":
 			player_avatar.card_manager.on_draw_selected(_draw_selected_cards)
 			_cleanup_draw_selection()
-	if card_selection_ui:
-		card_selection_ui.visible = false
 
 # ======================== 选择手牌 ========================
 
@@ -232,9 +230,12 @@ func _cleanup_hand_selection() -> void:
 	_selected_cards.clear()
 	_disconnect_hand_card_signals()
 	hand_pile.enable_selection()
-	_selection_mode = ""
-	_selection_count = 0
-	turn_manager.end_button.disabled = false
+	if _selection_mode == "hand":
+		_selection_mode = ""
+		_selection_count = 0
+		turn_manager.end_button.disabled = false
+		if card_selection_ui:
+			card_selection_ui.visible = false
 
 # ======================== 选择抽牌堆 ========================
 
@@ -251,8 +252,9 @@ func _show_draw_buttons() -> void:
 	for card in draw_pile.cards:
 		if not card or not card.card_data:
 			continue
-		if not card.card_data.card_type_str == _draw_selection_type:
-			continue
+		if _draw_selection_type != "":
+			if not card.card_data.card_type_str == _draw_selection_type:
+				continue
 		var btn = Button.new()
 		btn.text = card.card_data.card_name if card.card_data.card_name else "Unknown"
 		btn.toggle_mode = true
@@ -279,9 +281,12 @@ func _cleanup_draw_selection() -> void:
 		btn.queue_free()
 	_draw_buttons.clear()
 	_draw_selected_cards.clear()
-	_selection_mode = ""
-	_draw_selection_count = 0
-	turn_manager.end_button.disabled = false
+	if _selection_mode == "draw":
+		_selection_mode = ""
+		_draw_selection_count = 0
+		turn_manager.end_button.disabled = false
+		if card_selection_ui:
+			card_selection_ui.visible = false
 
 
 @rpc("any_peer", "call_local", "reliable")

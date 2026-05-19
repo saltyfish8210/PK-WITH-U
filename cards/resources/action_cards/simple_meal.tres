@@ -11,6 +11,6 @@ card_effect = "选择并消耗抽牌堆中的2张状态牌，下回合+1费，�
 effects = Array[Dictionary]([{
 "card_type": "status",
 "count": 2,
-"type": "select_cards_from_draw"
+"type": "select_cards_from_draw_to_discard"
 }])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

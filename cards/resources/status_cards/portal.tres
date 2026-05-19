@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://byy0rrqql2ykh"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_v162h"]
+
+[resource]
+script = ExtResource("1_v162h")
+card_id = "portal"
+card_name = "传送门"
+card_type = 2
+card_type_str = "status"
+card_cost = 1
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

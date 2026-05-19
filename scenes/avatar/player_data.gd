@@ -2,6 +2,7 @@ extends Node
 class_name PlayerData
 
 @export var player_hud: PlayerHUD
+@export var card_manager: CardManager
 
 @export var max_knowledge: int = 5
 @export var max_happiness: int = 5
@@ -21,6 +22,7 @@ var health: int
 var money: int
 var satisfaction: int
 var actionpoint: int
+var _propagating: bool = false
 
 var next_turn_actionpoint_bonus: int
 var next_turn_draw_bonus: int
@@ -59,15 +61,23 @@ func initialize() -> void:
 func modify_knowledge(delta: int) -> void:
 	if multiplayer.is_server():
 		return
+	var old = knowledge
 	knowledge = clampi(knowledge + delta, 0, max_knowledge)
+	var actual_delta = knowledge - old
 	knowledge_changed.emit(knowledge)
+	if actual_delta != 0:
+		_portal_propagate("knowledge", actual_delta)
 	#_sync_knowledge.rpc(knowledge)
 
 func modify_happiness(delta: int) -> void:
 	if multiplayer.is_server():
 		return
+	var old = happiness
 	happiness = clampi(happiness + delta, 0, max_happiness)
+	var actual_delta = happiness - old
 	happiness_changed.emit(happiness)
+	if actual_delta != 0:
+		_portal_propagate("happiness", actual_delta)
 	#_sync_happiness.rpc(happiness)
 
 func modify_health(delta: int) -> void:
@@ -136,3 +146,19 @@ func _sync_money(value: int) -> void:
 		return
 	money = value
 	money_changed.emit(money)
+
+
+func _portal_propagate(type: String, delta: int) -> void:
+	if _propagating: return
+	if not card_manager: return
+	var my_id = IdName.local_player_id
+	for card in card_manager.hand_cards:
+		if card.card_data and (card.card_data as PKUCardResource).card_id == "portal":
+			var giver = (card.card_data as PKUCardResource).card_giver
+			if giver != -1 and giver != my_id:
+				_propagating = true
+				if type == "knowledge":
+					card_manager.rpc_id(giver, "rpc_modify_knowledge", delta)
+				elif type == "happiness":
+					card_manager.rpc_id(giver, "rpc_modify_happiness", delta)
+				_propagating = false

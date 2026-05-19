@@ -1,11 +1,12 @@
 extends Node
 
 const GAME_DATA: Dictionary = {
-	"tes5": 10
+	"tes5": 10,
+	"portal2": 1
 }
+static var Multi_GAME_IDS = ["portal2"]
 var GAME_IDS = GAME_DATA.keys()
 
-# 暂存：peer_id -> Array[String]
 var _pending_choices: Dictionary = {}
 
 signal all_players_selected()
@@ -46,9 +47,11 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 		if avatar.player_data.owned_games[game_id] >= 0:
 			ids.append("call_of_" + game_id)
 			ids.append("play_" + game_id)
-			ids.append("play_" + game_id)
+			if game_id in Multi_GAME_IDS:
+				ids.append("play_" + game_id + "_together")
+			else:
+				ids.append("play_" + game_id)
 	return ids
-
 
 # ---------- RPC ----------
 
