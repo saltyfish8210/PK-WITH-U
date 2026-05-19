@@ -1,7 +1,7 @@
 extends Node
 
 const GAME_DATA: Dictionary = {
-	"tes5": 10,
+	"tes5": 1,
 	"portal2": 1
 }
 static var Multi_GAME_IDS = ["portal2"]

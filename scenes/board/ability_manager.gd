@@ -10,20 +10,28 @@ const ALL_ABILITY_IDS: Array[String] = [
 	"ai"
 ]
 
+const ABILITY_INIT_COUNT = {
+	"same_happiness": 3,   
+	# 其他需要累积触发的能力...
+}
+
 # 每回合提供额外卡牌的能力配置（ID -> 卡牌列表）
 const ABILITY_EXTRA_CARDS = {
 	"dragonborn": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul"]
 }
 
-# ---------- 公开接口 ----------
 
-func changer_player_ability(ability_id: String, data: PlayerData) -> void:
-	data.abilities.append(ability_id)
-	print("%s get %s"% [data.player_name, ability_id])
+static func get_ability_initial_count(ability_id: String) -> int:
+	return ABILITY_INIT_COUNT[ability_id] 
+
+func changer_player_ability(ability_id: String, data: PlayerData, i: int) -> void:
+	data.abilities[ability_id] = data.abilities.get(ability_id, 0) + i
+	if data.abilities[ability_id] == 0:
+		print("%s get %s"% [data.player_name, ability_id])
 	var tm = get_tree().get_first_node_in_group("turn_manager")
 	if tm:
-		tm.player_abilities[IdName.local_player_id] = data.statuses
-		tm.rpc_update_ability.rpc(data.abilities)
+		tm.player_abilities[IdName.local_player_id] = data.abilities.duplicate()
+		tm.rpc_update_ability.rpc(data.abilities.duplicate())
 
 # 返回本回合应加入牌库的卡牌 ID
 static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
@@ -33,14 +41,11 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 
 	var data = avatar.player_data
 
-	# 未完成的能力牌（仍需多次打出）
-	for ability_id in data.ability_cards.keys():
-		ids.append(ability_id)
-
 	# 已获得的能力提供的额外卡牌
 	for ability_id in data.abilities:
-		if ABILITY_EXTRA_CARDS.has(ability_id):
-			ids.append_array(ABILITY_EXTRA_CARDS[ability_id])
+		if data.abilities[ability_id] == 0:         # 只处理已完成的能力
+			if ABILITY_EXTRA_CARDS.has(ability_id):
+				ids.append_array(ABILITY_EXTRA_CARDS[ability_id])
 
 	return ids
 
@@ -52,28 +57,32 @@ static func on_turn_start(avatar: Avatar, round: int) -> void:
 		return
 	var data = avatar.player_data
 	for ability_id in data.abilities:
-		_apply_turn_start_effect(ability_id, avatar, round)
+		if data.abilities[ability_id] == 0:
+			_apply_turn_start_effect(ability_id, avatar, round)
 
 static func on_turn_end(avatar: Avatar, round: int) -> void:
 	if not avatar or not avatar.player_data:
 		return
 	var data = avatar.player_data
 	for ability_id in data.abilities:
-		_apply_turn_end_effect(ability_id, avatar, round)
+		if data.abilities[ability_id] == 0:
+			_apply_turn_end_effect(ability_id, avatar, round)
 
 static func on_action_start(avatar: Avatar, action_name: String) -> void:
 	if not avatar or not avatar.player_data:
 		return
 	var data = avatar.player_data
 	for ability_id in data.abilities:
-		_apply_action_start_effect(ability_id, avatar, action_name)
+		if data.abilities[ability_id] == 0:
+			_apply_action_start_effect(ability_id, avatar, action_name)
 
 static func on_action_end(avatar: Avatar, action_name: String) -> void:
 	if not avatar or not avatar.player_data:
 		return
 	var data = avatar.player_data
 	for ability_id in data.abilities:
-		_apply_action_end_effect(ability_id, avatar, action_name)
+		if data.abilities[ability_id] == 0:
+			_apply_action_end_effect(ability_id, avatar, action_name)
 
 
 # ---------- 具体效果实现 ----------

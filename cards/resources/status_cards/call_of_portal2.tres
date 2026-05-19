@@ -14,5 +14,5 @@ effects = Array[Dictionary]([{
 "count": 1,
 "type": "add_random_card_from_pool"
 }])
-tags = Array[String](["call"])
+tags = Array[String](["call_of_game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

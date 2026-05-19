@@ -12,5 +12,8 @@ effects = Array[Dictionary]([{
 "card_type": "status",
 "count": 2,
 "type": "select_cards_from_draw_to_discard"
+}, {
+"type": "modify_actionpoint",
+"value": "1"
 }])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

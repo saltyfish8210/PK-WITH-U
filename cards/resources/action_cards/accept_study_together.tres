@@ -16,5 +16,5 @@ effects = Array[Dictionary]([{
 "type": "modify_giver_knowledge",
 "value": 1
 }])
-tags = Array[String](["study"])
+tags = Array[String](["study", "call_of_study"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

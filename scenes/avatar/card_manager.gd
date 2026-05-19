@@ -43,7 +43,7 @@ func build_deck() -> void:
 		for i in data.happiness:
 			card_ids.append("happiness")
 	if not data.ability_cards.is_empty():
-		for id in data.ability_cards.keys():
+		for id in data.ability_cards:
 			card_ids.append("id")
 	card_ids.append_array(EventManager.get_event_cards_for_player(avatar))
 	card_ids.append_array(FacilityManager.get_cards_for_player(avatar))
@@ -141,7 +141,12 @@ func can_play(card: Card, skip_cost: bool = false) -> bool:
 
 	if pku.tags.has("study"):
 		for hc in hand_cards:
-			if hc.card_data is PKUCardResource and (hc.card_data as PKUCardResource).tags.has("call"):
+			if hc.card_data.tags.has("call_of_game"):
+				return false   # 手中有呼唤牌，无法打出学习牌
+
+	if pku.tags.has("game"):
+		for hc in hand_cards:
+			if hc.card_data.tags.has("call_of_study"):
 				return false   # 手中有呼唤牌，无法打出学习牌
 
 	for eff in pku.effects:
@@ -252,7 +257,8 @@ func _process_next_effect() -> void:
 			"discard_all_status_and_draw":
 				_discard_all_status_and_draw()
 			"add_card_to_all_others":
-				_add_card_to_all_others(eff["card_id"])
+				var count = eff["count"]
+				_add_card_to_all_others(eff["card_id"], count)
 			# ---------- 需要交互的效果：暂停执行 ----------
 			"select_cards_to_discard":
 				hand_selection_requested.emit(eff["count"])
@@ -281,7 +287,9 @@ func _process_next_effect() -> void:
 			"select_player":
 				player_selection_requested.emit(_pending_card_resource, eff)
 				return
-
+			"progress_ability":
+				var ability_id: String = eff["ability_id"]
+				_progress_ability(ability_id)
 			_:
 				push_warning("CardManager: Unknown effect type: " + type)
 
@@ -365,14 +373,27 @@ func _apply_effect_on_target(sub_eff: Dictionary, target_peer_id: int) -> void:
 func _progress_game(game_id: String) -> void:
 	if not data.owned_games.has(game_id) or data.owned_games[game_id] <= 0:
 		return
-	data.owned_games[game_id] -= 1
+	if data.owned_games[game_id] >= 0:
+		data.owned_games[game_id] -= 1
 	if data.owned_games[game_id] == 0:
 		print("%s 通关" % game_id)
 		match game_id:
 			"tes5":
-				AbilityManager.changer_player_ability("dragonborn", data)
+				AbilityManager.changer_player_ability("dragonborn", data, 0)
 			"portal2":
-				AbilityManager.changer_player_ability("ai", data)
+				AbilityManager.changer_player_ability("ai", data, 0)
+
+func _progress_ability(ability_id: String) -> void:
+	# 若 abilities 中无此能力，则赋予初始次数（从配置获取）
+	if not data.abilities.has(ability_id):
+		var initial = AbilityManager.get_ability_initial_count(ability_id)
+		if initial <= 0:
+			return
+		AbilityManager.changer_player_ability(ability_id, data, initial)
+
+	var current = data.abilities[ability_id]
+	if current > 0:
+		AbilityManager.changer_player_ability(ability_id, data, -1)
 
 func play_card_from_draw_free(card: Card) -> void:
 	if not card or card.get_parent() != visual_draw_pile:
@@ -409,17 +430,9 @@ func discard_cards_from_hand(card_ids: Array[String]) -> void:
 
 func _handle_ability_play(ability: PKUCardResource) -> void:
 	var id = ability.card_id
-	var need = ability.required_count
-
-	# 递增已打出次数
-	var current = data.ability_cards.get(id, 0) + 1
-	data.ability_cards[id] = current
-
-	if current >= need:
-		# 达到次数要求，获得能力
-		if not data.abilities.has(id):
-			data.abilities.append(id)
-		data.ability_cards.erase(id)
+	# 能力牌首次打出时记录到数组，供后续回合加入牌库
+	if id not in data.ability_cards:
+		data.ability_cards.append(id)
 
 func draw_cards_immediate(count: int) -> void:
 	draw_cards(count)
@@ -500,12 +513,13 @@ func _can_select_player() -> bool:
 
 	return false
 
-func _add_card_to_all_others(card_id: String) -> void:
+func _add_card_to_all_others(card_id: String, count: int = 1) -> void:
 	var peers = multiplayer.get_peers()
 	var my_id = IdName.local_player_id
 	for pid in peers:
 		if pid != my_id and pid != 1:
-			rpc_id(pid, "rpc_add_card_to_draw_pile", card_id, my_id, false)
+			for i in range(count):
+				rpc_id(pid, "rpc_add_card_to_draw_pile", card_id, my_id, false)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_add_card_to_draw_pile(card_id: String, card_giver: int, to_top: bool = true) -> void:

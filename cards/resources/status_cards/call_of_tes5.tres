@@ -13,5 +13,5 @@ effects = Array[Dictionary]([{
 "card_id": "play_tes5",
 "type": "add_card_to_hand"
 }])
-tags = Array[String](["call"])
+tags = Array[String](["call_of_game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

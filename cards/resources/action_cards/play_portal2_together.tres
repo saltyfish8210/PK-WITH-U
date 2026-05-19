@@ -19,6 +19,7 @@ effects = Array[Dictionary]([{
 "type": "progress_game"
 }, {
 "card_id": "portal",
+"count": 2,
 "type": "add_card_to_all_others"
 }])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"
