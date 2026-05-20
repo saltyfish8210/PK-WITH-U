@@ -24,12 +24,10 @@ func start_selection() -> void:
 	_pending_choices.clear()
 	rpc("_show_game_ui")
 
-
 ## 客户端提交选择
 func submit_choices(game_ids: Array[String]) -> void:
 	var peer_id = multiplayer.get_unique_id()
 	_request_choices.rpc_id(1, peer_id, game_ids)
-
 
 ## 广播选择结果（由 TurnManager 在所有人选完后调用）
 func broadcast_choices() -> void:
@@ -37,6 +35,8 @@ func broadcast_choices() -> void:
 		return
 	rpc("_receive_all_choices", _pending_choices)
 
+static func get_initial_play_count(game_id: String) -> int:
+	return GAME_DATA.get(game_id, 0)
 
 ## 根据 avatar 获得卡牌（静态工具，原 get_turn_cards_for_player 保持不变）
 static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:

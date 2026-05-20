@@ -287,6 +287,8 @@ func rpc_action_phase_cleaned_up():
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_turn_ended(round_num: int):
 	EventManager.end_of_turn()
+	if player_avatar and player_avatar.player_data:
+		player_avatar.player_data.modify_satisfaction(player_avatar.player_data.happiness)
 	turn_ended.emit(round_num)
 
 @rpc("any_peer", "call_remote", "reliable")

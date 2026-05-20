@@ -413,6 +413,8 @@ func _progress_game(game_id: String) -> void:
 		data.owned_games[game_id] -= 1
 	if data.owned_games[game_id] == 0:
 		print("%s 通关" % game_id)
+		var initial_count = GameManager.get_initial_play_count(game_id)
+		data.modify_satisfaction(10 * initial_count)
 		match game_id:
 			"tes5":
 				AbilityManager.changer_player_ability("dragonborn", data, 0)

@@ -113,6 +113,13 @@ func modify_satisfaction(delta: int) -> void:
 	satisfaction_changed.emit(satisfaction)
 	# _sync_satisfaction.rpc(satisfaction)
 
+func multiply_satisfaction(factor: float) -> void:
+	if multiplayer.is_server():
+		return
+	satisfaction = maxi(int(floor(satisfaction * factor)), 0)
+	print("satisfaction: %d" % satisfaction)
+	satisfaction_changed.emit(satisfaction)
+
 func modify_mileage(delta: int) -> void:
 	if multiplayer.is_server():
 		return
@@ -133,7 +140,6 @@ func apply_turn_effects(current_round: int) -> void:
 func apply_action_effects() -> void:
 	modify_actionpoint(max_actionpoint - actionpoint + next_action_actionpoint_bonus)
 	next_action_actionpoint_bonus = 0
-
 
 # ---------- RPC 方法 ----------
 @rpc("authority", "call_remote", "reliable")
@@ -163,7 +169,6 @@ func _sync_money(value: int) -> void:
 		return
 	money = value
 	money_changed.emit(money)
-
 
 func _portal_propagate(type: String, delta: int) -> void:
 	if _propagating: return

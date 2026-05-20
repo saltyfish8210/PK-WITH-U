@@ -6,7 +6,7 @@ var fixed_events: Array[Dictionary] = [
 		"id": "midterm_exam",
 		"name": "期中考试",
 		"type": "fixed",
-		"trigger_round": 7,
+		"trigger_round": 1,
 		"effects": [
 			{ "type": "set_max_knowledge", "value": 10 }
 		],
@@ -190,12 +190,12 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 					var denom = float(expr.trim_prefix("knowledge /").strip_edges())
 					if denom > 0:
 						var bonus = int(pdata.knowledge / denom)
-						pdata.modify_satisfaction(bonus)
+						pdata.multiply_satisfaction(bonus)
 				elif expr.begins_with("mileage /"):
 					var denom = float(expr.trim_prefix("mileage /").strip_edges())
 					if denom > 0:
 						var bonus = int(pdata.mileage / denom)
-						pdata.modify_satisfaction(bonus)
+						pdata.multiply_satisfaction(bonus)
 			"init_mileage":
 				pdata.mileage = 0   # 初始化里程
 			# 其他类型...
