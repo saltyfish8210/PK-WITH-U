@@ -31,6 +31,8 @@ var _draw_selection_type: String = ""
 
 
 func _ready() -> void:
+	card_confirm_button.text = "Confirm"
+	player_confirm_button.text = "Confirm"
 	player_avatar.add_to_group("local_avatar")
 	turn_manager.add_to_group("turn_manager")
 	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
@@ -59,6 +61,23 @@ func _ready() -> void:
 	if player_list:
 		player_list.visible = false
 
+func _set_card_selection_panel(title: String, hint: String, show_list: bool) -> void:
+	var header := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/Header") as Label
+	var hint_label := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/Hint") as Label
+	var scroll := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/ScrollContainer") as ScrollContainer
+	if header:
+		header.text = title
+	if hint_label:
+		hint_label.text = hint
+	if scroll:
+		scroll.visible = show_list
+
+func _setup_choice_button(btn: Button) -> void:
+	btn.custom_minimum_size = Vector2(0, 52)
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
 # ---------- 打牌按钮 ----------
 func _on_drop_button_pressed() -> void:
 	if _selection_mode != "":
@@ -84,6 +103,7 @@ func _on_hand_selection_requested(count: int) -> void:
 	_connect_hand_card_signals()
 	turn_manager.end_button.disabled = true
 	if card_selection_ui:
+		_set_card_selection_panel("Select cards", "Choose cards from your hand, then confirm.", false)
 		card_selection_ui.visible = true
 		card_confirm_button.disabled = true
 
@@ -95,6 +115,7 @@ func _on_draw_selection_requested(count: int, card_type_filter: String) -> void:
 	turn_manager.end_button.disabled = true
 	_show_draw_buttons()
 	if card_selection_ui:
+		_set_card_selection_panel("Select from deck", "Choose cards from the list, then confirm.", true)
 		card_selection_ui.visible = true
 
 func _on_player_selection_requested(card_data: PKUCardResource, effect: Dictionary) -> void:
@@ -140,6 +161,7 @@ func _show_player_buttons() -> void:
 		else:
 			btn.text = players_name[pid]
 		btn.toggle_mode = true
+		_setup_choice_button(btn)
 		btn.pressed.connect(_on_player_button_pressed.bind(btn, pid))
 		player_vbox.add_child(btn)
 		_player_buttons.append(btn)
@@ -264,6 +286,7 @@ func _show_draw_buttons() -> void:
 		var btn = Button.new()
 		btn.text = card.card_data.card_name if card.card_data.card_name else "Unknown"
 		btn.toggle_mode = true
+		_setup_choice_button(btn)
 		btn.pressed.connect(_on_draw_button_toggled.bind(btn, card))
 		draw_selection_vbox.add_child(btn)
 		_draw_buttons.append(btn)

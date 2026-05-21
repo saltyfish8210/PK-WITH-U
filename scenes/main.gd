@@ -11,11 +11,18 @@ var game_board: Control
 var state: UIState
 
 func _ready() -> void:
+	_apply_window_scaling()
 	if OS.has_feature("dedicated_server"):
 		_on_entrance_create_server()
 	else:
 		entrance.update_status_label("")
 		state = UIState.ENTRANCE
+
+func _apply_window_scaling() -> void:
+	var window := get_window()
+	window.content_scale_size = Vector2i(1280, 720)
+	window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 
 func _on_entrance_cancel_join() -> void:
 	if state != UIState.ENTRANCE:
@@ -98,9 +105,10 @@ func send_display_name(display_name: String) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func create_game_world() -> void:
+	_apply_window_scaling()
 	entrance.hide()
 	lobby.hide()
-	if multiplayer.is_server():
+	if multiplayer.is_server() and OS.has_feature("dedicated_server"):
 		var board_scene = load("res://scenes/board/board.tscn")
 		game_board = board_scene.instantiate()
 		add_child(game_board)
@@ -160,6 +168,7 @@ func _on_server_peer_disconnected(id: int) -> void:
 	lobby.remove_player(id)
 
 func _on_client_self_connected() -> void:
+	_apply_window_scaling()
 	print("[%s] Connected to server" % my_id)
 	entrance.update_status_label("Connected to server. Waiting for other player...")
 	send_display_name.rpc(entrance.name_input.text)

@@ -29,6 +29,13 @@ EventManager="*uid://yulr57le4vj5"
 
 project/assembly_name="PK-WITH-U"
 
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/simple_cards/plugin.cfg", "res://addons/yard/plugin.cfg")
