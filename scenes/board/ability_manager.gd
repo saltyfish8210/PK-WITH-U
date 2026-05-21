@@ -28,7 +28,7 @@ const ABILITY_INIT_COUNT = {
 	"crime": 3,
 	"solitude": 3,
 	"run_talk": 2,
-	"night_cat": 6,
+	"night_cat": 2,
 	"early_bird": 6,
 	"grind_king": 6
 }
@@ -48,7 +48,9 @@ static func get_ability_initial_count(ability_id: String) -> int:
 func changer_player_ability(ability_id: String, data: PlayerData, i: int) -> void:
 	data.abilities[ability_id] = data.abilities.get(ability_id, 0) + i
 	if data.abilities[ability_id] == 0:
-		print("%s get %s"% [data.player_name, ability_id])
+		print("%s get %s" % [data.player_name, ability_id])
+	else:
+		print("%s progress %s %d" % [data.player_name, ability_id, data.abilities[ability_id]])
 	var tm = get_tree().get_first_node_in_group("turn_manager")
 	if tm:
 		tm.player_abilities[IdName.local_player_id] = data.abilities.duplicate()

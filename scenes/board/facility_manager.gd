@@ -43,22 +43,25 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 		var pool: Array[String] = []
 		match facility_id:
 			"library":
-				pool.append_array(_repeat("study_alone", 4))
+				pool.append_array(_repeat("study_alone", 6))
 				pool.append_array(_repeat("study_together", 8))
-				pool.append_array(_repeat("crowding", 8))
+				pool.append_array(_repeat("crowding", 6))
 			"teaching_building":
-				pool.append_array(_repeat("study_alone", 12))
-				pool.append_array(_repeat("study_together", 4))
+				pool.append_array(_repeat("study_alone", 10))
+				pool.append_array(_repeat("study_together", 6))
 				pool.append_array(_repeat("crowding", 4))
 			"canteen":
-				pool.append_array(_repeat("simple_meal", 12))
+				pool.append_array(_repeat("simple_meal", 8))
+				pool.append_array(_repeat("simple_meal", 4))
 				pool.append_array(_repeat("crowding", 8))
 			"dormitory":
 				pool.append_array(_repeat("stay_up", 1))
 				pool.append_array(_repeat("early_sleep", 1))
+				pool.append_array(_repeat("order_takeout", 2))
+				pool.append_array(_repeat("study_alone", 2))
 			"playground":
 				pool.append_array(_repeat("running", 5))
-				pool.append_array(_repeat("running_together", 1))
+				pool.append_array(_repeat("running_together", 5))
 			# 其他设施...
 			_:
 				continue
