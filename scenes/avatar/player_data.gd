@@ -180,7 +180,7 @@ func _portal_propagate(type: String, delta: int) -> void:
 			var giver = (card.card_data as PKUCardResource).card_giver
 			if giver != -1 and giver != my_id and not giver in gived:
 				_propagating = true
-				giver.append(giver)
+				gived.append(giver)
 				if type == "knowledge":
 					card_manager.rpc_id(giver, "rpc_modify_knowledge", delta)
 				elif type == "happiness":
