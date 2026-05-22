@@ -87,7 +87,7 @@ func build_deck() -> void:
 	card_ids = _replace_cards(card_ids)
 
 	for id in card_ids:
-		#print("%s" % id)
+		print("%s" % id)
 		var resource := (CARD_REGISTRY.load_entry(id) as PKUCardResource).duplicate()
 		if not resource:
 			continue
@@ -738,7 +738,7 @@ func _versus() -> void:
 
 	# 发牌
 	add_card_to_hand("refreshed" if i_win else "flushed")
-	rpc_id(giver_id, "add_card_to_draw_pile", "refreshed" if not i_win else "flushed")
+	rpc_id(giver_id, "rpc_add_card_to_draw_pile", "refreshed" if not i_win else "flushed", giver_id)
 
 
 @rpc("any_peer", "call_remote", "reliable")

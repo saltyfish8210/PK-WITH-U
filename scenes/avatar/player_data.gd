@@ -138,8 +138,11 @@ func modify_mileage(delta: int) -> void:
 func apply_turn_effects(current_round: int) -> void:
 	if multiplayer.is_server():
 		return
+	modify_satisfaction(happiness * 5)
 	modify_knowledge(-knowledge_decay)
 	modify_happiness(-happiness_decay)
+	IdName.satisfaction_record[current_round] = satisfaction
+	print("round satisfaction: %d" % satisfaction)
 	if current_round % 4 == 0:
 		modify_money(2000)
 

@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://lreojg5accv1"]
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://kera5nnk31v1"]
 
-[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_8ihnf"]
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_lvjit"]
 
 [resource]
-script = ExtResource("1_8ihnf")
+script = ExtResource("1_lvjit")
 card_id = "moonlight_box"
 card_name = "月光宝盒"
 effects = Array[Dictionary]([{

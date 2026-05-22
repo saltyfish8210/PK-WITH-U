@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://bjo8hvor1c6bj"]
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cxtfd0jei0phy"]
 
-[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_ge2xr"]
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_rbxym"]
 
 [resource]
-script = ExtResource("1_ge2xr")
+script = ExtResource("1_rbxym")
 card_id = "accept_play_sf6_together"
 card_name = "接受联机玩街霸6"
 card_cost = 1

@@ -79,7 +79,7 @@ func trigger_events():
 func select_facilities():
 	current_phase = Phase.FACILITY_SELECT
 	rpc_id(1, "rpc_debug_msg","选择设施")
-	rpc("rpc_facility_selection_started")
+	#rpc("rpc_facility_selection_started")
 	FacilityManager.start_selection()
 	# 测试用：选完设施
 	#on_all_facilities_selected()
@@ -242,7 +242,9 @@ func process_turn_start_effects(round: int):
 @rpc("authority", "call_remote", "reliable")
 func process_turn_end_effects(round: int):
 	player_avatar.apply_turn_effects(current_round)
+	EventManager.end_of_turn()
 	AbilityManager.on_turn_end(player_avatar, round)
+	turn_ended.emit(round)
 
 @rpc("authority", "call_remote", "reliable")
 func process_action_start_effects(action_name: String):
@@ -253,10 +255,10 @@ func process_action_end_effects(action_name: String):
 	player_avatar.apply_action_effects()
 	AbilityManager.on_action_end(player_avatar, action_name)
 
-@rpc("any_peer", "call_remote", "reliable")
-func rpc_facility_selection_started():
-	# 通知 UI 显示设施选择面板
-	pass
+#@rpc("any_peer", "call_remote", "reliable")
+#func rpc_facility_selection_started():
+#	# 通知 UI 显示设施选择面板
+#	pass
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_action_phase_started(action_name: String, order: Array):
@@ -284,12 +286,10 @@ func rpc_action_phase_cleaned_up():
 	# 清空所有手牌显示等
 	enable_action_ui(false)
 
-@rpc("any_peer", "call_remote", "reliable")
-func rpc_turn_ended(round_num: int):
-	EventManager.end_of_turn()
-	if player_avatar and player_avatar.player_data:
-		player_avatar.player_data.modify_satisfaction(player_avatar.player_data.happiness)
-	turn_ended.emit(round_num)
+#@rpc("any_peer", "call_remote", "reliable")
+#func rpc_turn_ended(round_num: int):
+#	EventManager.end_of_turn()
+#	turn_ended.emit(round_num)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_game_ended():

@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://dnf664a0j5g4u"]
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://22022n7ojq1g"]
 
-[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_bym0g"]
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_q44ll"]
 
 [resource]
-script = ExtResource("1_bym0g")
+script = ExtResource("1_q44ll")
 card_id = "play_sf6"
 card_name = "玩街霸6"
 card_cost = 1

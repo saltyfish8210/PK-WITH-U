@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://iip36b3wweja"]
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://b4de3x1y3vx20"]
 
-[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_acbvk"]
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_mt07g"]
 
 [resource]
-script = ExtResource("1_acbvk")
+script = ExtResource("1_mt07g")
 card_id = "accept_play_portal2_together"
 card_name = "接受联机玩传送门2"
 card_cost = 1

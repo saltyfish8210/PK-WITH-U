@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://c3sqf1ry0fgxg"]
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://r52eej7jxxfo"]
 
-[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_3ar13"]
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_cv1eu"]
 
 [resource]
-script = ExtResource("1_3ar13")
+script = ExtResource("1_cv1eu")
 card_id = "refreshed"
 card_name = "舒爽"
 card_type = 2
