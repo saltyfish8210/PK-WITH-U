@@ -7,6 +7,9 @@ const GAME_DATA: Dictionary = {
 	"sf6": 8,
 	"bd3": 12
 }
+
+const MAX_GAME_SELECTION: int = 1   
+
 static  var Single_GAME_IDS = ["tes5","bd3"]
 static var Multi_GAME_IDS = ["portal2", "sf6"]
 var GAME_IDS = ["tes5", "portal2", "sf6", "bd3"]

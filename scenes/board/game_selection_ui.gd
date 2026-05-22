@@ -1,10 +1,11 @@
 extends Control
 
-@export var button_container: Container         # VBoxContainer
-@export var facility_button_scene: PackedScene  # 上一步制作的 GameButton.tscn
-@export var confirm_button: Button              # 确定按钮
+@export var button_container: Container
+@export var facility_button_scene: PackedScene   # 这里变量名保持原样，但你实际应该是游戏按钮场景
+@export var confirm_button: Button
 
 var _selected_ids: Array[String] = []
+var _max_selection: int = 1
 
 func _ready() -> void:
 	hide()
@@ -14,6 +15,8 @@ func _ready() -> void:
 
 func _on_show_ui() -> void:
 	_selected_ids.clear()
+	_max_selection = GameManager.MAX_GAME_SELECTION
+
 	for child in button_container.get_children():
 		child.queue_free()
 
@@ -26,6 +29,7 @@ func _on_show_ui() -> void:
 		btn.toggled.connect(_on_game_toggled.bind(game_id))
 		button_container.add_child(btn)
 
+	confirm_button.disabled = true
 	show()
 
 func _setup_option_button(btn: Button) -> void:
@@ -36,10 +40,18 @@ func _setup_option_button(btn: Button) -> void:
 
 func _on_game_toggled(pressed: bool, game_id: String) -> void:
 	if pressed:
+		if _selected_ids.size() >= _max_selection:
+			for child in button_container.get_children():
+				if child is Button and child.button_pressed and child.text == game_id.capitalize():
+					child.set_pressed_no_signal(false)
+					break
+			return
 		if not _selected_ids.has(game_id):
 			_selected_ids.append(game_id)
 	else:
 		_selected_ids.erase(game_id)
+
+	confirm_button.disabled = (_selected_ids.size() != _max_selection)
 
 func _on_confirm() -> void:
 	hide()

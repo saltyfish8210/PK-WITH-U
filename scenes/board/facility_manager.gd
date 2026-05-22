@@ -1,5 +1,7 @@
 extends Node
 
+const MAX_FACILITY_SELECTION: int = 3
+
 const FACILITY_IDS: Array[String] = ["library", "teaching_building", "canteen", "dormitory", "playground", "baijiang"]
 
 const FOUR_FACILITY_IDS: Array[String] = ["canteen", "baijiang", "dormitory", "library"]
