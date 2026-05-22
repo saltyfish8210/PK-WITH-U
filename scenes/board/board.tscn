@@ -353,6 +353,7 @@ max_cards = 255
 metadata/_custom_type_script = "uid://d2l8uaoel5whd"
 
 [node name="DrawButton" type="Button" parent="MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel" unique_id=2141094555]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

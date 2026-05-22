@@ -334,6 +334,8 @@ func enable_action_ui(enabled: bool) -> void:
 				draw_button.pressed.connect(_on_draw_button_pressed)
 		end_button.disabled = true
 		drop_button.disabled = true
+		await get_tree().create_timer(0.2).timeout
+		_on_draw_button_pressed()
 	else:
 		# 非本地玩家或行动结束：两个按钮都禁用，断开抽牌信号
 		if draw_button:

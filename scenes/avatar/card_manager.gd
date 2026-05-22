@@ -87,7 +87,7 @@ func build_deck() -> void:
 	card_ids = _replace_cards(card_ids)
 
 	for id in card_ids:
-		print("%s" % id)
+		#print("%s" % id)
 		var resource := (CARD_REGISTRY.load_entry(id) as PKUCardResource).duplicate()
 		if not resource:
 			continue
