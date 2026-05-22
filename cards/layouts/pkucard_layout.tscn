@@ -59,3 +59,28 @@ offset_right = 150.0
 offset_bottom = 210.0
 texture = ExtResource("2_631qy")
 expand_mode = 1
+
+[node name="CostLabel" type="Label" parent="SubViewport" unique_id=1377603267]
+unique_name_in_owner = true
+z_index = 1
+offset_left = 9.0
+offset_top = 13.0
+offset_right = 30.0
+offset_bottom = 44.0
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EffectLabel" type="Label" parent="SubViewport" unique_id=389330850]
+unique_name_in_owner = true
+z_index = 1
+offset_left = 17.0
+offset_top = 139.0
+offset_right = 133.0
+offset_bottom = 198.0
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 10
+text = "效果"
+autowrap_mode = 3

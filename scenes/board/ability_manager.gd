@@ -17,7 +17,10 @@ const ALL_ABILITY_IDS: Array[String] = [
 	"solitude",
 	"run_talk",
 	"grind_king",
-	"master"
+	"master",
+	"divine_berry",
+	"wild_transformation",
+	"bear_wisdom"
 ]
 
 const ABILITY_INIT_COUNT = {
@@ -36,9 +39,10 @@ const ABILITY_INIT_COUNT = {
 
 # 每回合提供额外卡牌的能力配置（ID -> 卡牌列表）
 const ABILITY_EXTRA_CARDS = {
-	"dragonborn": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul"],
-	"aftersun": ["happiness", "pain"],
-	"moon_box": ["moonlight_box"]
+	"dragonborn": {"cards": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul", "joor_zah_frul"], "count": 2},
+	"aftersun": {"cards": ["happiness", "pain"], "count": 2},
+	"moon_box": {"cards": ["moonlight_box"], "count": 1},
+	"divine_berry": {"cards": ["berry"], "count": 1}
 }
 
 
@@ -65,13 +69,24 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 		return ids
 
 	var data = avatar.player_data
-
-	# 已获得的能力提供的额外卡牌
 	for ability_id in data.abilities:
 		if data.abilities[ability_id] == 0:
 			if ABILITY_EXTRA_CARDS.has(ability_id):
-				ids.append_array(ABILITY_EXTRA_CARDS[ability_id])
-
+				var config = ABILITY_EXTRA_CARDS[ability_id]
+				if config is Array:
+					# 旧格式：直接全部加入
+					ids.append_array(config)
+				elif config is Dictionary:
+					var pool: Array = config.get("cards", [])
+					var count: int = config.get("count", pool.size())
+					if not pool.is_empty():
+						var working_pool = pool.duplicate()
+						for _i in range(count):
+							if working_pool.is_empty():
+								break
+							var idx = randi() % working_pool.size()
+							ids.append(working_pool[idx])
+							working_pool.remove_at(idx)
 	return ids
 
 

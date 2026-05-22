@@ -11,6 +11,8 @@
 
 4.提供玩家查看自己抽牌堆的功能
 
+5.显示卡牌费用与效果
+
 ## 依赖插件
 
 - [Simple-Cards](https://github.com/twdoor/simple-cards-v-2)

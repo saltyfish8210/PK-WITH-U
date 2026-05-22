@@ -19,6 +19,7 @@ enum Phase {
 @export var hand_pile: PKUCardHand
 @export var draw_pile: CardPile
 @export var drop_pile: CardPile
+@export var game_result_ui: GameResultUI 
 
 signal turn_started(round_num: int)
 signal action_phase_started(action_name: String, order: Array)
@@ -38,6 +39,8 @@ var active_player_idx: int = -1
 
 var player_statuses: Dictionary = {}
 var player_abilities: Dictionary = {}
+
+var _temp_satisfaction_records: Dictionary = {}
 
 # ---------- 游戏启动 ----------
 func start_game(player_peer_ids: Array):
@@ -204,7 +207,7 @@ func clean_up_action():
 func end_turn():
 	current_phase = Phase.TURN_END
 	rpc_id(1, "rpc_debug_msg","第%d回合结束" % current_round)
-	rpc("rpc_turn_ended", current_round)
+	#rpc("rpc_turn_ended", current_round)
 	rpc("_rpc_clear_selected_facilities")
 	turn_ended.emit(current_round)
 
@@ -220,10 +223,13 @@ func end_turn():
 		begin_turn()
 
 func end_game():
-	rpc_id(1, "rpc_debug_msg","游戏结束")
+	current_phase = Phase.TURN_END
+	rpc_id(1, "rpc_debug_msg", "游戏结束")
 	rpc("rpc_game_ended")
-	# 比满足度等
-	pass
+	if multiplayer.is_server():
+		await get_tree().create_timer(1.0).timeout   # 等待客户端确认
+		_temp_satisfaction_records.clear()
+		rpc("_rpc_request_satisfaction_records")
 
 # ---------- RPC 方法 ----------
 @rpc("any_peer", "call_remote", "reliable")
@@ -321,6 +327,42 @@ func rpc_update_ability(abiities: Dictionary) -> void:
 	var sender_id = multiplayer.get_remote_sender_id()
 	player_abilities[sender_id] = abiities
 
+@rpc("authority", "call_remote", "reliable")
+func _rpc_request_satisfaction_records() -> void:
+	# 客户端收到后上报自己的记录数组
+	if player_avatar and player_avatar.player_data:
+		# 将 IdName 中的记录（Array）发送给服务器
+		_rpc_send_satisfaction_record.rpc_id(1, multiplayer.get_unique_id(), IdName.satisfaction_record)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_send_satisfaction_record(peer_id: int, record: Array) -> void:
+	if not multiplayer.is_server(): return
+	_temp_satisfaction_records[peer_id] = record
+	if _temp_satisfaction_records.size() == players.size():
+		rpc("_rpc_display_game_results", _temp_satisfaction_records)
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_display_game_results(all_records: Dictionary) -> void:
+	# all_records: { peer_id: [round1_score, round2_score, ...], ... }
+	if not game_result_ui: return
+
+	# 计算最终得分（最后一回合）
+	var final_scores: Array = []
+	for pid in all_records:
+		var record: Array = all_records[pid]
+		var final = 0
+		if record.size() > 0:
+			final = record[-1]   # 最后一个元素
+		final_scores.append({
+			"peer": pid,
+			"score": final,
+			"name": IdName.players_name[pid]
+		})
+	final_scores.sort_custom(func(a, b): return a["score"] > b["score"])
+	var bd = get_tree().get_first_node_in_group("board")
+	bd.hide()
+	game_result_ui.show_results(final_scores, all_records)
+
 # ---------- 辅助函数 ----------
 func enable_action_ui(enabled: bool) -> void:
 	if not end_button:
@@ -353,6 +395,8 @@ func _on_draw_button_pressed() -> void:
 	if player_avatar and player_avatar.card_manager:
 		var draw_bonus = player_avatar.player_data.next_action_draw_bonus
 		if player_avatar.player_data.abilities.get("healthy_body", -1) == 0:
+			draw_bonus += 1
+		if player_avatar.player_data.abilities.get("wild_transformation", -1) == 0:
 			draw_bonus += 1
 		player_avatar.card_manager.draw_cards(5 + draw_bonus)
 		player_avatar.player_data.next_action_draw_bonus = 0

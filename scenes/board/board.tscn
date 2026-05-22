@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://dy6aq445ux5gu" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
 [ext_resource type="Script" uid="uid://d3pbjds5xai2u" path="res://scenes/board/facility_selection_ui.gd" id="14_dj4mb"]
 [ext_resource type="PackedScene" uid="uid://dyigwebfvjhod" path="res://scenes/game/game_button.tscn" id="14_xu7li"]
+[ext_resource type="Script" uid="uid://b260lmvkqp651" path="res://scenes/board/game_result_ui.gd" id="15_bo4hw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv4ni"]
 corner_radius_top_left = 20
@@ -665,12 +666,29 @@ custom_minimum_size = Vector2(132, 44)
 layout_mode = 2
 text = "确认"
 
+[node name="GameResultUI" type="Control" parent="MarginContainer" unique_id=1195223064 node_paths=PackedStringArray("rank_container", "graph_area")]
+visible = false
+layout_mode = 2
+script = ExtResource("15_bo4hw")
+rank_container = NodePath("RankContainer")
+graph_area = NodePath("GraphArea")
+
+[node name="RankContainer" type="VBoxContainer" parent="MarginContainer/GameResultUI" unique_id=469493870]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GraphArea" type="Control" parent="MarginContainer/GameResultUI" unique_id=693868343]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="TestCardDeckManager" type="Node" parent="." unique_id=1795604600]
 script = ExtResource("11_j2n54")
 deck = ExtResource("12_mvp8v")
 metadata/_custom_type_script = "uid://bisyk4bowdvsf"
 
-[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile")]
+[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile", "game_result_ui")]
 script = ExtResource("13_hxlvt")
 player_avatar = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
 end_button = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton")
@@ -679,6 +697,7 @@ drop_button = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterCont
 hand_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel/CardHand")
 draw_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
 drop_pile = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
+game_result_ui = NodePath("../MarginContainer/GameResultUI")
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropButton" to="." method="_on_drop_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton" to="TurnManager" method="_on_endtrun_button_pressed"]

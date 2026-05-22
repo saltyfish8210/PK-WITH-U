@@ -64,11 +64,9 @@ func _ready() -> void:
 			avatar.modulate.a = 0.0
 		var others = []
 		for pid in players:
-			print("%d" % pid)
 			if pid != IdName.local_player_id:
 				others.append(pid)
 		for i in others.size():
-			print("%s" % IdName.players_name[others[i]])
 			others_avatar[i].player_data.player_name = IdName.players_name[others[i]]
 			others_avatar[i].player_data.player_id = others[i]
 			others_avatar[i].player_data.initialize()
@@ -199,7 +197,6 @@ func _on_player_button_pressed(btn: Button, peer_id: int) -> void:
 			b.button_pressed = false
 	if btn.button_pressed:
 		_player_selected_id = peer_id
-		print("%d" % _player_selected_id)
 		player_confirm_button.disabled = false
 	else:
 		_player_selected_id = -1

@@ -6,13 +6,12 @@ var fixed_events: Array[Dictionary] = [
 		"id": "midterm_exam",
 		"name": "期中考试",
 		"type": "fixed",
-		"trigger_round": 1,
+		"trigger_round": 7,
 		"effects": [
 			{ "type": "set_max_knowledge", "value": 10 }
 		],
 		"end_effects": [
 			{ "type": "modify_satisfaction_expr", "expression": "knowledge / 8" },
-			{ "type": "set_max_knowledge", "value": 5 }
 		],
 		"duration": 2
 	},
@@ -26,7 +25,6 @@ var fixed_events: Array[Dictionary] = [
 		],
 		"end_effects": [
 			{ "type": "modify_satisfaction_expr", "expression": "knowledge / 10" },
-			{ "type": "set_max_knowledge", "value": 5 }
 		],
 		"duration": 2
 	},
@@ -189,7 +187,10 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 				if expr.begins_with("knowledge /"):
 					var denom = float(expr.trim_prefix("knowledge /").strip_edges())
 					if denom > 0:
-						var bonus = int(pdata.knowledge / denom)
+						var base = pdata.knowledge
+						if AbilityManager.is_ability_active(avatar, "bear_wisdom"):
+							base = pdata.happiness
+						var bonus = int(base / denom)
 						pdata.multiply_satisfaction(bonus)
 				elif expr.begins_with("mileage /"):
 					var denom = float(expr.trim_prefix("mileage /").strip_edges())

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://c6woyeibiewey"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_nb10u"]
+
+[resource]
+script = ExtResource("1_nb10u")
+card_id = "wildness"
+card_name = "狂野"
+effects = Array[Dictionary]([{
+"count": 1,
+"type": "select_cards_to_discard"
+}, {
+"type": "next_action_actionpoint_bonus",
+"value": 1
+}, {
+"count": 1,
+"type": "draw_cards"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

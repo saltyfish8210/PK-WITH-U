@@ -6,7 +6,6 @@
 script = ExtResource("1_u76hf")
 card_id = "play_tes5"
 card_name = "玩上古卷轴5"
-card_type_str = "action"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",
@@ -19,7 +18,7 @@ effects = Array[Dictionary]([{
 "type": "progress_game"
 }, {
 "count": 1,
-"pool": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul"],
+"pool": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul", "joor_zah_frul"],
 "type": "add_random_card_from_pool"
 }])
 tags = Array[String](["game"])

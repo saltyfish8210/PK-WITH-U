@@ -6,7 +6,6 @@
 script = ExtResource("1_ruu1e")
 card_id = "good_meal"
 card_name = "豪华饭菜"
-card_type_str = "action"
 money_cost = 750
 effects = Array[Dictionary]([{
 "card_type": "status",
@@ -14,6 +13,6 @@ effects = Array[Dictionary]([{
 "type": "select_cards_from_draw_to_discard"
 }, {
 "type": "modify_actionpoint",
-"value": "2"
+"value": 2
 }])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

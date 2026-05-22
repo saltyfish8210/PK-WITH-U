@@ -1,14 +1,15 @@
 extends Node
 
 const GAME_DATA: Dictionary = {
-	"tes5": 9,
+	"tes5": 10,
 	"portal2": 6,
 	"portal2_together": 6,
-	"sf6": 8
+	"sf6": 8,
+	"bd3": 12
 }
-static  var Single_GAME_IDS = ["tes5"]
+static  var Single_GAME_IDS = ["tes5","bd3"]
 static var Multi_GAME_IDS = ["portal2", "sf6"]
-var GAME_IDS = ["tes5", "portal2", "sf6"]
+var GAME_IDS = ["tes5", "portal2", "sf6", "bd3"]
 
 var _pending_choices: Dictionary = {}
 
@@ -38,6 +39,44 @@ func broadcast_choices() -> void:
 
 static func get_initial_play_count(game_id: String) -> int:
 	return GAME_DATA.get(game_id, 0)
+
+func progress_game(game_id: String) -> void:
+	var avatar = get_tree().get_first_node_in_group("local_avatar") as Avatar
+	var data = avatar.player_data
+
+	if not data.owned_games.has(game_id):
+		var initial_count = GAME_DATA.get(game_id, 0)
+		data.owned_games[game_id] = initial_count
+
+	if data.owned_games[game_id] <= 0:
+		return
+
+	if data.owned_games[game_id] > 0:
+		data.owned_games[game_id] -= 1
+
+	if game_id == "bd3":
+		if data.owned_games[game_id] == 8:
+			AbilityManager.changer_player_ability("divine_berry", data, 0)
+		if data.owned_games[game_id] == 4:
+			AbilityManager.changer_player_ability("wild_transformation", data, 0)
+
+	if data.owned_games[game_id] == 0:
+		print("%s 通关" % game_id)
+		var initial_count = GAME_DATA.get(game_id, 0)
+		data.modify_satisfaction(10 * initial_count)
+		match game_id:
+			"tes5":
+				AbilityManager.changer_player_ability("dragonborn", data, 0)
+			"portal2":
+				AbilityManager.changer_player_ability("ai", data, 0)
+			"portal2_together":
+				AbilityManager.changer_player_ability("portal", data, 0)
+			"sf6":
+				AbilityManager.changer_player_ability("master", data, 0)
+			"bd3":
+				AbilityManager.changer_player_ability("bear_wisdom", data, 0)
+				data.max_happiness = 15
+
 
 ## 根据 avatar 获得卡牌（静态工具，原 get_turn_cards_for_player 保持不变）
 static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:

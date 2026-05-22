@@ -4,14 +4,14 @@ class_name PlayerData
 @export var player_hud: PlayerHUD
 @export var card_manager: CardManager
 
-@export var max_knowledge: int = 5
-@export var max_happiness: int = 5
+@export var max_knowledge: int = 8
+@export var max_happiness: int = 8
 @export var initial_knowledge: int = 2
 @export var initial_happiness: int = 2
 @export var initial_health: int = 5
 @export var initial_money: int = 2000
-@export var knowledge_decay: int = 2
-@export var happiness_decay: int = 2
+@export var knowledge_decay: int = 1
+@export var happiness_decay: int = 1
 @export var max_actionpoint: int = 3
 
 var player_id: int = -1
@@ -141,7 +141,7 @@ func apply_turn_effects(current_round: int) -> void:
 	modify_satisfaction(happiness * 5)
 	modify_knowledge(-knowledge_decay)
 	modify_happiness(-happiness_decay)
-	IdName.satisfaction_record[current_round] = satisfaction
+	IdName.satisfaction_record.append(satisfaction)
 	print("round satisfaction: %d" % satisfaction)
 	if current_round % 4 == 0:
 		modify_money(2000)
