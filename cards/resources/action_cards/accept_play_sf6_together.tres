@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://bjo8hvor1c6bj"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_ge2xr"]
+
+[resource]
+script = ExtResource("1_ge2xr")
+card_id = "accept_play_sf6_together"
+card_name = "接受联机玩街霸6"
+card_cost = 1
+effects = Array[Dictionary]([{
+"type": "modify_happiness",
+"value": 1
+}, {
+"type": "modify_giver_happiness",
+"value": 1
+}, {
+"game_id": "sf6",
+"type": "progress_game"
+}, {
+"game_id": "sf6",
+"type": "progress_giver_game"
+}, {
+"type": "versus"
+}])
+tags = Array[String](["game", "accept", "call_of_game"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

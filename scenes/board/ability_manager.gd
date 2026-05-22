@@ -16,18 +16,19 @@ const ALL_ABILITY_IDS: Array[String] = [
 	"crime",
 	"solitude",
 	"run_talk",
-	"grind_king"
+	"grind_king",
+	"master"
 ]
 
 const ABILITY_INIT_COUNT = {
 	"healthy_body": 6,   
 	"guitar": 1,
-	"untouchable": 3,
-	"aftersun": 2,
-	"moon_box": 2,
+	"untouchable": 1,
+	"aftersun": 1,
+	"moon_box": 3,
 	"crime": 3,
 	"solitude": 3,
-	"run_talk": 2,
+	"run_talk": 3,
 	"night_cat": 2,
 	"early_bird": 6,
 	"grind_king": 6

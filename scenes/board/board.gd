@@ -6,6 +6,7 @@ extends Control
 @export var drop_pile: CardPile
 @export var turn_manager: TurnManager
 @export var player_avatar: Avatar
+@export var others_avatar: Array[Avatar]
 
 # ---------- 新增 UI ----------
 @export var card_selection_ui: Control
@@ -18,6 +19,7 @@ extends Control
 # ---------- 选择状态 ----------
 var players: Array = []
 var players_name: Dictionary = {}
+var sync_avatar: Dictionary = {}
 var _selection_mode: String = ""                    # "hand"/"draw"/"player"
 var _selection_count: int = 0
 var _selected_cards: Array[Card] = []
@@ -33,14 +35,9 @@ var _draw_selection_type: String = ""
 func _ready() -> void:
 	card_confirm_button.text = "Confirm"
 	player_confirm_button.text = "Confirm"
+	add_to_group("board")
 	player_avatar.add_to_group("local_avatar")
 	turn_manager.add_to_group("turn_manager")
-	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
-	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
-	player_avatar.initialize()
-
-	if multiplayer.is_server():
-		turn_manager.start_game(multiplayer.get_peers())
 
 	if not multiplayer.is_server():
 		rpc_record_players.rpc(IdName.local_player_id, IdName.local_player_name)
@@ -56,10 +53,37 @@ func _ready() -> void:
 			cm.player_selection_requested.connect(_on_player_selection_requested)
 			cm.draw_selection_requested.connect(_on_draw_selection_requested)
 
+	await get_tree().create_timer(0.2).timeout
+
 	if card_selection_ui:
 		card_selection_ui.visible = false
 	if player_list:
 		player_list.visible = false
+
+	if not multiplayer.is_server():
+		for avatar in others_avatar:
+			avatar.modulate.a = 0.0
+		var others = []
+		for pid in players:
+			print("%d" % pid)
+			if pid != IdName.local_player_id:
+				others.append(pid)
+		for i in others.size():
+			print("%s" % players_name[others[i]])
+			others_avatar[i].player_data.player_name = players_name[others[i]]
+			others_avatar[i].player_data.player_id = others[i]
+			others_avatar[i].player_data.initialize()
+			others_avatar[i].modulate.a = 1.0
+			sync_avatar[others[i]] = others_avatar[i]
+
+	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
+	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
+	player_avatar.initialize()
+
+	if multiplayer.is_server():
+		turn_manager.start_game(multiplayer.get_peers())
+
+
 
 func _set_card_selection_panel(title: String, hint: String, show_list: bool) -> void:
 	var header := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/Header") as Label
@@ -175,6 +199,7 @@ func _on_player_button_pressed(btn: Button, peer_id: int) -> void:
 			b.button_pressed = false
 	if btn.button_pressed:
 		_player_selected_id = peer_id
+		print("%d" % _player_selected_id)
 		player_confirm_button.disabled = false
 	else:
 		_player_selected_id = -1

@@ -13,9 +13,9 @@
 [ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="11_j2n54"]
 [ext_resource type="PackedScene" uid="uid://ro8jqarq24v" path="res://scenes/facility/facility_button.tscn" id="12_kug5n"]
 [ext_resource type="Resource" uid="uid://d0uugxlfes3lp" path="res://cards/decks/library.tres" id="12_mvp8v"]
-[ext_resource type="Script" path="res://scenes/board/game_selection_ui.gd" id="13_55xd5"]
-[ext_resource type="Script" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
-[ext_resource type="Script" path="res://scenes/board/facility_selection_ui.gd" id="14_dj4mb"]
+[ext_resource type="Script" uid="uid://dew7f7pia4ddf" path="res://scenes/board/game_selection_ui.gd" id="13_55xd5"]
+[ext_resource type="Script" uid="uid://dy6aq445ux5gu" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
+[ext_resource type="Script" uid="uid://d3pbjds5xai2u" path="res://scenes/board/facility_selection_ui.gd" id="14_dj4mb"]
 [ext_resource type="PackedScene" uid="uid://dyigwebfvjhod" path="res://scenes/game/game_button.tscn" id="14_xu7li"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv4ni"]
@@ -61,6 +61,9 @@ corner_radius_bottom_left = 20
 script = ExtResource("10_jngt6")
 metadata/_custom_type_script = "uid://cle02hultetj5"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_scrim"]
+bg_color = Color(0.08, 0.09, 0.08, 0.38)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_panel"]
 bg_color = Color(0.94, 0.96, 0.94, 0.96)
 border_width_left = 1
@@ -73,10 +76,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_scrim"]
-bg_color = Color(0.08, 0.09, 0.08, 0.38)
-
-[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar", "card_selection_ui", "draw_selection_vbox", "card_confirm_button", "player_list", "player_vbox", "player_confirm_button")]
+[node name="Board" type="Control" unique_id=1219464160 node_paths=PackedStringArray("draw_pile", "hand_pile", "discard_pile", "drop_pile", "turn_manager", "player_avatar", "others_avatar", "card_selection_ui", "draw_selection_vbox", "card_confirm_button", "player_list", "player_vbox", "player_confirm_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,6 +90,7 @@ discard_pile = NodePath("MarginContainer/VBoxContainer/SelfContainer/DiscardMarg
 drop_pile = NodePath("MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
 turn_manager = NodePath("TurnManager")
 player_avatar = NodePath("MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
+others_avatar = [NodePath("MarginContainer/VBoxContainer/MidContainer/LeftContainer/VBoxContainer/PlayerLeftAvatar"), NodePath("MarginContainer/VBoxContainer/MidContainer/RightContainer/VBoxContainer/PlayerUpAvatar"), NodePath("MarginContainer/VBoxContainer/MidContainer/RightContainer/VBoxContainer/PlayerRightAvatar")]
 card_selection_ui = NodePath("MarginContainer/CardSelectionUI")
 draw_selection_vbox = NodePath("MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer")
 card_confirm_button = NodePath("MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer/Footer/ConfirmButton")
@@ -155,19 +156,19 @@ layout_mode = 2
 [node name="PlayerLeftAvatar" parent="MarginContainer/VBoxContainer/MidContainer/LeftContainer/VBoxContainer" unique_id=1568038150 instance=ExtResource("5_55xd5")]
 layout_mode = 2
 
-[node name="CenterContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MidContainer" unique_id=828686174]
+[node name="CenterContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MidContainer" unique_id=1055447958]
 layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 105
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 105
 
-[node name="DropZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer" unique_id=2139241975]
+[node name="DropZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer" unique_id=1629670588]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_fv4ni")
 
-[node name="DropPile" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel" unique_id=1404689267]
+[node name="DropPile" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel" unique_id=955733759]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -184,7 +185,7 @@ shape = SubResource("Resource_mwcd8")
 max_cards = 255
 metadata/_custom_type_script = "uid://d2l8uaoel5whd"
 
-[node name="DropButton" type="Button" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel" unique_id=1476525136]
+[node name="DropButton" type="Button" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel" unique_id=1181835059]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -208,6 +209,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="BottomContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=95290199]
+visible = false
 layout_mode = 2
 
 [node name="ActionPointLabel" type="Label" parent="MarginContainer/VBoxContainer/BottomContainer" unique_id=97724970]
@@ -390,18 +392,14 @@ metadata/_custom_type_script = "uid://d2l8uaoel5whd"
 visible = false
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
+mouse_filter = 2
 script = ExtResource("14_dj4mb")
 button_container = NodePath("CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer")
 facility_button_scene = ExtResource("12_kug5n")
 confirm_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/Footer/ConfirmButton")
 
-[node name="Scrim" type="Panel" parent="MarginContainer/FacilitySelectionUI"]
+[node name="Scrim" type="Panel" parent="MarginContainer/FacilitySelectionUI" unique_id=1661391879]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -411,34 +409,34 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_scrim")
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/FacilitySelectionUI"]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/FacilitySelectionUI" unique_id=1167850177]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -213.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer" unique_id=1637482630]
 custom_minimum_size = Vector2(360, 420)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer" unique_id=1051085432]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="Label" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Header" type="Label" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=444020879]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
 theme_override_font_sizes/font_size = 28
 text = "Select facilities"
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=38852183]
 custom_minimum_size = Vector2(320, 260)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -450,7 +448,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Footer" type="HBoxContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Footer" type="HBoxContainer" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=507148259]
 layout_mode = 2
 alignment = 2
 
@@ -463,14 +461,10 @@ text = "确认"
 visible = false
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
+mouse_filter = 2
 
-[node name="Scrim" type="Panel" parent="MarginContainer/CardSelectionUI"]
+[node name="Scrim" type="Panel" parent="MarginContainer/CardSelectionUI" unique_id=1596696635]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -480,42 +474,42 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_scrim")
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/CardSelectionUI"]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/CardSelectionUI" unique_id=1100606039]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -215.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/CardSelectionUI/CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/CardSelectionUI/CenterContainer" unique_id=2013144375]
 custom_minimum_size = Vector2(360, 420)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer" unique_id=35150132]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Header" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1020099286]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
 theme_override_font_sizes/font_size = 28
 text = "Select cards"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Hint" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1412237706]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.24, 0.22, 1)
 theme_override_font_sizes/font_size = 16
 text = "Choose from the highlighted cards or the list below."
-autowrap_mode = 2
 horizontal_alignment = 1
+autowrap_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1509009760]
 custom_minimum_size = Vector2(320, 220)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -527,7 +521,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Footer" type="HBoxContainer" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Footer" type="HBoxContainer" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=449367345]
 layout_mode = 2
 alignment = 2
 
@@ -540,14 +534,10 @@ text = "确认"
 visible = false
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
+mouse_filter = 2
 
-[node name="Scrim" type="Panel" parent="MarginContainer/PlayerSelectionUI"]
+[node name="Scrim" type="Panel" parent="MarginContainer/PlayerSelectionUI" unique_id=76985815]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -557,34 +547,34 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_scrim")
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/PlayerSelectionUI"]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/PlayerSelectionUI" unique_id=2025402804]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -213.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer" unique_id=2144794991]
 custom_minimum_size = Vector2(360, 420)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer" unique_id=1988530083]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="Label" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Header" type="Label" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1991475819]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
 theme_override_font_sizes/font_size = 28
 text = "Select player"
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1382480182]
 custom_minimum_size = Vector2(320, 260)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -596,7 +586,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Footer" type="HBoxContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Footer" type="HBoxContainer" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1603387732]
 layout_mode = 2
 alignment = 2
 
@@ -609,18 +599,14 @@ text = "确认"
 visible = false
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
+mouse_filter = 2
 script = ExtResource("13_55xd5")
 button_container = NodePath("CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer")
 facility_button_scene = ExtResource("14_xu7li")
 confirm_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/Footer/ConfirmButton")
 
-[node name="Scrim" type="Panel" parent="MarginContainer/GameSelectionUI"]
+[node name="Scrim" type="Panel" parent="MarginContainer/GameSelectionUI" unique_id=323139148]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -630,34 +616,34 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_scrim")
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/GameSelectionUI"]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/GameSelectionUI" unique_id=102670585]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -214.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GameSelectionUI/CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/GameSelectionUI/CenterContainer" unique_id=1726600815]
 custom_minimum_size = Vector2(360, 420)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer" unique_id=874387422]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="Label" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Header" type="Label" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=452526958]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
 theme_override_font_sizes/font_size = 28
 text = "Select games"
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=374375010]
 custom_minimum_size = Vector2(320, 260)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -669,7 +655,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Footer" type="HBoxContainer" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Footer" type="HBoxContainer" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1438678429]
 layout_mode = 2
 alignment = 2
 

@@ -25,16 +25,16 @@ GameManager="*uid://cccstpu33akk3"
 AbilityManager="*uid://b4mp4hp7smxld"
 EventManager="*uid://yulr57le4vj5"
 
-[dotnet]
-
-project/assembly_name="PK-WITH-U"
-
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="PK-WITH-U"
 
 [editor_plugins]
 

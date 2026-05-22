@@ -6,12 +6,8 @@
 script = ExtResource("1_3b6sw")
 card_id = "play_portal2_together"
 card_name = "联机玩传送门2"
-card_type_str = "action"
 card_cost = 1
 effects = Array[Dictionary]([{
-"type": "modify_happiness",
-"value": 1
-}, {
 "card_id": "call_of_portal2",
 "type": "consume_all_of_card_id"
 }, {
@@ -19,8 +15,14 @@ effects = Array[Dictionary]([{
 "type": "progress_game"
 }, {
 "card_id": "portal",
-"count": 2,
+"count": 1,
 "type": "add_card_to_all_others"
+}, {
+"effects": [{
+"card_id": "accept_play_portal2_together",
+"type": "add_card_to_target"
+}],
+"type": "select_player"
 }])
 tags = Array[String](["game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

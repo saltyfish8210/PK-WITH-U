@@ -14,8 +14,8 @@ class_name PlayerData
 @export var happiness_decay: int = 2
 @export var max_actionpoint: int = 3
 
-var player_id: int
-var player_name: String
+var player_id: int = -1
+var player_name: String = ""
 var knowledge: int
 var happiness: int
 var health: int
@@ -48,8 +48,10 @@ func _ready() -> void:
 func initialize() -> void:
 	if multiplayer.is_server():
 		return
-	player_id = IdName.local_player_id
-	player_name = IdName.local_player_name
+	if player_id == -1:
+		player_id = IdName.local_player_id
+	if player_name == "":
+		player_name = IdName.local_player_name
 	knowledge = initial_knowledge
 	happiness = initial_happiness
 	health = initial_health
@@ -72,7 +74,8 @@ func modify_knowledge(delta: int) -> void:
 	knowledge_changed.emit(knowledge)
 	if actual_delta != 0:
 		_portal_propagate("knowledge", actual_delta)
-	#_sync_knowledge.rpc(knowledge)
+	if player_id == IdName.local_player_id:
+		_sync_knowledge.rpc(delta)
 
 func modify_happiness(delta: int) -> void:
 	if multiplayer.is_server():
@@ -83,7 +86,8 @@ func modify_happiness(delta: int) -> void:
 	happiness_changed.emit(happiness)
 	if actual_delta != 0:
 		_portal_propagate("happiness", actual_delta)
-	#_sync_happiness.rpc(happiness)
+	if player_id == IdName.local_player_id:
+		_sync_happiness.rpc(delta)
 
 func modify_health(delta: int) -> void:
 	if multiplayer.is_server():
@@ -96,22 +100,24 @@ func modify_money(delta: int) -> void:
 	if multiplayer.is_server():
 		return
 	money = maxi(money + delta, 0)
-	print("money: %d" % money)
 	money_changed.emit(money)
-	#_sync_money.rpc(money)
+	if player_id == IdName.local_player_id:
+		_sync_money.rpc(delta)
 
 func modify_actionpoint(delta: int) -> void:
 	if multiplayer.is_server():
 		return
 	actionpoint = maxi(actionpoint + delta, 0)
 	actionpoint_changed.emit(actionpoint)
+	if player_id == IdName.local_player_id:
+		_sync_actionpoint.rpc(delta)
 
 func modify_satisfaction(delta: int) -> void:
 	if multiplayer.is_server():
 		return
 	satisfaction = maxi(satisfaction + delta, 0)
 	satisfaction_changed.emit(satisfaction)
-	# _sync_satisfaction.rpc(satisfaction)
+	#_sync_satisfaction.rpc(satisfaction)
 
 func multiply_satisfaction(factor: float) -> void:
 	if multiplayer.is_server():
@@ -142,33 +148,55 @@ func apply_action_effects() -> void:
 	next_action_actionpoint_bonus = 0
 
 # ---------- RPC 方法 ----------
-@rpc("authority", "call_remote", "reliable")
+@rpc("any_peer", "call_remote", "reliable")
 func _sync_knowledge(value: int) -> void:
 	if multiplayer.is_server():
 		return
-	knowledge = value
-	knowledge_changed.emit(knowledge)
+	var sender_id = multiplayer.get_remote_sender_id()
+	var bd = get_tree().get_first_node_in_group("board")
+	var data = bd.sync_avatar[sender_id].player_data as PlayerData
+	data.modify_knowledge(value)
+	data.knowledge_changed.emit(data.knowledge)
 
-@rpc("authority", "call_remote", "reliable")
+@rpc("any_peer", "call_remote", "reliable")
 func _sync_happiness(value: int) -> void:
 	if multiplayer.is_server():
 		return
-	happiness = value
-	happiness_changed.emit(happiness)
+	var sender_id = multiplayer.get_remote_sender_id()
+	var bd = get_tree().get_first_node_in_group("board")
+	var data = bd.sync_avatar[sender_id].player_data as PlayerData
+	data.modify_happiness(value)
+	data.happiness_changed.emit(data.happiness)
 
-@rpc("authority", "call_remote", "reliable")
+@rpc("any_peer", "call_remote", "reliable")
 func _sync_health(value: int) -> void:
 	if multiplayer.is_server():
+		return
+	var sender_id = multiplayer.get_remote_sender_id()
+	if sender_id != player_id:
 		return
 	health = value
 	health_changed.emit(health)
 
-@rpc("authority", "call_remote", "reliable")
+@rpc("any_peer", "call_remote", "reliable")
 func _sync_money(value: int) -> void:
 	if multiplayer.is_server():
 		return
-	money = value
-	money_changed.emit(money)
+	var sender_id = multiplayer.get_remote_sender_id()
+	var bd = get_tree().get_first_node_in_group("board")
+	var data = bd.sync_avatar[sender_id].player_data as PlayerData
+	data.modify_money(value)
+	data.money_changed.emit(data.money)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _sync_actionpoint(value: int) -> void:
+	if multiplayer.is_server():
+		return
+	var sender_id = multiplayer.get_remote_sender_id()
+	var bd = get_tree().get_first_node_in_group("board")
+	var data = bd.sync_avatar[sender_id].player_data as PlayerData
+	data.modify_actionpoint(value)
+	data.actionpoint_changed.emit(data.actionpoint)
 
 func _portal_propagate(type: String, delta: int) -> void:
 	if _propagating: return

@@ -2,30 +2,33 @@
 
 [ext_resource type="Script" uid="uid://bisowcucn1ytr" path="res://scenes/avatar/avatar.gd" id="1_e5oh2"]
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="1_l64a6"]
-[ext_resource type="Texture2D" uid="uid://c2763rag60x2k" path="res://assets/img/avatar/lazypool.png" id="1_v4bhi"]
-[ext_resource type="Texture2D" uid="uid://c4nonljmglt8r" path="res://assets/img/widget/happiness.png" id="2_rxbpg"]
-[ext_resource type="Texture2D" uid="uid://bct3erwgdtbnb" path="res://assets/img/widget/health.png" id="3_d0d8i"]
-[ext_resource type="Texture2D" uid="uid://cwd526yiscprw" path="res://assets/img/widget/knowledge.png" id="4_v4bhi"]
+[ext_resource type="Texture2D" uid="uid://g4n5xuxken4y" path="res://art/临时头像.png" id="2_kodwf"]
+[ext_resource type="Texture2D" uid="uid://drvm1bqv2w80v" path="res://art/快乐.png" id="4_sr5dw"]
+[ext_resource type="Texture2D" uid="uid://noxdsr80n7dr" path="res://art/知识.png" id="5_trbyi"]
+[ext_resource type="Texture2D" uid="uid://b61pb4r12ysix" path="res://art/行动点数.png" id="6_jnvkr"]
 [ext_resource type="Script" uid="uid://daa1fqisrioqu" path="res://scenes/avatar/player_data.gd" id="6_ndeeq"]
+[ext_resource type="Texture2D" uid="uid://bfs012x3iremw" path="res://art/金钱.png" id="7_av88a"]
 [ext_resource type="Script" uid="uid://db11bteose4o7" path="res://scenes/avatar/player_hud.gd" id="8_gw514"]
 [ext_resource type="Script" uid="uid://cpu54qxwcf7xu" path="res://scenes/avatar/card_manager.gd" id="9_wpnwg"]
 [ext_resource type="Resource" uid="uid://fpehkbe160wp" path="res://cards/YardCards.tres" id="10_1qfub"]
 [ext_resource type="Script" uid="uid://do8u1c0oj8rrf" path="res://scenes/avatar/status_manager.gd" id="11_sysro"]
 
 [node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data", "card_manager")]
-offset_right = 94.0
-offset_bottom = 24.0
+offset_right = 222.0
+offset_bottom = 184.0
 script = ExtResource("1_e5oh2")
 player_data = NodePath("PlayerData")
 card_manager = NodePath("CardManager")
 
 [node name="AvatarName" type="VBoxContainer" parent="." unique_id=685915579]
 layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
 
 [node name="TextureRect" type="TextureRect" parent="AvatarName" unique_id=589409701]
 clip_contents = true
 layout_mode = 2
-texture = ExtResource("1_v4bhi")
+texture = ExtResource("2_kodwf")
 
 [node name="Name" type="Label" parent="AvatarName" unique_id=1181430911]
 layout_mode = 2
@@ -36,37 +39,27 @@ text = "lazypool"
 
 [node name="Attributes" type="VBoxContainer" parent="." unique_id=1811218752]
 layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = -1
 
 [node name="Happiness" type="HBoxContainer" parent="Attributes" unique_id=1854576702]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="Attributes/Happiness" unique_id=889569235]
 layout_mode = 2
-texture = ExtResource("2_rxbpg")
+texture = ExtResource("4_sr5dw")
 
 [node name="Num" type="Label" parent="Attributes/Happiness" unique_id=493098237]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "3"
 
-[node name="Health" type="HBoxContainer" parent="Attributes" unique_id=2055070856]
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Attributes/Health" unique_id=1101987982]
-layout_mode = 2
-texture = ExtResource("3_d0d8i")
-
-[node name="Num" type="Label" parent="Attributes/Health" unique_id=108802679]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "5"
-
 [node name="Knowledge" type="HBoxContainer" parent="Attributes" unique_id=304180590]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="Attributes/Knowledge" unique_id=1609356806]
 layout_mode = 2
-texture = ExtResource("4_v4bhi")
+texture = ExtResource("5_trbyi")
 
 [node name="Num" type="Label" parent="Attributes/Knowledge" unique_id=1735558227]
 layout_mode = 2
@@ -78,26 +71,38 @@ layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="Attributes/ActionPoint" unique_id=1686965672]
 layout_mode = 2
-texture = ExtResource("2_rxbpg")
+texture = ExtResource("6_jnvkr")
 
 [node name="Num" type="Label" parent="Attributes/ActionPoint" unique_id=1139296538]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "3"
 
+[node name="Money" type="HBoxContainer" parent="Attributes" unique_id=2055070856]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Attributes/Money" unique_id=1101987982]
+layout_mode = 2
+texture = ExtResource("7_av88a")
+
+[node name="Num" type="Label" parent="Attributes/Money" unique_id=108802679]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "5"
+
 [node name="PlayerData" type="Node" parent="." unique_id=1042343831 node_paths=PackedStringArray("player_hud", "card_manager")]
 script = ExtResource("6_ndeeq")
 player_hud = NodePath("../PlayerHUD")
 card_manager = NodePath("../CardManager")
 
-[node name="PlayerHUD" type="Control" parent="." unique_id=2077202897 node_paths=PackedStringArray("player_data", "name_label", "knowledge_label", "happiness_label", "health_label", "actionpoint_label")]
+[node name="PlayerHUD" type="Control" parent="." unique_id=2077202897 node_paths=PackedStringArray("player_data", "name_label", "knowledge_label", "happiness_label", "money_label", "actionpoint_label")]
 layout_mode = 2
 script = ExtResource("8_gw514")
 player_data = NodePath("../PlayerData")
 name_label = NodePath("../AvatarName/Name")
 knowledge_label = NodePath("../Attributes/Knowledge/Num")
 happiness_label = NodePath("../Attributes/Happiness/Num")
-health_label = NodePath("../Attributes/Health/Num")
+money_label = NodePath("../Attributes/Money/Num")
 actionpoint_label = NodePath("../Attributes/ActionPoint/Num")
 
 [node name="CardManager" type="Node" parent="." unique_id=489620309 node_paths=PackedStringArray("avatar", "data", "status_manager")]
@@ -114,5 +119,5 @@ data = NodePath("../PlayerData")
 
 [connection signal="actionpoint_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_actionpoint_changed"]
 [connection signal="happiness_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_happiness_changed"]
-[connection signal="health_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_health_changed"]
 [connection signal="knowledge_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_knowledge_changed"]
+[connection signal="money_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_money_changed"]

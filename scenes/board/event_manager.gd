@@ -6,7 +6,7 @@ var fixed_events: Array[Dictionary] = [
 		"id": "midterm_exam",
 		"name": "期中考试",
 		"type": "fixed",
-		"trigger_round": 1,
+		"trigger_round": 7,
 		"effects": [
 			{ "type": "set_max_knowledge", "value": 10 }
 		],

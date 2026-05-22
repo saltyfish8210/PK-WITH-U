@@ -10,8 +10,8 @@ card_type = 2
 card_type_str = "status"
 card_cost = 1
 effects = Array[Dictionary]([{
-"card_id": ["play_portal2", "play_portal2_together"],
 "count": 1,
+"pool": ["play_portal2", "play_portal2_together"],
 "type": "add_random_card_from_pool"
 }])
 tags = Array[String](["call_of_game"])

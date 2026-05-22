@@ -1,13 +1,14 @@
 extends Node
 
 const GAME_DATA: Dictionary = {
-	"tes5": 10,
+	"tes5": 9,
 	"portal2": 6,
-	"portal2_together": 6
+	"portal2_together": 6,
+	"sf6": 8
 }
 static  var Single_GAME_IDS = ["tes5"]
-static var Multi_GAME_IDS = ["portal2"]
-var GAME_IDS = ["tes5", "portal2"]
+static var Multi_GAME_IDS = ["portal2", "sf6"]
+var GAME_IDS = ["tes5", "portal2", "sf6"]
 
 var _pending_choices: Dictionary = {}
 
@@ -46,12 +47,14 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 
 	for game_id in avatar.player_data.owned_games:
 		# 每个游戏每回合添加 1 张“游戏的呼唤”和 2 张“玩游戏”
-		if avatar.player_data.owned_games[game_id] >= 0:
-			ids.append("call_of_" + game_id)
 		if game_id in Single_GAME_IDS:
+			if avatar.player_data.owned_games[game_id] >= 0:
+				ids.append("call_of_" + game_id)
 			ids.append("play_" + game_id)
 			ids.append("play_" + game_id)
 		if game_id in Multi_GAME_IDS:
+			if avatar.player_data.owned_games[game_id] >= 0:
+				ids.append("call_of_" + game_id)
 			ids.append("play_" + game_id + "_together")
 			ids.append("play_" + game_id)
 		
@@ -86,6 +89,7 @@ func _receive_all_choices(all_choices: Dictionary) -> void:
 			var dict: Dictionary = {}
 			for game_id in all_choices[my_id]:
 				dict[game_id] = GAME_DATA[game_id]   # 赋予初始通关次数
-				if game_id == "portal2":
-					dict["portal2_together"] = GAME_DATA["portal2_together"]
+				if game_id in Multi_GAME_IDS:
+					if game_id != "sf6":
+						dict[game_id + "_together"] = GAME_DATA[game_id + "_together"]
 			avatar.player_data.owned_games = dict

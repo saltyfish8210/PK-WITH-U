@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvdlui8cm4yaq"]
 
 [ext_resource type="Script" uid="uid://jlqkthffcy0d" path="res://cards/layouts/pkucard_layout.gd" id="1_ni5j5"]
+[ext_resource type="Texture2D" uid="uid://bpxde0rvqrubh" path="res://art/正面.png" id="2_631qy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0a68r"]
 bg_color = Color(0, 0.72156864, 0.3019608, 0.4862745)
@@ -16,8 +17,8 @@ corner_radius_bottom_left = 4
 corner_detail = 16
 
 [node name="CardLayout" type="SubViewportContainer" unique_id=2065386400]
-offset_right = 80.0
-offset_bottom = 112.0
+offset_right = 150.0
+offset_bottom = 210.0
 script = ExtResource("1_ni5j5")
 metadata/is_layout = true
 metadata/layout_id = "pkucard"
@@ -25,11 +26,13 @@ metadata/tags = []
 metadata/_custom_type_script = "uid://dm115oleoggyt"
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1760994871]
+transparent_bg = true
 handle_input_locally = false
-size = Vector2i(80, 112)
+size = Vector2i(150, 210)
 render_target_update_mode = 4
 
 [node name="PanelContainer" type="PanelContainer" parent="SubViewport" unique_id=1246194304]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -39,9 +42,20 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_0a68r")
 
 [node name="NameLabel" type="Label" parent="SubViewport" unique_id=1354720490]
 unique_name_in_owner = true
-offset_left = 2.0
-offset_top = 44.0
-offset_right = 78.0
-offset_bottom = 67.0
-text = "PKU Front"
+z_index = 1
+offset_left = 105.0
+offset_top = 8.0
+offset_right = 126.0
+offset_bottom = 57.0
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 14
+text = "中文"
 horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="SubViewport" unique_id=1213004655]
+texture_filter = 2
+offset_right = 150.0
+offset_bottom = 210.0
+texture = ExtResource("2_631qy")
+expand_mode = 1

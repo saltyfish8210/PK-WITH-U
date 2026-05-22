@@ -12,7 +12,7 @@ effects = Array[Dictionary]([{
 "type": "modify_happiness",
 "value": 1
 }, {
-"card_id": "take_out",
+"card_id": "takeout",
 "type": "add_card_to_self"
 }, {
 "card_id": "mistake_takeout",

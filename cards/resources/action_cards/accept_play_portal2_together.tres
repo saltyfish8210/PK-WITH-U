@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://iip36b3wweja"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_acbvk"]
+
+[resource]
+script = ExtResource("1_acbvk")
+card_id = "accept_play_portal2_together"
+card_name = "接受联机玩传送门2"
+card_cost = 1
+effects = Array[Dictionary]([{
+"type": "modify_happiness",
+"value": 1
+}, {
+"type": "modify_giver_happiness",
+"value": 1
+}, {
+"game_id": "portal2_together",
+"type": "progress_game"
+}, {
+"game_id": "portal2_together",
+"type": "progress_giver_game"
+}])
+tags = Array[String](["game", "accept"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

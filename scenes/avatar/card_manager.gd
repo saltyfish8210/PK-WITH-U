@@ -1,9 +1,30 @@
 class_name CardManager
 extends Node
 
-@export var CARD_REGISTRY: Registry
+const CALL_TAG_MAP: Dictionary = {
+	"study": "call_of_study",
+	"game": "call_of_game",
+	"running": "call_of_running"
+}
 
-# ---------- 编辑器绑定 ----------
+const CARD_CONFLICTS = {
+	"stay_up": {
+		"statuses": ["early_sleep"],
+		"abilities": ["early_bird"]
+		},
+	"early_sleep": {
+		"statuses": ["stay_up"],
+		"abilities": ["night_cat"]
+		}
+}
+
+const TAG_CONFLICTS = {
+	"study": ["call_of_game", "call_of_running"],
+	"game":  ["call_of_study"],
+	"running": ["call_of_study"]
+}
+
+@export var CARD_REGISTRY: Registry
 @export var avatar: Avatar
 @export var data: PlayerData
 @export var status_manager: StatusManager
@@ -33,11 +54,11 @@ func _ready() -> void:
 
 # ==================== 回合牌堆构建 ====================
 func build_deck() -> void:
-	for card in kept_cards:
-		if is_instance_valid(card) and card in hand_cards:
-			card.move_to(visual_discard_pile, 0.3)
-			hand_cards.erase(card)
-	kept_cards.clear()
+	#for card in kept_cards:
+	#	if is_instance_valid(card) and card in hand_cards:
+	#		card.move_to(visual_discard_pile, 0.3)
+	#		hand_cards.erase(card)
+	#kept_cards.clear()
 
 	status_manager.tick_statuses()
 	clear_all()
@@ -53,7 +74,8 @@ func build_deck() -> void:
 				card_ids.append("happiness")
 	if not data.ability_cards.is_empty():
 		for id in data.ability_cards:
-			card_ids.append("id")
+			card_ids.append("%s" % id)
+
 	card_ids.append_array(EventManager.get_event_cards_for_player(avatar))
 	card_ids.append_array(FacilityManager.get_cards_for_player(avatar))
 	card_ids.append_array(GameManager.get_turn_cards_for_player(avatar))
@@ -65,7 +87,8 @@ func build_deck() -> void:
 	card_ids = _replace_cards(card_ids)
 
 	for id in card_ids:
-		var resource := CARD_REGISTRY.load_entry(id) as PKUCardResource
+		#print("%s" % id)
+		var resource := (CARD_REGISTRY.load_entry(id) as PKUCardResource).duplicate()
 		if not resource:
 			continue
 		var card := Card.new(resource)
@@ -133,43 +156,27 @@ func can_play(card: Card, skip_cost: bool = false) -> bool:
 	var pku = res as PKUCardResource
 
 	if not skip_cost:
-		var actionpoint_cost = _get_actionpoint_cost(pku)
+		var actionpoint_cost = get_actionpoint_cost(pku)
 		if actionpoint_cost > data.actionpoint:
 			return false
 		if pku.money_cost > data.money:
 			return false
 
-	if pku.card_id == "stay_up":
-		if data.statuses.get("early_sleep", 0) > 0:
-			return false
-		if AbilityManager.is_ability_active(avatar, "early_bird"):
-			return false
-
-	if pku.card_id == "early_sleep":
-		if data.statuses.get("stay_up", 0) > 0:
-			return false
-		if AbilityManager.is_ability_active(avatar, "night_cat"):
-			return false
-
-	if pku.tags.has("study"):
-		for hc in hand_cards:
-			if hc.card_data.tags.has("call_of_game"):
-				return false   # 手中有呼唤牌，无法打出学习牌
-
-	if pku.tags.has("game"):
-		for hc in hand_cards:
-			if hc.card_data.tags.has("call_of_study"):
-				return false   # 手中有呼唤牌，无法打出学习牌
+	if not _card_id_tag_check(pku):
+		return false
 
 	for eff in pku.effects:
 		var type: String = eff.get("type", "")
 		match type:
+			"progress_ability":
+				if AbilityManager.is_ability_active(avatar, eff["ability_id"]):
+					return false
 			"select_cards_to_discard":
 				# 检查手牌数量是否足够
 				if hand_cards.size() - 1 < eff["count"]:
 					return false
 			"select_card_from_hand_to_draw_top":
-				if hand_cards.is_empty():
+				if hand_cards.size() - 1 <= 0:
 					return false
 			"select_cards_to_keep":
 				pass
@@ -184,7 +191,7 @@ func can_play(card: Card, skip_cost: bool = false) -> bool:
 
 func add_card_to_hand(card_id: String) -> void:
 	if not visual_hand_pile: return
-	var resource := CARD_REGISTRY.load_entry(card_id) as PKUCardResource
+	var resource := (CARD_REGISTRY.load_entry(card_id) as PKUCardResource).duplicate()
 	if not resource: return
 	var card := Card.new(resource)
 	card.move_to(visual_hand_pile, 0.3)
@@ -202,7 +209,7 @@ func _start_effects(resource: CardResource, skip_cost: bool = false) -> void:
 
 	# 扣费
 	if not skip_cost:
-		var actionpoint_cost = _get_actionpoint_cost(pku_card)
+		var actionpoint_cost = get_actionpoint_cost(pku_card)
 		data.modify_actionpoint(-actionpoint_cost)
 		data.modify_money(-pku_card.money_cost)
 
@@ -250,6 +257,8 @@ func _process_next_effect() -> void:
 				rpc_id(_pending_card_resource.card_giver, "rpc_modify_actionpoint", eff["value"])
 			"modify_giver_mileage":
 				rpc_id(_pending_card_resource.card_giver, "rpc_modify_mileage", eff["value"])
+			"progress_giver_game":
+				rpc_id(_pending_card_resource.card_giver, "rpc_progress_game", eff["game_id"])
 			"next_action_actionpoint_bonus":
 				data.next_action_actionpoint_bonus += eff["value"]
 			"next_action_draw_bonus":
@@ -264,7 +273,7 @@ func _process_next_effect() -> void:
 				add_card_to_hand(eff["card_id"])
 			"set_status":
 				var key = eff["status"]
-				var val = eff.get("value", 0)
+				var val = eff["value"]
 				status_manager.change_player_status(key, val)
 			"consume_all_of_card_id":
 				consume_all_of_card_id(eff["card_id"])
@@ -275,8 +284,13 @@ func _process_next_effect() -> void:
 				_progress_ability(ability_id)
 			"add_random_card_from_pool":
 				var pool: Array = eff.get("pool", [])
-				var count = eff.get("count", 0)
+				var count = eff["count"]
 				_add_random_card_from_pool(pool, count)
+			"add_random_card_from_pool_to_draw":
+				var pool: Array = eff.get("pool", [])
+				var count = eff.get("count", 1)
+				var to_top = eff.get("to_top", true)
+				_add_random_card_from_pool_to_draw(pool, count, to_top)
 			"discard_all_status_and_draw":
 				_discard_all_status_and_draw()
 			"add_card_to_all_others":
@@ -286,6 +300,10 @@ func _process_next_effect() -> void:
 				_return_dropped_to_hand()
 			"collect_all_from_draw":
 				_collect_all_from_draw(eff["card_id"])
+			"solo":
+				_solo()
+			"versus":
+				_versus()
 			# ---------- 需要交互的效果：暂停执行 ----------
 			"select_cards_to_discard":
 				hand_selection_requested.emit(eff["count"])
@@ -294,7 +312,8 @@ func _process_next_effect() -> void:
 				hand_selection_requested.emit(eff["count"])
 				return
 			"select_cards_to_keep":
-				var available = hand_cards.size() - 1   # 刚打出的牌已移除，剩余手牌数
+				var available = hand_cards.size()   # 刚打出的牌已移除，剩余手牌数
+				print("available: %d" % available)
 				if available > 0:
 					var actual_count = mini(eff["count"], available)
 					hand_selection_requested.emit(actual_count)
@@ -356,6 +375,7 @@ func on_hand_selected(selected_cards: Array[Card]) -> void:
 func on_player_selected(target_peer_id: int) -> void:
 	var eff = _pending_effects[_pending_effect_index]
 	var peers = multiplayer.get_peers()
+	peers.append(IdName.local_player_id)
 	if target_peer_id != 1 and not peers.has(target_peer_id):
 		push_warning("CardManager: target player not found")
 		_pending_effect_index += 1
@@ -402,14 +422,14 @@ func _apply_effect_on_target(sub_eff: Dictionary, target_peer_id: int) -> void:
 		"modify_money":
 			rpc_id(target_peer_id, "rpc_modify_money", sub_eff["value"])
 
-	if AbilityManager.is_ability_active(avatar, "untouchable"):
-		if _pending_card_resource and _pending_card_resource.tags.has("together"):
-			rpc_id(target_peer_id, "rpc_add_card_to_draw_pile", sub_eff["card_id"], IdName.local_player_id, false)
-
 func _progress_game(game_id: String) -> void:
-	if not data.owned_games.has(game_id) or data.owned_games[game_id] <= 0:
+	if not data.owned_games.has(game_id):
+		var initial_count = GameManager.get_initial_play_count(game_id)
+		data.owned_games[game_id] = initial_count
+		
+	if data.owned_games[game_id] <= 0:
 		return
-	if data.owned_games[game_id] >= 0:
+	if data.owned_games[game_id] > 0:
 		data.owned_games[game_id] -= 1
 	if data.owned_games[game_id] == 0:
 		print("%s 通关" % game_id)
@@ -422,6 +442,8 @@ func _progress_game(game_id: String) -> void:
 				AbilityManager.changer_player_ability("ai", data, 0)
 			"portal2_together":
 				AbilityManager.changer_player_ability("portal", data, 0)
+			"sf6":
+				AbilityManager.changer_player_ability("master", data, 0)
 
 func _progress_ability(ability_id: String) -> void:
 	# 若 abilities 中无此能力，则赋予初始次数（从配置获取）
@@ -433,9 +455,9 @@ func _progress_ability(ability_id: String) -> void:
 
 	var current = data.abilities[ability_id]
 	if current > 0:
+		if current == 1:
+			data.ability_cards.erase(_pending_card_resource.card_id)
 		AbilityManager.changer_player_ability(ability_id, data, -1)
-	if current == 0:
-		data.ability_cards.erase(_pending_card_resource.card_id)
 
 func play_card_from_draw_free(card: Card) -> void:
 	if not card or card.get_parent() != visual_draw_pile:
@@ -445,12 +467,16 @@ func play_card_from_draw_free(card: Card) -> void:
 
 func add_card_to_draw_pile(card_id: String, to_top: bool = true) -> void:
 	if not visual_draw_pile: return
-	var resource := CARD_REGISTRY.load_entry(card_id) as PKUCardResource
+	var resource := (CARD_REGISTRY.load_entry(card_id) as PKUCardResource).duplicate()
 	if not resource: return
-	# 注意：直接修改从 Registry 加载的资源会污染全局，建议后续改为 resource.duplicate()
-	resource.card_giver = IdName.card_givar_id
+	resource.card_giver = IdName.card_giver_id
+	var tm = get_tree().get_first_node_in_group("turn_manager")
+	if tm.player_abilities.has(resource.card_giver) and tm.player_abilities[resource.card_giver].get("untouchable", -1) == 0 and resource.tags.has("accept"):
+		for base_tag in CALL_TAG_MAP:
+			if resource.tags.has(base_tag) and not resource.tags.has(CALL_TAG_MAP[base_tag]):
+				resource.tags.append(CALL_TAG_MAP[base_tag])
 	var card := Card.new(resource)
-	
+
 	if to_top:
 		card.move_to(visual_draw_pile, 0, 0)      # 索引 0 为顶部
 	else:
@@ -524,6 +550,17 @@ func _add_random_card_from_pool(pool: Array, count: int) -> void:
 		var idx = randi() % working_pool.size()
 		var chosen = working_pool[idx]
 		add_card_to_hand(chosen)
+		working_pool.remove_at(idx)
+
+func _add_random_card_from_pool_to_draw(pool: Array, count: int, to_top: bool = true) -> void:
+	if pool.is_empty(): return
+	var working_pool = pool.duplicate()
+	for _i in range(count):
+		if working_pool.is_empty():
+			break
+		var idx = randi() % working_pool.size()
+		var chosen = working_pool[idx]
+		add_card_to_draw_pile(chosen, to_top)   # 放入抽牌堆
 		working_pool.remove_at(idx)
 
 func _can_select_player() -> bool:
@@ -618,17 +655,89 @@ func _collect_all_from_draw(card_id: String) -> void:
 		if pid != my_id and pid != 1:   # 排除自己和服务器的中继ID
 			rpc_id(pid, "rpc_send_cards_from_draw", card_id, my_id)
 
-func _get_actionpoint_cost(card: PKUCardResource) -> int:
+func get_actionpoint_cost(card: PKUCardResource) -> int:
 	var cost = card.card_cost
 	if card.card_id == "study_alone" and data.statuses.get("study_alone", 0) > 0:
 		cost += 1
 	if card.tags.has("running") and AbilityManager.is_ability_active(avatar, "run_talk"):
 		cost -= 1
+	for c in hand_cards:
+		if c.card_data.tags.has("add_cost"):
+			cost += 1
+		if c.card_data.tags.has("reduce_cost"):
+			cost -= 1
 	return cost
+
+func _card_id_tag_check(pku: PKUCardResource) -> bool:
+	if pku.card_id in CARD_CONFLICTS:
+		var conf = CARD_CONFLICTS[pku.card_id]
+		# 任意一个状态 > 0 即禁止打出
+		if conf.has("statuses"):
+			for st in conf["statuses"]:
+				if data.statuses.get(st, 0) > 0:
+					return false
+		# 任意一个能力激活即禁止打出
+		if conf.has("abilities"):
+			for ab in conf["abilities"]:
+				if AbilityManager.is_ability_active(avatar, ab):
+					return false
+
+	for base_tag in TAG_CONFLICTS:
+		if pku.tags.has(base_tag):
+			var forbidden_tags: Array = TAG_CONFLICTS[base_tag]
+			for hc in hand_cards:
+				for fb_tag in forbidden_tags:
+					if hc.card_data.tags.has(fb_tag):
+						return false
+
+	return true
+
+func _solo() -> void:
+	var threshold = 10
+	if AbilityManager.is_ability_active(avatar, "master"):
+		threshold += 5
+
+	var roll = randi_range(1, 20)
+	if roll > threshold:
+		add_card_to_hand("refreshed")
+		data.modify_happiness(1)
+	else:
+		add_card_to_hand("flushed")
+
+func _versus() -> void:
+	var giver_id = _pending_card_resource.card_giver
+	if giver_id == -1:
+		return
+
+	# 自己的掷骰
+	var my_roll = randi_range(1, 20)
+	if AbilityManager.is_ability_active(avatar, "master"):
+		my_roll += 5
+
+	# 对手的掷骰（从 TurnManager 读取对手能力）
+	var opp_roll = randi_range(1, 20)
+	var tm = get_tree().get_first_node_in_group("turn_manager") as TurnManager
+	if tm and tm.player_abilities.has(giver_id):
+		if tm.player_abilities[giver_id].get("master", -1) == 0:
+			opp_roll += 5
+
+	# 比较大小，相同则随机
+	var i_win: bool
+	if my_roll > opp_roll:
+		i_win = true
+	elif my_roll < opp_roll:
+		i_win = false
+	else:
+		i_win = (randi() % 2 == 0)
+
+	# 发牌
+	add_card_to_hand("refreshed" if i_win else "flushed")
+	rpc_id(giver_id, "add_card_to_draw_pile", "refreshed" if not i_win else "flushed")
+
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_add_card_to_draw_pile(card_id: String, card_giver: int, to_top: bool = true) -> void:
-	IdName.card_givar_id = card_giver
+	IdName.card_giver_id = card_giver
 	add_card_to_draw_pile(card_id, to_top)
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -650,6 +759,10 @@ func rpc_modify_money(value: int) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_mileage(value: int) -> void:
 	data.modify_mileage(value)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_progress_game(game_id: String) -> void:
+	_progress_game(game_id)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_add_card_to_hand(card_id: String) -> void:

@@ -6,12 +6,7 @@
 script = ExtResource("1_38tn8")
 card_id = "simple_meal"
 card_name = "普通饭菜"
-card_type = null
 card_type_str = "action"
-card_effect = null
-card_desc = null
-card_giver = null
-required_count = null
 card_cost = null
 money_cost = 250
 effects = Array[Dictionary]([{

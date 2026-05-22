@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://lreojg5accv1"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_8ihnf"]
+
+[resource]
+script = ExtResource("1_8ihnf")
+card_id = "moonlight_box"
+card_name = "月光宝盒"
+effects = Array[Dictionary]([{
+"type": "modify_actionpoint",
+"value": 1
+}, {
+"type": "collect_all_from_draw"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"
