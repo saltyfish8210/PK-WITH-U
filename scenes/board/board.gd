@@ -141,15 +141,15 @@ func _on_draw_selection_requested(count: int, card_type_filter: String) -> void:
 		_set_card_selection_panel("Select from deck", "Choose cards from the list, then confirm.", true)
 		card_selection_ui.visible = true
 
-func _on_player_selection_requested(card_data: PKUCardResource, effect: Dictionary) -> void:
+func _on_player_selection_requested(card_data: PKUCardResource, effect: Dictionary, only_after: bool) -> void:
 	_selection_mode = "player"
 	_player_selected_id = -1
 	turn_manager.end_button.disabled = true
-	_show_player_buttons()
+	_show_player_buttons(only_after)
 
 # ======================== 选择玩家 ========================
 
-func _show_player_buttons() -> void:
+func _show_player_buttons(only_after: bool = false) -> void:
 	if not player_vbox or not player_list:
 		return
 
@@ -172,11 +172,12 @@ func _show_player_buttons() -> void:
 	var my_idx = turn_manager.action_order.find(my_id) if turn_manager else -1
 
 	for pid in others:
-		# 行动顺序限制（仅对其他人）
-		if my_idx != -1 and pid != my_id:
-			var pid_idx = turn_manager.action_order.find(pid)
-			if pid_idx <= my_idx:
-				continue
+		# 如果 only_after 为真，则仅显示行动顺序晚于自己的玩家
+		if only_after:
+			if my_idx != -1 and pid != my_id:
+				var pid_idx = turn_manager.action_order.find(pid)
+				if pid_idx <= my_idx:
+					continue
 
 		var btn = Button.new()
 		if pid == my_id:

@@ -45,7 +45,7 @@ var _pending_card_resource: PKUCardResource = null
 
 # 信号：通知 UI 进行选择
 signal hand_selection_requested(count: int)
-signal player_selection_requested(card_data: PKUCardResource, effect: Dictionary)
+signal player_selection_requested(card_data: PKUCardResource, effect: Dictionary, only_after: bool)
 signal draw_selection_requested(count: int, card_type_filter: String)
 
 func _ready() -> void:
@@ -185,7 +185,7 @@ func can_play(card: Card, skip_cost: bool = false) -> bool:
 			"select_cards_from_draw_to_discard":
 				pass
 			"select_player":
-				if not _can_select_player():
+				if not _can_select_player(pku):
 					return false
 	return true
 
@@ -337,7 +337,8 @@ func _process_next_effect() -> void:
 					draw_selection_requested.emit(actual_count, eff.get("card_type", ""))
 					return
 			"select_player":
-				player_selection_requested.emit(_pending_card_resource, eff)
+				var only_after = _pending_card_resource.tags.has("together")
+				player_selection_requested.emit(_pending_card_resource, eff, only_after)
 				return
 			_:
 				push_warning("CardManager: Unknown effect type: " + type)
@@ -563,10 +564,11 @@ func _add_random_card_from_pool_to_draw(pool: Array, count: int, to_top: bool = 
 		add_card_to_draw_pile(chosen, to_top)   # 放入抽牌堆
 		working_pool.remove_at(idx)
 
-func _can_select_player() -> bool:
-	# 检查是否存在至少一个其他玩家
+func _can_select_player(card: PKUCardResource = null) -> bool:
+	# 百年孤独能力允许总是可选
 	if AbilityManager.is_ability_active(avatar, "solitude"):
 		return true
+
 	var peers = multiplayer.get_peers()
 	var my_id = multiplayer.get_unique_id()
 	var has_other = false
@@ -577,6 +579,11 @@ func _can_select_player() -> bool:
 	if not has_other:
 		return false
 
+	# 如果没有卡牌信息，或者卡牌没有 together 标签，则不限制行动顺序
+	if not card or not card.tags.has("together"):
+		return true
+
+	# together 标签需要目标行动顺序晚于自己
 	var tm = get_tree().get_first_node_in_group("turn_manager") as TurnManager	
 	if not tm or tm.action_order.is_empty():
 		return false
@@ -585,12 +592,11 @@ func _can_select_player() -> bool:
 	if my_idx == -1:
 		return false
 
-	# 构建候选目标：行动顺序晚于自己，且未被免疫
 	for i in range(my_idx + 1, tm.action_order.size()):
 		var target_id = tm.action_order[i]
 		var st = tm.player_statuses.get(target_id, {})
 		if st.get("immune_to_target", 0) == 0:
-			return true # 只要存在一个合法目标即可
+			return true
 
 	return false
 

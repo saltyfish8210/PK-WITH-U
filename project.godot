@@ -21,8 +21,8 @@ CG="*uid://di2oxtaq5vhmh"
 Global="*uid://7j4ot8jqi2hu"
 IdName="*uid://3rt6dkyhlfw8"
 FacilityManager="*uid://bll6membo7r5h"
-GameManager="*uid://cccstpu33akk3"
 AbilityManager="*uid://b4mp4hp7smxld"
+GameManager="*uid://cccstpu33akk3"
 EventManager="*uid://yulr57le4vj5"
 
 [display]

@@ -51,7 +51,7 @@ var fixed_events: Array[Dictionary] = [
 		"name": "吉他热？",
 		"type": "fixed",
 		"trigger_round": 5,
-		"duration": 3,
+		"duration": 4,
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "guitar_fever", "count": 2 }
 		]
@@ -215,7 +215,7 @@ static func _get_pool_card_ids(pool_name: String) -> Array[String]:
 			return ["running"]     # 假设有一张“跑步”牌
 		"guitar_fever":
 			var cards: Array[String] = []
-			for i in range(1):
+			for i in range(19):
 				cards.append("play_sts2_together")
 			cards.append("practice_guitar")
 			return cards
