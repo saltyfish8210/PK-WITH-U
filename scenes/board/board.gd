@@ -18,7 +18,6 @@ extends Control
 
 # ---------- 选择状态 ----------
 var players: Array = []
-var players_name: Dictionary = {}
 var sync_avatar: Dictionary = {}
 var _selection_mode: String = ""                    # "hand"/"draw"/"player"
 var _selection_count: int = 0
@@ -69,8 +68,8 @@ func _ready() -> void:
 			if pid != IdName.local_player_id:
 				others.append(pid)
 		for i in others.size():
-			print("%s" % players_name[others[i]])
-			others_avatar[i].player_data.player_name = players_name[others[i]]
+			print("%s" % IdName.players_name[others[i]])
+			others_avatar[i].player_data.player_name = IdName.players_name[others[i]]
 			others_avatar[i].player_data.player_id = others[i]
 			others_avatar[i].player_data.initialize()
 			others_avatar[i].modulate.a = 1.0
@@ -183,7 +182,7 @@ func _show_player_buttons() -> void:
 		if pid == my_id:
 			btn.text = "you"
 		else:
-			btn.text = players_name[pid]
+			btn.text = IdName.players_name[pid]
 		btn.toggle_mode = true
 		_setup_choice_button(btn)
 		btn.pressed.connect(_on_player_button_pressed.bind(btn, pid))
@@ -346,4 +345,4 @@ func _cleanup_draw_selection() -> void:
 @rpc("any_peer", "call_local", "reliable")
 func rpc_record_players(pid: int, pname: String):
 	players.append(pid)
-	players_name[pid] = pname
+	IdName.players_name[pid] = pname
