@@ -325,7 +325,6 @@ func rpc_update_ability(abiities: Dictionary) -> void:
 func enable_action_ui(enabled: bool) -> void:
 	if not end_button:
 		return
-
 	if enabled:
 		# 轮到本地玩家：启用抽牌按钮，禁用结束行动按钮
 		if draw_button:
@@ -334,6 +333,7 @@ func enable_action_ui(enabled: bool) -> void:
 				draw_button.pressed.connect(_on_draw_button_pressed)
 		end_button.disabled = true
 		drop_button.disabled = true
+		Events.update_hud_hint_text.emit("现在是你的回合")
 	else:
 		# 非本地玩家或行动结束：两个按钮都禁用，断开抽牌信号
 		if draw_button:
@@ -342,6 +342,7 @@ func enable_action_ui(enabled: bool) -> void:
 				draw_button.pressed.disconnect(_on_draw_button_pressed)
 		end_button.disabled = true
 		drop_button.disabled = true
+		Events.update_hud_hint_text.emit("现在是%d的回合" % active_player_idx)
 
 func _on_endtrun_button_pressed() -> void:
 	player_end_action.rpc_id(1)
