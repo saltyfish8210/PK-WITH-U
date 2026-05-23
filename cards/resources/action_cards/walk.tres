@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cux0m6ikwifjr"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_w2p5o"]
+
+[resource]
+script = ExtResource("1_w2p5o")
+card_id = "walk"
+card_name = "散步/硬走"
+card_cost = 1
+effects = Array[Dictionary]([{
+"type": "modify_happiness",
+"value": 1
+}, {
+"status": "walk",
+"type": "set_status",
+"value": 1
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

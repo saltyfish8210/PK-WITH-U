@@ -6,7 +6,6 @@
 script = ExtResource("1_fmnyi")
 card_id = "play_portal2"
 card_name = "玩传送门2"
-card_type_str = "action"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",
@@ -23,6 +22,10 @@ effects = Array[Dictionary]([{
 }, {
 "count": 1,
 "type": "select_card_from_hand_to_draw_top"
+}, {
+"status": "game_alone",
+"type": "set_status",
+"value": 1
 }])
-tags = Array[String](["game"])
+tags = Array[String](["game", "game_alone"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

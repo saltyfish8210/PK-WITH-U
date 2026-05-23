@@ -6,7 +6,7 @@ var fixed_events: Array[Dictionary] = [
 		"id": "midterm_exam",
 		"name": "期中考试",
 		"type": "fixed",
-		"trigger_round": 7,
+		"trigger_round": 1,
 		"effects": [
 			{ "type": "set_max_knowledge", "value": 10 }
 		],
@@ -53,7 +53,33 @@ var fixed_events: Array[Dictionary] = [
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "guitar_fever", "count": 2 }
 		]
-	}
+	},
+	{
+		"id": "spring_sale",
+		"name": "春促",
+		"type": "fixed",
+		"trigger_round": 7,
+		"duration": 1,
+		"per_turn_effects": [
+			{ "type": "draw_from_pool", "pool": "spring_sale", "count": 1 }
+		]
+	},
+	{
+		"id": "love_season",
+		"name": "恋爱季",
+		"type": "fixed",
+		"trigger_round": 9,
+		"effects": [
+			{
+				"type": "set_random_status",
+				"statuses": [
+					{ "key": "straight", "weight": 75 },
+					{ "key": "gay", "weight": 25 }
+				],
+				"duration": 4
+			}
+		]
+}
 ]
 
 var random_event_pool: Array[Dictionary] = [
@@ -183,6 +209,8 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 					pdata.knowledge = pdata.max_knowledge
 					pdata.knowledge_changed.emit(pdata.knowledge)
 			"modify_satisfaction_expr":
+				if AbilityManager.is_ability_active(avatar, "truth"):
+					continue
 				var expr: String = eff["expression"]
 				if expr.begins_with("knowledge /"):
 					var denom = float(expr.trim_prefix("knowledge /").strip_edges())
@@ -198,7 +226,29 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 						var bonus = int(pdata.mileage / denom)
 						pdata.multiply_satisfaction(bonus)
 			"init_mileage":
-				pdata.mileage = 0   # 初始化里程
+				pdata.mileage = 0
+			"set_random_status":
+				var statuses: Array = eff.get("statuses", [])
+				var duration: int = eff.get("duration", 0)
+				if statuses.is_empty(): return
+# 计算总权重
+				var total_weight = 0
+				for s in statuses:
+					total_weight += s.get("weight", 1)
+# 按权重随机选择一个状态
+				var r = randi_range(1, total_weight)
+				var cumulative = 0
+				var chosen_key = ""
+				for s in statuses:
+					cumulative += s.get("weight", 1)
+					if r <= cumulative:
+						chosen_key = s["key"]
+						break
+				if chosen_key.is_empty(): return
+	# 设置状态（通过 status_manager 以自动同步到服务器）
+				var sm = avatar.card_manager.status_manager if avatar.card_manager else null
+				if sm:
+					sm.change_player_status(chosen_key, duration)
 			# 其他类型...
 
 ## 执行事件的结束效果（由 end_of_turn 调用）
@@ -220,4 +270,6 @@ static func _get_pool_card_ids(pool_name: String) -> Array[String]:
 				cards.append("play_sts2_together")
 			cards.append("practice_guitar")
 			return cards
+		"spring_sale":
+			return ["buy_tes5", "buy_portal2", "buy_sf6", "buy_bd3", "buy_cv6"]   # 春促卡牌池
 	return []

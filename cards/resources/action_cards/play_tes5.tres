@@ -20,6 +20,10 @@ effects = Array[Dictionary]([{
 "count": 1,
 "pool": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul", "joor_zah_frul"],
 "type": "add_random_card_from_pool"
+}, {
+"status": "game_alone",
+"type": "set_status",
+"value": 1
 }])
-tags = Array[String](["game"])
+tags = Array[String](["game", "game_alone"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

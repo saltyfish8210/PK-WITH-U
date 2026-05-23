@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://1yscj8g51644"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_pv873"]
+
+[resource]
+script = ExtResource("1_pv873")
+card_id = "dive"
+card_name = "潜水"
+card_cost = 2
+effects = Array[Dictionary]([{
+"type": "modify_happiness",
+"value": 1
+}, {
+"ability_id": "truth",
+"type": "progress_ability"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

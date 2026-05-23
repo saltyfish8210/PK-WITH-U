@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://qx5782437ajl"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_j5q4a"]
+
+[resource]
+script = ExtResource("1_j5q4a")
+card_id = "buy_tes5"
+card_name = "买上古卷轴5"
+money_cost = 250
+effects = Array[Dictionary]([{
+"game_id": "tes5",
+"type": "add_game"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

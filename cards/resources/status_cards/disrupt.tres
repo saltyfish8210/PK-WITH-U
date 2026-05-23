@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://c481e7yijn7l6"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_mnh04"]
+
+[resource]
+script = ExtResource("1_mnh04")
+card_id = "disrupt"
+card_name = "干扰"
+card_type = 2
+card_cost = 1
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

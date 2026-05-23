@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://b2qnu2ld6811p"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_p6iqf"]
+
+[resource]
+script = ExtResource("1_p6iqf")
+card_id = "buy_cv6"
+card_name = "买文明6"
+money_cost = 250
+effects = Array[Dictionary]([{
+"game_id": "cv6",
+"type": "add_game"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

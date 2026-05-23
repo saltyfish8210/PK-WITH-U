@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://4ikvojk6fdu5"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_tp6k2"]
+
+[resource]
+script = ExtResource("1_tp6k2")
+card_id = "chat"
+card_name = "闲谈/尬聊"
+card_cost = 1
+effects = Array[Dictionary]([{
+"type": "modify_knowledge_happiness",
+"value": 1
+}, {
+"status": "chat",
+"type": "set_status",
+"value": 1
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

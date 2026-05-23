@@ -1,11 +1,31 @@
 class_name StatusManager
 extends Node
 
+const STATUS_NAMES = {
+	"stay_up": "熬夜",
+	"early_sleep": "早睡",
+	"defending": "防御",
+	"immune_to_target": "免疫目标",
+	"action_roll_bonus": "行动顺序加成",
+	"walk": "硬走",
+	"chat": "尬聊",
+	"straight": "异性恋",
+	"gay": "同性恋",
+	"study_alone": "已独自学习",
+	"game_alone": "已独自游戏"
+	# 继续添加更多状态...
+}
+
+const ACTION_STATUS = ["walk", "chat"]
+const ROUND_STATUS = ["stay_up", "study_alone", "game_alone"]
+
 @export var avatar: Avatar
 @export var data: PlayerData
 
 func change_player_status(type: String, i: int) -> void:
 	data.statuses[type] = data.statuses.get(type, 0) + i
+	if data.statuses[type] < 0:
+		data.statuses[type] = 0
 	print("%s in %s: %d"% [data.player_name, type, data.statuses[type]])
 	var tm = get_tree().get_first_node_in_group("turn_manager")
 	if tm:
@@ -14,6 +34,8 @@ func change_player_status(type: String, i: int) -> void:
 
 func tick_statuses() -> void:
 	for key in data.statuses.keys():
+		if key == "study_alone" or key == "game_alone":
+			change_player_status(key, -100)
 		var value = data.statuses[key]
 		if value > 0:
 			change_player_status(key, -1)

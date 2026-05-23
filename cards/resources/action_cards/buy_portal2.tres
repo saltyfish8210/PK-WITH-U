@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://dhaaj87d2mkg2"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_fj1gg"]
+
+[resource]
+script = ExtResource("1_fj1gg")
+card_id = "buy_portal2"
+card_name = "买传送门2"
+money_cost = 250
+effects = Array[Dictionary]([{
+"game_id": "protal2",
+"type": "add_game"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

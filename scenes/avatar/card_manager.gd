@@ -236,6 +236,10 @@ func _start_effects(resource: CardResource, skip_cost: bool = false) -> void:
 
 func _process_next_effect() -> void:
 	while _pending_effect_index < _pending_effects.size():
+		if _pending_card_resource.card_id == "walk" and data.statuses.get("walk", 0) > 0:
+			return
+		if _pending_card_resource.card_id == "chat" and data.statuses.get("chat", 0) > 0:
+			return
 		var eff = _pending_effects[_pending_effect_index]
 		var type: String = eff.get("type", "")
 
@@ -253,18 +257,24 @@ func _process_next_effect() -> void:
 				data.modify_actionpoint(eff["value"])
 			"modify_mileage":
 				data.modify_mileage(eff["value"])
+			"modify_knowledge_happiness":
+				var amount = eff["value"]   # 默认增减量为1
+				if randi() % 2 == 0:
+					data.modify_knowledge(amount)
+				else:
+					data.modify_happiness(amount)
 			"modify_giver_knowledge":
-				rpc_id(_pending_card_resource.card_giver, "rpc_modify_knowledge", eff["value"])
+				data.rpc_modify_knowledge.rpc_id(_pending_card_resource.card_giver, eff["value"])
 			"modify_giver_happiness":
-				rpc_id(_pending_card_resource.card_giver, "rpc_modify_happiness", eff["value"])
+				data.rpc_modify_happiness.rpc_id(_pending_card_resource.card_giver, eff["value"])
 			"modify_giver_health":
-				rpc_id(_pending_card_resource.card_giver, "rpc_modify_health", eff["value"])
+				data.rpc_modify_health.rpc_id(_pending_card_resource.card_giver, eff["value"])
 			"modify_giver_money":
-				rpc_id(_pending_card_resource.card_giver, "rpc_modify_money", eff["value"])
+				data.rpc_modify_money.rpc_id(_pending_card_resource.card_giver, eff["value"])
 			"modify_giver_actionpoint":
-				rpc_id(_pending_card_resource.card_giver, "rpc_modify_actionpoint", eff["value"])
+				data.rpc_modify_actionpoint.rpc_id(_pending_card_resource.card_giver, eff["value"])
 			"modify_giver_mileage":
-				rpc_id(_pending_card_resource.card_giver, "rpc_modify_mileage", eff["value"])
+				data.rpc_modify_mileage.rpc_id(_pending_card_resource.card_giver, eff["value"])
 			"progress_giver_game":
 				rpc_id(_pending_card_resource.card_giver, "rpc_progress_game", eff["game_id"])
 			"next_action_actionpoint_bonus":
@@ -289,7 +299,14 @@ func _process_next_effect() -> void:
 				GameManager.progress_game(eff["game_id"])
 			"progress_ability":
 				var ability_id: String = eff["ability_id"]
-				_progress_ability(ability_id)
+				if ability_id == "farewell_single":
+					if data.statuses.get("staight", 0) > 0 and randi() % 2 == 0:
+						_progress_ability(ability_id)
+				elif ability_id == "bro_bro":
+					if data.statuses.get("gay", 0) > 0 and randi() % 2 == 0:
+						_progress_ability(ability_id)
+				else:
+					_progress_ability(ability_id)
 			"add_random_card_from_pool":
 				var pool: Array = eff.get("pool", [])
 				var count = eff["count"]
@@ -312,6 +329,8 @@ func _process_next_effect() -> void:
 				_solo()
 			"versus":
 				_versus()
+			"add_game":
+				data.owned_games.append(eff["game_id"])
 			# ---------- 需要交互的效果：暂停执行 ----------
 			"select_cards_to_discard":
 				hand_selection_requested.emit(eff["count"])
@@ -376,7 +395,9 @@ func on_hand_selected(selected_cards: Array[Card]) -> void:
 					card.move_to(visual_draw_pile, 0, 0)  # index=0 插入顶部
 					hand_cards.erase(card)
 		"select_cards_to_keep":
-			kept_cards = selected_cards.duplicate()
+			for card in selected_cards:
+				if card not in kept_cards:
+					kept_cards.append(card)
 	hand_changed.emit()
 	_pending_effect_index += 1
 	_process_next_effect()
@@ -421,16 +442,18 @@ func on_draw_selected(selected_cards: Array[Card]) -> void:
 
 func _apply_effect_on_target(sub_eff: Dictionary, target_peer_id: int) -> void:
 	match sub_eff["type"]:
+		"progress_ability":
+			rpc_progress_ability.rpc_id(target_peer_id, sub_eff["ability_id"])
 		"add_card_to_target":
-			rpc_id(target_peer_id, "rpc_add_card_to_draw_pile", sub_eff["card_id"], IdName.local_player_id)
+			rpc_id(target_peer_id, "rpc_add_card_to_draw_pile", sub_eff["card_id"], IdName.local_player_id, sub_eff.get("to_top", true))
 		"modify_knowledge":
-			rpc_id(target_peer_id, "rpc_modify_knowledge", sub_eff["value"])
+			data.rpc_modify_knowledge.rpc_id(target_peer_id, sub_eff["value"])
 		"modify_happiness":
-			rpc_id(target_peer_id, "rpc_modify_happiness", sub_eff["value"])
+			data.rpc_modify_happiness.rpc_id(target_peer_id, sub_eff["value"])
 		"modify_health":
-			rpc_id(target_peer_id, "rpc_modify_health", sub_eff["value"])
+			data.rpc_modify_health.rpc_id(target_peer_id, sub_eff["value"])
 		"modify_money":
-			rpc_id(target_peer_id, "rpc_modify_money", sub_eff["value"])
+			data.rpc_modify_money.rpc_id(target_peer_id, sub_eff["value"])
 		"next_action_actionpoint_bonus":
 			rpc_id(target_peer_id, "rpc_next_action_actionpoint_bonus", sub_eff["value"])
 
@@ -465,6 +488,8 @@ func add_card_to_draw_pile(card_id: String, to_top: bool = true) -> void:
 			if resource.tags.has(base_tag) and not resource.tags.has(CALL_TAG_MAP[base_tag]):
 				resource.tags.append(CALL_TAG_MAP[base_tag])
 	var card := Card.new(resource)
+	if card.card_data.card_id == "city":
+		kept_cards.append(card)
 
 	if to_top:
 		card.move_to(visual_draw_pile, 0, 0)      # 索引 0 为顶部
@@ -656,13 +681,19 @@ func get_actionpoint_cost(card: PKUCardResource) -> int:
 	var cost = card.card_cost
 	if card.card_id == "study_alone" and data.statuses.get("study_alone", 0) > 0:
 		cost += 1
+	if card.tags.has("game_alone") and data.statuses.get("game_alone", 0) > 0:
+		cost += 1
 	if card.tags.has("running") and AbilityManager.is_ability_active(avatar, "run_talk"):
+		cost -= 1
+	if card.tags.has("unit") and AbilityManager.is_ability_active(avatar, "conqueror"):
 		cost -= 1
 	for c in hand_cards:
 		if c.card_data.tags.has("add_cost"):
 			cost += 1
 		if c.card_data.tags.has("reduce_cost"):
 			cost -= 1
+		if card.card_cost == 0 and c.card_data.card_id == "disrupt":
+			cost += 1
 	if cost < 0:
 		cost = 0
 	return cost
@@ -750,26 +781,6 @@ func rpc_add_card_to_draw_pile(card_id: String, card_giver: int, to_top: bool = 
 	add_card_to_draw_pile(card_id, to_top)
 
 @rpc("any_peer", "call_remote", "reliable")
-func rpc_modify_knowledge(value: int) -> void:
-	data.modify_knowledge(value)
-
-@rpc("any_peer", "call_remote", "reliable")
-func rpc_modify_happiness(value: int) -> void:
-	data.modify_happiness(value)
-
-@rpc("any_peer", "call_remote", "reliable")
-func rpc_modify_health(value: int) -> void:
-	data.modify_health(value)
-
-@rpc("any_peer", "call_remote", "reliable")
-func rpc_modify_money(value: int) -> void:
-	data.modify_money(value)
-
-@rpc("any_peer", "call_remote", "reliable")
-func rpc_modify_mileage(value: int) -> void:
-	data.modify_mileage(value)
-
-@rpc("any_peer", "call_remote", "reliable")
 func rpc_progress_game(game_id: String) -> void:
 	GameManager.progress_game(game_id)
 
@@ -797,3 +808,7 @@ func rpc_send_cards_from_draw(card_id: String, requester_peer_id: int) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_next_action_actionpoint_bonus(value: int) -> void:
 	data.next_action_actionpoint_bonus += value
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_progress_ability(ability_id: String) -> void:
+	_progress_ability(ability_id)

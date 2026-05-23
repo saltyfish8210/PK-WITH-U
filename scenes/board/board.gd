@@ -9,6 +9,7 @@ extends Control
 @export var others_avatar: Array[Avatar]
 
 # ---------- 新增 UI ----------
+@export var player_info_panel: Control
 @export var card_selection_ui: Control
 @export var draw_selection_vbox: VBoxContainer
 @export var card_confirm_button: Button
@@ -58,6 +59,8 @@ func _ready() -> void:
 		card_selection_ui.visible = false
 	if player_list:
 		player_list.visible = false
+	if player_info_panel:
+		player_info_panel.visible = false
 
 	if not multiplayer.is_server():
 		for avatar in others_avatar:
@@ -80,7 +83,14 @@ func _ready() -> void:
 	if multiplayer.is_server():
 		turn_manager.start_game(multiplayer.get_peers())
 
-
+func _input(event):
+	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
+		if player_info_panel:
+			var is_visible = player_info_panel.visible
+			player_info_panel.visible = !is_visible
+			if not is_visible:
+				# 打开前刷新数据
+				player_info_panel.refresh(player_avatar.player_data)
 
 func _set_card_selection_panel(title: String, hint: String, show_list: bool) -> void:
 	var header := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/Header") as Label

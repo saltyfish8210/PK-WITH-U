@@ -22,7 +22,7 @@ func _on_show_ui() -> void:
 
 	for game_id in GameManager.GAME_IDS:
 		var btn: Button = facility_button_scene.instantiate()
-		btn.text = game_id.capitalize()
+		btn.text = GameManager.GAME_NAMES.get(game_id, game_id.capitalize())
 		btn.toggle_mode = true
 		btn.button_pressed = false
 		_setup_option_button(btn)

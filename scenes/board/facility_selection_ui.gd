@@ -22,7 +22,7 @@ func _on_show_ui() -> void:
 
 	for fac_id in FacilityManager.FACILITY_IDS:
 		var btn: Button = facility_button_scene.instantiate()
-		btn.text = fac_id.capitalize()
+		btn.text = FacilityManager.FACILITY_NAMES.get(fac_id, fac_id.capitalize())
 		btn.toggle_mode = true
 		_setup_option_button(btn)
 		btn.toggled.connect(_on_facility_toggled.bind(fac_id))

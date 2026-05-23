@@ -15,6 +15,10 @@ effects = Array[Dictionary]([{
 "type": "progress_game"
 }, {
 "type": "solo"
+}, {
+"status": "game_alone",
+"type": "set_status",
+"value": 1
 }])
-tags = Array[String](["game"])
+tags = Array[String](["game", "game_alone"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

@@ -3,38 +3,52 @@ extends Node
 
 # ---------- 所有能力 ID 列表 ----------
 const ALL_ABILITY_IDS: Array[String] = [
-	"early_bird",
-	"night_cat",
-	"guitar",
-	"dragonborn",
-	"ai",
-	"portal",
-	"healthy_body",
-	"untouchable",
-	"aftersun",
-	"moon_box",
-	"crime",
-	"solitude",
-	"run_talk",
-	"grind_king",
-	"master",
-	"divine_berry",
-	"wild_transformation",
-	"bear_wisdom"
+	"early_bird", "night_cat", "guitar", "dragonborn", "ai", "portal",
+	"healthy_body", "untouchable", "aftersun", "moon_box", "crime",
+	"solitude", "run_talk", "grind_king", "master", "divine_berry",
+	"wild_transformation", "bear_wisdom", "conqueror", "truth",
+	"farewell_single", "bro_bro"
 ]
+
+const ABILITY_NAMES = {
+	"early_bird": "早鸟",
+	"night_cat": "夜猫",
+	"guitar": "吉他",
+	"dragonborn": "龙裔",
+	"ai": "人工智能",
+	"portal": "传送门",
+	"healthy_body": "健康身体",
+	"untouchable": "触不可及",
+	"aftersun": "晒后假日",
+	"moon_box": "月光宝盒",
+	"crime": "罪与罚",
+	"solitude": "百年孤独",
+	"run_talk": "当我谈跑步时我谈些什么",
+	"grind_king": "卷王",
+	"master": "大师",
+	"divine_berry": "神莓术",
+	"wild_transformation": "野性变形：熊",
+	"bear_wisdom": "熊的智慧",
+	"conqueror": "征服者",
+	"truth": "世界的真相",
+	"farewell_single": "告别单身",
+	"bro_bro": "兄弟，兄弟..."
+	# 继续添加更多能力...
+}
 
 const ABILITY_INIT_COUNT = {
 	"healthy_body": 6,   
 	"guitar": 1,
-	"untouchable": 1,
-	"aftersun": 1,
+	"untouchable": 3,
+	"aftersun": 3,
 	"moon_box": 3,
 	"crime": 3,
 	"solitude": 3,
 	"run_talk": 3,
-	"night_cat": 2,
+	"night_cat": 6,
 	"early_bird": 6,
-	"grind_king": 6
+	"grind_king": 6,
+	"truth": 8
 }
 
 # 每回合提供额外卡牌的能力配置（ID -> 卡牌列表）
@@ -42,7 +56,9 @@ const ABILITY_EXTRA_CARDS = {
 	"dragonborn": {"cards": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul", "joor_zah_frul"], "count": 2},
 	"aftersun": {"cards": ["happiness", "pain"], "count": 2},
 	"moon_box": {"cards": ["moonlight_box"], "count": 1},
-	"divine_berry": {"cards": ["berry"], "count": 1}
+	"divine_berry": {"cards": ["berry"], "count": 1},
+	"wild_transformation": {"cards": ["bear_claw"], "count": 1},
+	"truth": {"cards": ["tell_turth"], "count": 1}
 }
 
 

@@ -14,7 +14,7 @@ effects = Array[Dictionary]([{
 }, {
 "count": 1,
 "pool": ["watch_untouchable", "watch_untouchable", "watch_untouchable"],
-"type": "add_random_card_from_pool"
+"type": "add_random_card_from_pool_to_draw"
 }])
 tags = Array[String](["game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

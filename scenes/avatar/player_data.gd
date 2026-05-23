@@ -1,8 +1,10 @@
 extends Node
 class_name PlayerData
 
+@export var avatar: Avatar
 @export var player_hud: PlayerHUD
 @export var card_manager: CardManager
+@export var status_manager: StatusManager
 
 @export var max_knowledge: int = 8
 @export var max_happiness: int = 8
@@ -29,7 +31,8 @@ var next_action_actionpoint_bonus: int
 var next_action_draw_bonus: int
 
 var selected_facilities: Array[String] = []
-var owned_games: Dictionary = {}
+var owned_games: Array = []
+var played_games: Dictionary = {}
 var ability_cards: Array[String] = []
 var abilities: Dictionary = {}
 var statuses: Dictionary = {}
@@ -138,9 +141,15 @@ func modify_mileage(delta: int) -> void:
 func apply_turn_effects(current_round: int) -> void:
 	if multiplayer.is_server():
 		return
+	var count = 5
+	if AbilityManager.is_ability_active(avatar, "truth"):
+		count = 8
 	modify_satisfaction(happiness * 5)
 	modify_knowledge(-knowledge_decay)
 	modify_happiness(-happiness_decay)
+	if current_round % 2 == 0:
+		modify_knowledge(-knowledge_decay)
+		modify_happiness(-happiness_decay)
 	IdName.satisfaction_record.append(satisfaction)
 	print("round satisfaction: %d" % satisfaction)
 	if current_round % 4 == 0:
@@ -149,8 +158,34 @@ func apply_turn_effects(current_round: int) -> void:
 func apply_action_effects() -> void:
 	modify_actionpoint(max_actionpoint - actionpoint + next_action_actionpoint_bonus)
 	next_action_actionpoint_bonus = 0
-
+	for c in card_manager.hand_cards:
+		if c.card_data.card_id == "city":
+			modify_knowledge(-1)
+			rpc_modify_knowledge.rpc_id(c.card_data.card_giver, 2)
+	status_manager.change_player_status("walk", -100)
+	status_manager.change_player_status("chat", -100)
+	
 # ---------- RPC 方法 ----------
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_modify_knowledge(value: int) -> void:
+	modify_knowledge(value)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_modify_happiness(value: int) -> void:
+	modify_happiness(value)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_modify_health(value: int) -> void:
+	modify_health(value)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_modify_money(value: int) -> void:
+	modify_money(value)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_modify_mileage(value: int) -> void:
+	modify_mileage(value)
+
 @rpc("any_peer", "call_remote", "reliable")
 func _sync_knowledge(value: int) -> void:
 	if multiplayer.is_server():

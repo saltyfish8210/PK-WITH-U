@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b648o8hqn8wdd"]
 
 [ext_resource type="Script" uid="uid://8ukmk3500m0r" path="res://cards/layouts/pkucard_back_layout.gd" id="1_1m1qx"]
-[ext_resource type="Texture2D" uid="uid://drw8ywyhwbyr7" path="res://art/背面.png" id="2_rxlni"]
+[ext_resource type="Texture2D" uid="uid://drxjh0ykkd0oi" path="res://art/背面.png" id="2_rxlni"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0a68r"]
 bg_color = Color(0, 0.72156864, 0.3019608, 0.4862745)

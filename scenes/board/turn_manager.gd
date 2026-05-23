@@ -19,6 +19,7 @@ enum Phase {
 @export var hand_pile: PKUCardHand
 @export var draw_pile: CardPile
 @export var drop_pile: CardPile
+@export var game_container: VBoxContainer
 @export var game_result_ui: GameResultUI 
 
 signal turn_started(round_num: int)
@@ -359,8 +360,7 @@ func _rpc_display_game_results(all_records: Dictionary) -> void:
 			"name": IdName.players_name[pid]
 		})
 	final_scores.sort_custom(func(a, b): return a["score"] > b["score"])
-	var bd = get_tree().get_first_node_in_group("board")
-	bd.hide()
+	game_container.hide()
 	game_result_ui.show_results(final_scores, all_records)
 
 # ---------- 辅助函数 ----------
