@@ -303,10 +303,10 @@ func _process_next_effect() -> void:
 			"progress_ability":
 				var ability_id: String = eff["ability_id"]
 				if ability_id == "farewell_single":
-					if data.statuses.get("staight", 0) > 0 and randi() % 2 == 0:
+					if data.statuses.get("spring", 0) > 0 and randi() % 2 == 0:
 						_progress_ability(ability_id)
 				elif ability_id == "bro_bro":
-					if data.statuses.get("gay", 0) > 0 and randi() % 2 == 0:
+					if data.statuses.get("spring", 0) > 0 and randi() % 2 == 0:
 						_progress_ability(ability_id)
 				else:
 					_progress_ability(ability_id)

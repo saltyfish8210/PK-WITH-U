@@ -61,10 +61,12 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 				pool.append_array(_repeat("study_alone", 4))
 				pool.append_array(_repeat("study_together", 8))
 				pool.append_array(_repeat("crowding", 8))
+				pool.append_array(_repeat("meditation", 2))
 			"teaching_building":
 				pool.append_array(_repeat("study_alone", 12))
 				pool.append_array(_repeat("study_together", 4))
 				pool.append_array(_repeat("crowding", 4))
+				pool.append_array(_repeat("meditation", 2))
 			"canteen":
 				pool.append_array(_repeat("simple_meal", 6))
 				pool.append_array(_repeat("good_meal", 2))
@@ -73,7 +75,8 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 				pool.append_array(_repeat("stay_up", 1))
 				pool.append_array(_repeat("early_sleep", 1))
 				pool.append_array(_repeat("order_takeout", 2))
-				pool.append_array(_repeat("study_alone", 2))
+				pool.append_array(_repeat("study_alone", 1))
+				pool.append_array(_repeat("meditation", 1))
 				pool.append_array(_repeat("chat", 4))
 			"playground":
 				pool.append_array(_repeat("running", 2))
@@ -86,6 +89,7 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 			"weiming":
 				pool.append_array(_repeat("dive", 2))
 				pool.append_array(_repeat("walk", 8))
+				pool.append_array(_repeat("meditation", 2))
 			# 其他设施...
 			_:
 				continue

@@ -34,32 +34,32 @@ const ABILITY_NAMES = {
 	"truth": "世界的真相",
 	"farewell_single": "告别单身",
 	"bro_bro": "兄弟，兄弟..."
-	# 继续添加更多能力...
 }
 
 const ABILITY_DESCRIPTIONS = {
-	"early_bird": "早晨行动顺序+3，宿舍中熬夜变为早睡",
-	"night_cat": "午夜行动+1费，宿舍中早睡变为熬夜",
-	"guitar": "每偶数回合快乐+1",
-	"dragonborn": "每回合开始抽牌堆加入3张龙吼",
-	"ai": "每次行动开始随机免费打出一张牌",
-	"portal": "每回合开始向所有其他玩家塞3张传送门",
-	"healthy_body": "每个行动+1费，多抽1张牌",
-	"untouchable": "打出 together 牌时额外塞给目标一张该牌的复制",
-	"aftersun": "每回合开始获得快乐+1和苦痛+1",
-	"moon_box": "每回合开始获得1张月光宝盒",
-	"crime": "快乐为0时每次行动+1费",
-	"solitude": "允许选择自己为目标",
-	"run_talk": "跑步相关牌费用-1",
-	"grind_king": "打出独自学习时推进该能力进度",
-	"master": "街霸6胜率从50%提升至75%",
-	"divine_berry": "每回合开始将1张神莓加入抽牌堆",
-	"wild_transformation": "无法获得知识牌，快乐变为狂野，每行动多抽1张，快乐上限+2",
-	"bear_wisdom": "快乐上限+5，期末考试用快乐代替知识",
-	"conqueror": "打出 unit 标签牌费用-1",
-	"truth": "免疫满足度乘算效果",
-	"farewell_single": "异性恋状态下50%概率推进进度",
-	"bro_bro": "同性恋状态下50%概率推进进度"
+	"early_bird": "健康生活。 早晨行动顺序+3，宿舍中熬夜变为早睡",
+	"night_cat": "我见不到明天的太阳。 午夜行动点数+1，宿舍中早睡变为熬夜",
+	"guitar": "不是说吉他热吗？ 每偶数回合开始时，快乐+1",
+	"dragonborn": "都瓦克因。 每回合开始时，向抽牌堆加入3张龙吼",
+	"ai": "能帮我全打了吗？ 每次行动，随机抽从抽牌堆打出1张牌",
+	"portal": "全都通向我这里。 每回合开始向所有其他玩家塞2张传送门",
+	"healthy_body": "你一个人跑了85km？ 每次行动，行动点数+1，抽牌+1",
+	"untouchable": "紧密相连。 给其他玩家的接受类牌额外具有呼唤效果",
+	"aftersun": "日日如此。 每回合开始时，向抽牌堆中加入1张快乐，1张苦痛",
+	"moon_box": "波若波罗密。 每回合开始获得1张月光宝盒",
+	"crime": "心中煎熬。 快乐<=1时,每次行动,行动点数+1",
+	"solitude": "不可避免。 允许选择自己为目标",
+	"run_talk": "但是跑步的时候别谈。 跑步相关牌费用-1",
+	"grind_king": "你卷吧。 自学的费用不再因‘已独自学习’增加",
+	"gamer": "别逗你玩哥笑了。 独自游戏类卡牌的费用不再因‘已独自游戏’增加",
+	"master": "Fighting Master! 街霸6胜率从50%提升至75%",
+	"divine_berry": "Fructus salutares, mihi succurrite. 每回合开始时，向抽牌堆加入1张神莓",
+	"wild_transformation": "Roar! 无法获得知识牌，快乐变为狂野，每次行动，抽牌+1，快乐上限+2",
+	"bear_wisdom": "大德鲁伊。 快乐上限+5，期末考试用快乐代替知识",
+	"conqueror": "帝王之征。 文明6单位牌费用-1",
+	"truth": "太阳照常升起。 免疫满足度乘算效果",
+	"farewell_single": "当然。 -",
+	"bro_bro": "果然。 -"
 }
 
 const ABILITY_INIT_COUNT = {

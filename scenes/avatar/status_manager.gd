@@ -10,28 +10,26 @@ const STATUS_NAMES = {
 	"short_action_roll_bonus": "行动顺序加成",
 	"walk": "硬走",
 	"chat": "尬聊",
-	"straight": "异性恋",
-	"gay": "同性恋",
+	"spring": "春天",
 	"study_alone": "已独自学习",
 	"game_alone": "已独自游戏"
 	# 继续添加更多状态...
 }
 
 const STATUS_DESCRIPTIONS = {
-	"stay_up": "可以在午夜行动",
-	"early_sleep": "拥挤变为通畅",
-	"defending": "阻止一次知识降低",
-	"immune_to_target": "不能被其他玩家选中",
-	"action_roll_bonus": "行动掷骰结果+3",
-	"walk": "本行动无法打出 walk 牌",
-	"chat": "本行动无法打出 chat 牌",
-	"straight": "异性恋状态",
-	"gay": "同性恋状态",
-	"study_alone": "学习费用+1",
-	"game_alone": "游戏费用+1"
+	"stay_up": "今天决定熬夜。 该回合获得午夜行动",
+	"early_sleep": "今天决定早睡。 下回合所有拥挤变为通畅",
+	"defending": "别打我。 避免1次知识减少",
+	"immune_to_target": "别选我。 不会被选中",
+	"action_roll_bonus": "唯快不破。 行动顺序+3",
+	"walk": "别硬走了。 散步/硬走 失去效果",
+	"chat": "别尬聊了。 闲谈/尬聊 失去效果",
+	"spring": "现在应该大概是春天。 散步/硬走，闲谈/尬聊 获得额外效果",
+	"study_alone": "别卷了。 自学 费用+1",
+	"game_alone": "有点累。 独自游戏类卡牌费用+1"
 }
 
-const ACTION_STATUS = ["walk", "chat", "short_action_roll_bonus"]
+const ACTION_STATUS = ["walk", "chat", "short_action_roll_bonus", "immune_to_target"]
 const ROUND_STATUS = ["stay_up", "study_alone", "game_alone"]
 
 @export var avatar: Avatar

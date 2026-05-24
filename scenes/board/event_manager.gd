@@ -78,8 +78,7 @@ var fixed_events: Array[Dictionary] = [
 			{
 				"type": "set_random_status",
 				"statuses": [
-					{ "key": "straight", "weight": 75 },
-					{ "key": "gay", "weight": 25 }
+					{ "key": "spring", "weight": 100 },
 				],
 				"duration": 4
 			}
