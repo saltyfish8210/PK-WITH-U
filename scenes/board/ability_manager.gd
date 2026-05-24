@@ -5,7 +5,7 @@ extends Node
 const ALL_ABILITY_IDS: Array[String] = [
 	"early_bird", "night_cat", "guitar", "dragonborn", "ai", "portal",
 	"healthy_body", "untouchable", "aftersun", "moon_box", "crime",
-	"solitude", "run_talk", "grind_king", "master", "divine_berry",
+	"solitude", "run_talk", "grind_king", "gamer", "master", "divine_berry",
 	"wild_transformation", "bear_wisdom", "conqueror", "truth",
 	"farewell_single", "bro_bro"
 ]
@@ -25,6 +25,7 @@ const ABILITY_NAMES = {
 	"solitude": "百年孤独",
 	"run_talk": "当我谈跑步时我谈些什么",
 	"grind_king": "卷王",
+	"gamer": "玩家",
 	"master": "大师",
 	"divine_berry": "神莓术",
 	"wild_transformation": "野性变形：熊",
@@ -73,6 +74,7 @@ const ABILITY_INIT_COUNT = {
 	"night_cat": 6,
 	"early_bird": 6,
 	"grind_king": 6,
+	"gamer": 6,
 	"truth": 8
 }
 

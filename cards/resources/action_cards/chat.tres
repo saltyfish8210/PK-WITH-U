@@ -6,6 +6,7 @@
 script = ExtResource("1_tp6k2")
 card_id = "chat"
 card_name = "闲谈/尬聊"
+card_effect = "快乐或知识+1；同性恋状态下，兄弟，兄弟 进度+0或+1（50%）"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_knowledge_happiness",

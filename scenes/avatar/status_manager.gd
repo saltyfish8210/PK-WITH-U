@@ -7,6 +7,7 @@ const STATUS_NAMES = {
 	"defending": "防御",
 	"immune_to_target": "免疫目标",
 	"action_roll_bonus": "行动顺序加成",
+	"short_action_roll_bonus": "行动顺序加成",
 	"walk": "硬走",
 	"chat": "尬聊",
 	"straight": "异性恋",
@@ -30,7 +31,7 @@ const STATUS_DESCRIPTIONS = {
 	"game_alone": "游戏费用+1"
 }
 
-const ACTION_STATUS = ["walk", "chat"]
+const ACTION_STATUS = ["walk", "chat", "short_action_roll_bonus"]
 const ROUND_STATUS = ["stay_up", "study_alone", "game_alone"]
 
 @export var avatar: Avatar
@@ -48,7 +49,7 @@ func change_player_status(type: String, i: int) -> void:
 
 func tick_statuses() -> void:
 	for key in data.statuses.keys():
-		if key == "study_alone" or key == "game_alone":
+		if key in ROUND_STATUS:
 			change_player_status(key, -100)
 		var value = data.statuses[key]
 		if value > 0:

@@ -6,6 +6,7 @@
 script = ExtResource("1_xnupm")
 card_id = "bear_claw"
 card_name = "熊爪"
+card_effect = "选择1名玩家，向其抽牌堆放入2张伤口"
 card_cost = 1
 effects = Array[Dictionary]([{
 "effects": [{

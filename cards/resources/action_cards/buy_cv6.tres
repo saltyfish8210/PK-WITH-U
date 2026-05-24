@@ -6,6 +6,7 @@
 script = ExtResource("1_p6iqf")
 card_id = "buy_cv6"
 card_name = "买文明6"
+card_effect = "-250元；获得文明6"
 money_cost = 250
 effects = Array[Dictionary]([{
 "game_id": "cv6",

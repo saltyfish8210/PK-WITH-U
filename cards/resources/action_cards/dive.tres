@@ -6,6 +6,7 @@
 script = ExtResource("1_pv873")
 card_id = "dive"
 card_name = "潜水"
+card_effect = "快乐 + 1，世界的真相 进度+1"
 card_cost = 2
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

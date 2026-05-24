@@ -23,6 +23,7 @@ const ABILITY_NAMES = {
 	"solitude": "百年孤独",
 	"run_talk": "当我谈跑步时我谈些什么",
 	"grind_king": "卷王",
+	"gamer": "玩家",
 	"master": "大师",
 	"divine_berry": "神莓术",
 	"wild_transformation": "野性变形：熊",
@@ -39,54 +40,57 @@ const STATUS_NAMES = {
 	"defending": "防御",
 	"immune_to_target": "免疫目标",
 	"action_roll_bonus": "行动顺序加成",
+	"short_action_roll_bonus": "行动顺序加成",
 	"walk": "硬走",
 	"chat": "尬聊",
 	"straight": "异性恋",
 	"gay": "同性恋",
 	"study_alone": "已独自学习",
 	"game_alone": "已独自游戏"
+	# 继续添加更多状态...
 }
 
-const ACTION_STATUS = ["walk", "chat"]
+const ACTION_STATUS = ["walk", "chat", "short_action_roll_bonus"]
 const ROUND_STATUS = ["stay_up", "study_alone", "game_alone"]
 
 const ABILITY_DESCRIPTIONS = {
-	"early_bird": "早晨行动顺序+3，宿舍中熬夜变为早睡",
-	"night_cat": "午夜行动+1费，宿舍中早睡变为熬夜",
-	"guitar": "每偶数回合快乐+1",
-	"dragonborn": "每回合开始抽牌堆加入3张龙吼",
-	"ai": "每次行动开始随机免费打出一张牌",
-	"portal": "每回合开始向所有其他玩家塞3张传送门",
-	"healthy_body": "每个行动+1费，多抽1张牌",
-	"untouchable": "打出 together 牌时额外塞给目标一张该牌的复制",
-	"aftersun": "每回合开始获得快乐+1和苦痛+1",
-	"moon_box": "每回合开始获得1张月光宝盒",
-	"crime": "快乐为0时每次行动+1费",
-	"solitude": "允许选择自己为目标",
-	"run_talk": "跑步相关牌费用-1",
-	"grind_king": "打出独自学习时推进该能力进度",
-	"master": "街霸6胜率从50%提升至75%",
-	"divine_berry": "每回合开始将1张神莓加入抽牌堆",
-	"wild_transformation": "无法获得知识牌，快乐变为狂野，每行动多抽1张，快乐上限+2",
-	"bear_wisdom": "快乐上限+5，期末考试用快乐代替知识",
-	"conqueror": "打出 unit 标签牌费用-1",
-	"truth": "免疫满足度乘算效果",
-	"farewell_single": "异性恋状态下50%概率推进进度",
-	"bro_bro": "同性恋状态下50%概率推进进度"
+	"early_bird": "健康生活。 早晨行动顺序+3，宿舍中熬夜变为早睡",
+	"night_cat": "我见不到明天的太阳。 午夜行动点数+1，宿舍中早睡变为熬夜",
+	"guitar": "不是说吉他热吗？ 每偶数回合开始时，快乐+1",
+	"dragonborn": "都瓦克因。 每回合开始时，向抽牌堆加入3张龙吼",
+	"ai": "能帮我全打了吗？ 每次行动，随机抽从抽牌堆打出1张牌",
+	"portal": "全都通向我这里。 每回合开始向所有其他玩家塞2张传送门",
+	"healthy_body": "你一个人跑了85km？ 每次行动，行动点数+1，抽牌+1",
+	"untouchable": "紧密相连。 给其他玩家的接受类牌额外具有呼唤效果",
+	"aftersun": "日日如此。 每回合开始时，向抽牌堆中加入1张快乐，1张苦痛",
+	"moon_box": "波若波罗密。 每回合开始获得1张月光宝盒",
+	"crime": "心中煎熬。 快乐<=1时,每次行动,行动点数+1",
+	"solitude": "不可避免。 允许选择自己为目标",
+	"run_talk": "但是跑步的时候别谈。 跑步相关牌费用-1",
+	"grind_king": "你卷吧。 自学的费用不再因‘已独自学习’增加",
+	"gamer": "别逗你玩哥笑了。 独自游戏类卡牌的费用不再因‘已独自游戏’增加",
+	"master": "Fighting Master! 街霸6胜率从50%提升至75%",
+	"divine_berry": "Fructus salutares, mihi succurrite. 每回合开始时，向抽牌堆加入1张神莓",
+	"wild_transformation": "Roar! 无法获得知识牌，快乐变为狂野，每次行动，抽牌+1，快乐上限+2",
+	"bear_wisdom": "大德鲁伊。 快乐上限+5，期末考试用快乐代替知识",
+	"conqueror": "帝王之征。 文明6单位牌费用-1",
+	"truth": "太阳照常升起。 免疫满足度乘算效果",
+	"farewell_single": "背叛者。 异性恋状态下50%概率推进进度",
+	"bro_bro": "别回头。 同性恋状态下50%概率推进进度"
 }
 
 const STATUS_DESCRIPTIONS = {
-	"stay_up": "可以在午夜行动",
-	"early_sleep": "拥挤变为通畅",
-	"defending": "阻止一次知识降低",
-	"immune_to_target": "不能被其他玩家选中",
-	"action_roll_bonus": "行动掷骰结果+3",
-	"walk": "本行动无法打出 walk 牌",
-	"chat": "本行动无法打出 chat 牌",
-	"straight": "异性恋状态",
-	"gay": "同性恋状态",
-	"study_alone": "学习费用+1",
-	"game_alone": "游戏费用+1"
+	"stay_up": "今天决定熬夜。 该回合获得午夜行动",
+	"early_sleep": "今天决定早睡。 下回合所有拥挤变为通畅",
+	"defending": "别打我。 避免1次知识减少",
+	"immune_to_target": "别选我。 不会被选中",
+	"action_roll_bonus": "唯快不破。 行动顺序+3",
+	"walk": "别硬走了。 散步/硬走 失去效果",
+	"chat": "别尬聊了。 闲谈/尬聊 失去效果",
+	"straight": "当然。 闲谈/尬聊 有概率 推进 兄弟，兄弟",
+	"gay": "果然。 散步/硬走 有概率 推进 告别单身",
+	"study_alone": "别卷了。 自学 费用+1",
+	"game_alone": "有点累。 独自游戏类卡牌费用+1"
 }
 
 func _ready() -> void:

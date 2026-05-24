@@ -7,7 +7,7 @@ script = ExtResource("1_o8q0q")
 card_id = "watch_untouchable"
 card_name = "《触不可及》"
 card_type = 1
-card_type_str = "ability"
+card_effect = "紧密相连。 给其他玩家的接受类牌额外具有呼唤效果"
 card_cost = 1
 effects = Array[Dictionary]([{
 "ability_id": "untouchable",

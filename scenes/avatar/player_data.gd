@@ -162,9 +162,10 @@ func apply_action_effects() -> void:
 		if c.card_data.card_id == "city":
 			modify_knowledge(-1)
 			rpc_modify_knowledge.rpc_id(c.card_data.card_giver, 2)
-	status_manager.change_player_status("walk", -100)
-	status_manager.change_player_status("chat", -100)
-	
+
+	for id in status_manager.ACTION_STATUS:
+		status_manager.change_player_status(id, -100)
+
 # ---------- RPC 方法 ----------
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_knowledge(value: int) -> void:

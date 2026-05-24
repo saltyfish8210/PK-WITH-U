@@ -18,7 +18,7 @@ const GAME_NAMES = {
 	"cv6": "文明6"
 }
 
-const MAX_GAME_SELECTION: int = 1   
+const MAX_GAME_SELECTION: int = 1 
 
 static  var Single_GAME_IDS = ["tes5", "bd3", "cv6"]
 static var Multi_GAME_IDS = ["portal2", "sf6"]

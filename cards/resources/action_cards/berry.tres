@@ -6,6 +6,7 @@
 script = ExtResource("1_t2y75")
 card_id = "berry"
 card_name = "神莓"
+card_effect = "-125元；行动点数+1"
 money_cost = 125
 effects = Array[Dictionary]([{
 "type": "modify_actionpoint",

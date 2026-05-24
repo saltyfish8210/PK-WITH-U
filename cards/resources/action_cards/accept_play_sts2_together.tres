@@ -6,6 +6,7 @@
 script = ExtResource("1_3qr3m")
 card_id = "accept_play_sts2_together"
 card_name = "握吉他"
+card_effect = "游戏的呼唤；快乐+1，随机获得1张打击或防御"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",
@@ -15,5 +16,5 @@ effects = Array[Dictionary]([{
 "pool": ["strike", "defend"],
 "type": "add_random_card_from_pool"
 }])
-tags = Array[String](["game", "accept"])
+tags = Array[String](["game", "accept", "call_of_game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

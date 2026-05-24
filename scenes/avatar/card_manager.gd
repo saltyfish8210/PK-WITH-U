@@ -226,6 +226,9 @@ func _start_effects(resource: CardResource, skip_cost: bool = false) -> void:
 
 	if pku_card.card_id == "study_alone" and data.statuses.get("study_alone", 0) > 0:
 		_progress_ability("grind_king")
+	
+	if pku_card.tags.has("game_alone") and data.statuses.get("gamer", 0) > 0:
+		_progress_ability("gamer")
 		
 	# 初始化待处理列表
 	_pending_card_resource = pku_card
@@ -680,9 +683,11 @@ func _collect_all_from_draw(card_id: String) -> void:
 func get_actionpoint_cost(card: PKUCardResource) -> int:
 	var cost = card.card_cost
 	if card.card_id == "study_alone" and data.statuses.get("study_alone", 0) > 0:
-		cost += 1
+		if not AbilityManager.is_ability_active(avatar, "grind_king"):
+			cost += 1
 	if card.tags.has("game_alone") and data.statuses.get("game_alone", 0) > 0:
-		cost += 1
+		if not AbilityManager.is_ability_active(avatar, "gamer"):
+			cost += 1
 	if card.tags.has("running") and AbilityManager.is_ability_active(avatar, "run_talk"):
 		cost -= 1
 	if card.tags.has("unit") and AbilityManager.is_ability_active(avatar, "conqueror"):
