@@ -30,6 +30,7 @@ func _on_show_ui() -> void:
 		button_container.add_child(btn)
 
 	confirm_button.disabled = true
+	Events.update_hud_hint_text.emit("等待其他玩家选择游戏")
 	show()
 
 func _setup_option_button(btn: Button) -> void:

@@ -386,7 +386,7 @@ func enable_action_ui(enabled: bool) -> void:
 				draw_button.pressed.disconnect(_on_draw_button_pressed)
 		end_button.disabled = true
 		drop_button.disabled = true
-		Events.update_hud_hint_text.emit("现在是%d的回合" % active_player_idx)
+		Events.update_hud_hint_text.emit("现在是%s的回合" % IdName.players_name[action_order[active_player_idx]])
 
 func _on_endtrun_button_pressed() -> void:
 	player_end_action.rpc_id(1)

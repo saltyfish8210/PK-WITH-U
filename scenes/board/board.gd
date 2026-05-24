@@ -135,6 +135,9 @@ func _on_drop_button_pressed() -> void:
 	var card = hand_pile.selected
 	if card != null:
 		if not player_avatar.card_manager.can_play(card):
+			Events.update_hud_hint_text.emit("你不能打这张牌")
+			await get_tree().create_timer(2.0).timeout
+			Events.update_hud_hint_text.emit("")
 			return
 		
 		card.position_offset = Vector2.ZERO

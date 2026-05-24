@@ -29,7 +29,6 @@ var _pending_choices: Dictionary = {}
 signal all_players_selected()
 signal show_ui_request()
 
-
 # ---------- 公开方法 ----------
 
 ## 服务器调用，游戏开始时启动选择（只会调用一次）
