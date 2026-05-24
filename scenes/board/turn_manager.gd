@@ -415,7 +415,7 @@ func _get_roll_bonus(p: int) -> int:
 	var bonus = 0
 	var st = player_statuses.get(p, {})
 	var ab = player_abilities.get(p, {})
-	if st.get("action_roll_bonus", 0) > 0:
+	if st.get("action_roll_bonus", 0) > 0 and st.get("short_action_roll_bonus", 0) > 0:
 		bonus += 3
 	if ab.get("early_bird", -1) == 0 and action_names[current_action_index] == "morning":
 		bonus += 3

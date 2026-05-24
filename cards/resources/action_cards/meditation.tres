@@ -6,6 +6,7 @@
 script = ExtResource("1_oyxg1")
 card_id = "meditation"
 card_name = "冥想"
+card_effect = "下次行动，行动顺序+3，行动点数+1"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "next_action_actionpoint_bonus",

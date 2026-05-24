@@ -6,6 +6,7 @@
 script = ExtResource("1_lvjit")
 card_id = "moonlight_box"
 card_name = "月光宝盒"
+card_effect = "将本回合内打出的牌重新添加到你的手牌,行动点数+1"
 effects = Array[Dictionary]([{
 "type": "modify_actionpoint",
 "value": 1

@@ -6,6 +6,7 @@
 script = ExtResource("1_p8b03")
 card_id = "tell_truth"
 card_name = "告知真相"
+card_effect = "选择1名玩家，使其 世界的真相 进度 + 2"
 card_cost = 2
 effects = Array[Dictionary]([{
 "effects": [{

@@ -6,7 +6,7 @@
 script = ExtResource("1_1bx3e")
 card_id = "takeout"
 card_name = "外卖"
-card_type_str = "action"
+card_effect = "本回合+1费，抽1张牌"
 effects = Array[Dictionary]([{
 "type": "modify_actionpoint",
 "value": 1

@@ -6,7 +6,7 @@
 script = ExtResource("1_cgbik")
 card_id = "knowledge"
 card_name = "知识"
-card_type_str = "action"
+card_effect = "抽2张牌"
 effects = Array[Dictionary]([{
 "count": 2,
 "type": "draw_cards"

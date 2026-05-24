@@ -6,6 +6,7 @@
 script = ExtResource("1_rgbtx")
 card_id = "play_bd3"
 card_name = "玩博德之门3"
+card_effect = "丢弃牌库中所有对应呼唤，快乐+1"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

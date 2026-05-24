@@ -6,6 +6,7 @@
 script = ExtResource("1_j3rjy")
 card_id = "movie"
 card_name = "看电影"
+card_effect = "-500元；快乐+2，随机获得一张能力牌"
 card_cost = 2
 money_cost = 500
 effects = Array[Dictionary]([{

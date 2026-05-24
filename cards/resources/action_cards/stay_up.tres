@@ -6,7 +6,7 @@
 script = ExtResource("1_ulbp6")
 card_id = "stay_up"
 card_name = "熬夜"
-card_type_str = "action"
+card_effect = "额外获得一个午夜行动，本回合无法打出早睡"
 card_cost = 1
 effects = Array[Dictionary]([{
 "status": "stay_up",

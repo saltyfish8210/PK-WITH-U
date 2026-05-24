@@ -7,6 +7,7 @@ script = ExtResource("1_bjtas")
 card_id = "smooth"
 card_name = "通畅"
 card_type = 2
+card_effect = "抽1张牌"
 effects = Array[Dictionary]([{
 "count": 1,
 "type": "draw_cards"
