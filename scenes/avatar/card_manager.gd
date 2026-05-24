@@ -166,8 +166,10 @@ func can_play(card: Card, skip_cost: bool = false) -> bool:
 	if not skip_cost:
 		var actionpoint_cost = get_actionpoint_cost(pku)
 		if actionpoint_cost > data.actionpoint:
+			Events.hint_show_timed.emit("你没有足够的行动点数", 2.0)
 			return false
 		if pku.money_cost > data.money:
+			Events.hint_show_timed.emit("你没有足够的钱", 2.0)
 			return false
 
 	if not _card_id_tag_check(pku):
@@ -178,13 +180,15 @@ func can_play(card: Card, skip_cost: bool = false) -> bool:
 		match type:
 			"progress_ability":
 				if AbilityManager.is_ability_active(avatar, eff["ability_id"]):
+					Events.hint_show_timed.emit("你已经获得了这个能力", 2.0)
 					return false
 			"select_cards_to_discard":
-				# 检查手牌数量是否足够
 				if hand_cards.size() - 1 < eff["count"]:
+					Events.hint_show_timed.emit("你没有足够的手牌", 2.0)
 					return false
 			"select_card_from_hand_to_draw_top":
 				if hand_cards.size() - 1 <= 0:
+					Events.hint_show_timed.emit("你没有足够的手牌", 2.0)
 					return false
 			"select_cards_to_keep":
 				pass
@@ -194,6 +198,7 @@ func can_play(card: Card, skip_cost: bool = false) -> bool:
 				pass
 			"select_player":
 				if not _can_select_player(pku):
+					Events.hint_show_timed.emit("没有可供选择的目标", 2.0)
 					return false
 	return true
 
@@ -714,17 +719,24 @@ func _refresh_all_hand_costs() -> void:
 			layout.set_actual_cost(actual_cost)
 
 func _card_id_tag_check(pku: PKUCardResource) -> bool:
+	for c in hand_cards:
+		if c.card_data.card_id == "look_back" and pku.card_id != "look_back":
+			Events.hint_show_timed.emit("你真得回头", 2.0)
+			return false
+
 	if pku.card_id in CARD_CONFLICTS:
 		var conf = CARD_CONFLICTS[pku.card_id]
 		# 任意一个状态 > 0 即禁止打出
 		if conf.has("statuses"):
 			for st in conf["statuses"]:
 				if data.statuses.get(st, 0) > 0:
+					Events.hint_show_timed.emit("看看你的状态", 2.0)
 					return false
 		# 任意一个能力激活即禁止打出
 		if conf.has("abilities"):
 			for ab in conf["abilities"]:
 				if AbilityManager.is_ability_active(avatar, ab):
+					Events.hint_show_timed.emit("你选的能力", 2.0)
 					return false
 
 	for base_tag in TAG_CONFLICTS:
@@ -733,6 +745,7 @@ func _card_id_tag_check(pku: PKUCardResource) -> bool:
 			for hc in hand_cards:
 				for fb_tag in forbidden_tags:
 					if hc.card_data.tags.has(fb_tag):
+						Events.hint_show_timed.emit("某处在呼唤...", 2.0)
 						return false
 
 	return true

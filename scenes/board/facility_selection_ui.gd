@@ -30,7 +30,6 @@ func _on_show_ui() -> void:
 		button_container.add_child(btn)
 
 	confirm_button.disabled = true   # 初始无选择，禁用确认
-	Events.update_hud_hint_text.emit("等待其他玩家选择设施")
 	show()
 
 func _setup_option_button(btn: Button) -> void:
@@ -59,4 +58,5 @@ func _on_facility_toggled(button_pressed: bool, facility_id: String) -> void:
 
 func _on_confirm() -> void:
 	hide()
+	Events.update_hud_hint_text.emit("等待其他玩家选择设施")
 	FacilityManager.submit_choices(_selected_ids)

@@ -10,7 +10,7 @@ var _max_selection: int = 1
 func _ready() -> void:
 	hide()
 	GameManager.show_ui_request.connect(_on_show_ui)
-	confirm_button.text = "Confirm"
+	confirm_button.text = "确认"
 	confirm_button.pressed.connect(_on_confirm)
 
 func _on_show_ui() -> void:
@@ -57,4 +57,5 @@ func _on_game_toggled(pressed: bool, game_id: String) -> void:
 
 func _on_confirm() -> void:
 	hide()
+	Events.update_hud_hint_text.emit("等待其他玩家选择游戏")
 	GameManager.submit_choices(_selected_ids)

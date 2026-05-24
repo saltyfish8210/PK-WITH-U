@@ -135,6 +135,7 @@ func _request_choices(peer_id: int, game_ids: Array[String]) -> void:
 func _receive_all_choices(all_choices: Dictionary) -> void:
 	if multiplayer.is_server():
 		return
+	Events.update_hud_hint_text.emit("")
 	var my_id = multiplayer.get_unique_id()
 	if all_choices.has(my_id):
 		var avatar = get_tree().get_first_node_in_group("local_avatar") as Avatar

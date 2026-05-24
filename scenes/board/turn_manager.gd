@@ -21,6 +21,12 @@ enum Phase {
 @export var drop_pile: CardPile
 @export var game_container: VBoxContainer
 @export var game_result_ui: GameResultUI 
+@export var round_label: Label
+@export var phase_texture: TextureRect
+@export var morning_texture: Texture2D
+@export var afternoon_texture: Texture2D
+@export var evening_texture: Texture2D
+@export var midnight_texture: Texture2D
 
 signal turn_started(round_num: int)
 signal action_phase_started(action_name: String, order: Array)
@@ -51,7 +57,7 @@ func start_game(player_peer_ids: Array):
 	players = player_peer_ids.duplicate()
 	current_round = 1
 	current_action_index = 0
-	rpc_id(1, "rpc_debug_msg","游戏开始")
+	rpc("rpc_debug_msg","游戏开始")
 	rpc("rpc_game_started", current_round)
 	GameManager.start_selection()
 	#begin_turn()
@@ -66,7 +72,7 @@ func on_all_games_selected():
 # ---------- 回合开始 ----------
 func begin_turn():
 	current_phase = Phase.TURN_EVENT
-	rpc_id(1, "rpc_debug_msg","第%d回合开始" % current_round)
+	rpc("rpc_debug_msg","第%d回合开始" % current_round)
 	rpc("rpc_turn_started", current_round)
 	# 触发事件
 	trigger_events()
@@ -74,7 +80,6 @@ func begin_turn():
 # 事件接口
 func trigger_events():
 	# 例如：EventManager.trigger_fixed_events(current_round)
-	rpc_id(1, "rpc_debug_msg","触发事件")
 	EventManager.trigger_events(current_round)
 	# 选择设施
 	select_facilities()
@@ -82,7 +87,6 @@ func trigger_events():
 # 设施选择接口
 func select_facilities():
 	current_phase = Phase.FACILITY_SELECT
-	rpc_id(1, "rpc_debug_msg","选择设施")
 	#rpc("rpc_facility_selection_started")
 	FacilityManager.start_selection()
 	# 测试用：选完设施
@@ -164,7 +168,7 @@ func start_current_player_action():
 
 	current_phase = Phase.PLAYER_ACTION
 	var current_player = action_order[active_player_idx]
-	rpc_id(1, "rpc_debug_msg", "玩家 %d 行动" % current_player)
+	rpc("rpc_debug_msg","第%d回合： %s行动" % [current_round, IdName.players_name[current_player]])
 	rpc("rpc_active_player_changed", current_player)
 	process_action_start_effects.rpc_id(current_player, action_names[current_action_index])
 	
@@ -184,8 +188,6 @@ func player_end_action():
 		print("非当前行动玩家，忽略")
 		return
 
-	# 当前玩家行动结束，广播该玩家状态
-	rpc_id(1, "rpc_debug_msg","玩家 %d 结束行动" % sender_id)
 	rpc("rpc_player_finished_action", sender_id)
 
 	# 移动到下一个玩家
@@ -195,19 +197,19 @@ func player_end_action():
 # 行动阶段清理
 func clean_up_action():
 	current_phase = Phase.ACTION_CLEANUP
-	rpc_id(1, "rpc_debug_msg","%s行动结束" % action_names[current_action_index])
+	rpc("rpc_debug_msg","%s行动结束" % action_names[current_action_index])
 	rpc("rpc_action_phase_cleaned_up")
 	action_phase_ended.emit(action_names[current_action_index])
 	current_action_index += 1
 	# 短暂延迟，确保客户端接收到清理消息
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1.0).timeout
 	process_action_end_effects.rpc(action_names[current_action_index])
 	start_action_phase()
 
 # ---------- 回合结束 ----------
 func end_turn():
 	current_phase = Phase.TURN_END
-	rpc_id(1, "rpc_debug_msg","第%d回合结束" % current_round)
+	rpc("rpc_debug_msg","第%d回合结束" % current_round)
 	#rpc("rpc_turn_ended", current_round)
 	rpc("_rpc_clear_selected_facilities")
 	turn_ended.emit(current_round)
@@ -225,10 +227,10 @@ func end_turn():
 
 func end_game():
 	current_phase = Phase.TURN_END
-	rpc_id(1, "rpc_debug_msg", "游戏结束")
+	rpc("rpc_debug_msg", "游戏结束")
 	rpc("rpc_game_ended")
 	if multiplayer.is_server():
-		await get_tree().create_timer(1.0).timeout   # 等待客户端确认
+		await get_tree().create_timer(1.0).timeout
 		_temp_satisfaction_records.clear()
 		rpc("_rpc_request_satisfaction_records")
 
@@ -236,11 +238,14 @@ func end_game():
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_game_started(round_num: int):
 	current_round = round_num
+	Events.update_hud_hint_text.emit("")
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_turn_started(round_num: int):
 	current_round = round_num
 	turn_started.emit(round_num)
+	if round_label:
+		round_label.text = "第 %d 回合" % round_num
 
 @rpc("authority", "call_remote", "reliable")
 func process_turn_start_effects(round: int):
@@ -274,6 +279,17 @@ func rpc_action_phase_started(action_name: String, order: Array):
 	current_phase = Phase.PLAYER_ACTION
 	action_phase_started.emit(action_name, order)
 	_update_ui_for_new_phase()
+	
+	if phase_texture:
+		match action_name:
+			"morning":
+				phase_texture.texture = morning_texture
+			"afternoon":
+				phase_texture.texture = afternoon_texture
+			"evening":
+				phase_texture.texture = evening_texture
+			"midnight":
+				phase_texture.texture = midnight_texture
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_active_player_changed(peer_id: int):
@@ -316,7 +332,7 @@ func _rpc_clear_selected_facilities() -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func rpc_debug_msg(msg: String):
-	print("[server] ", msg)
+	Events.update_hud_hint_text.emit(msg)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_update_status(statuses: Dictionary) -> void:
@@ -368,25 +384,23 @@ func enable_action_ui(enabled: bool) -> void:
 	if not end_button:
 		return
 	if enabled:
-		# 轮到本地玩家：启用抽牌按钮，禁用结束行动按钮
+		#Events.hint_show_timed.emit("轮到你行动", 3.0)
 		if draw_button:
 			draw_button.disabled = false
 			if not draw_button.pressed.is_connected(_on_draw_button_pressed):
 				draw_button.pressed.connect(_on_draw_button_pressed)
 		end_button.disabled = true
 		drop_button.disabled = true
-		Events.update_hud_hint_text.emit("现在是你的行动")
 		await get_tree().create_timer(0.2).timeout
 		_on_draw_button_pressed()
 	else:
-		# 非本地玩家或行动结束：两个按钮都禁用，断开抽牌信号
+		#Events.hint_show_timed.emit("轮到%s行动" % IdName.players_name[action_order[active_player_idx]], 3.0)
 		if draw_button:
 			draw_button.disabled = true
 			if draw_button.pressed.is_connected(_on_draw_button_pressed):
 				draw_button.pressed.disconnect(_on_draw_button_pressed)
 		end_button.disabled = true
 		drop_button.disabled = true
-		Events.update_hud_hint_text.emit("现在是%s的行动" % IdName.players_name[action_order[active_player_idx]])
 
 func _on_endtrun_button_pressed() -> void:
 	player_end_action.rpc_id(1)

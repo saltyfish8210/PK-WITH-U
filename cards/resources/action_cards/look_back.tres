@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://beu7hnqa4frs1"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_3thxv"]
+
+[resource]
+script = ExtResource("1_3thxv")
+card_id = "look_back"
+card_name = "回头"
+card_effect = "当此牌在你手牌中，你不能打出除这张牌以外的任何牌"
+card_cost = 1
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

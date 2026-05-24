@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://crjnx41f8343g"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_anbg3"]
+
+[resource]
+script = ExtResource("1_anbg3")
+card_id = "dont_look_back"
+card_name = "别回头"
+card_effect = "快乐+1；选择一名玩家，向其抽牌堆顶部放入1张 回头"
+card_cost = 1
+effects = Array[Dictionary]([{
+"effects": [{
+"card_id": "look_back",
+"to_top": true,
+"type": "add_card_to_target"
+}],
+"type": "select_player"
+}, {
+"type": "modify_happiness",
+"value": 1
+}])
+tags = Array[String](["unit"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

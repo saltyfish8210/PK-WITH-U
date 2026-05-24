@@ -63,6 +63,8 @@ func _ready() -> void:
 		player_list.visible = false
 	if player_info_panel:
 		player_info_panel.visible = false
+	if tutorial_panel:
+		tutorial_panel.visible = false
 
 	if not multiplayer.is_server():
 		for avatar in others_avatar:
@@ -78,7 +80,7 @@ func _ready() -> void:
 			others_avatar[i].modulate.a = 1.0
 			sync_avatar[others[i]] = others_avatar[i]
 
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.4).timeout
 
 	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
 	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
@@ -86,9 +88,6 @@ func _ready() -> void:
 
 	#if multiplayer.is_server():
 		#turn_manager.start_game(multiplayer.get_peers())
-	
-	if tutorial_panel:
-		tutorial_panel.visible = false
 
 	if not multiplayer.is_server():
 		# 客户端：显示教程，确认后通知服务器
@@ -135,11 +134,9 @@ func _on_drop_button_pressed() -> void:
 	var card = hand_pile.selected
 	if card != null:
 		if not player_avatar.card_manager.can_play(card):
-			Events.update_hud_hint_text.emit("你不能打这张牌")
-			await get_tree().create_timer(2.0).timeout
-			Events.update_hud_hint_text.emit("")
+			#Events.hint_show_timed.emit("你不能打这张牌", 2.0)
 			return
-		
+
 		card.position_offset = Vector2.ZERO
 		player_avatar.card_manager.play_card(card)
 		card.move_to(drop_pile)
@@ -396,6 +393,7 @@ func _show_tutorial() -> void:
 
 func _on_tutorial_finished() -> void:
 	_rpc_client_ready.rpc_id(1, multiplayer.get_unique_id())
+	Events.update_hud_hint_text.emit("等待其他玩家阅读新手教程")
 
 @rpc("any_peer", "call_remote", "reliable")
 func _rpc_client_ready(peer_id: int) -> void:
