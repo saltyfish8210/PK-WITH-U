@@ -1,7 +1,7 @@
 extends Control
 
 @export var button_container: Container
-@export var facility_button_scene: PackedScene   # 这里变量名保持原样，但你实际应该是游戏按钮场景
+@export var facility_button_scene: PackedScene
 @export var confirm_button: Button
 
 var _selected_ids: Array[String] = []
@@ -25,12 +25,12 @@ func _on_show_ui() -> void:
 		btn.text = GameManager.GAME_NAMES.get(game_id, game_id.capitalize())
 		btn.toggle_mode = true
 		btn.button_pressed = false
+		btn.set_meta("game_id", game_id)          # ★ 存储原始ID
 		_setup_option_button(btn)
 		btn.toggled.connect(_on_game_toggled.bind(game_id))
 		button_container.add_child(btn)
 
 	confirm_button.disabled = true
-	Events.update_hud_hint_text.emit("等待其他玩家选择游戏")
 	show()
 
 func _setup_option_button(btn: Button) -> void:
@@ -42,8 +42,9 @@ func _setup_option_button(btn: Button) -> void:
 func _on_game_toggled(pressed: bool, game_id: String) -> void:
 	if pressed:
 		if _selected_ids.size() >= _max_selection:
+			# ★ 用metadata匹配，不再依赖按钮文本
 			for child in button_container.get_children():
-				if child is Button and child.button_pressed and child.text == game_id.capitalize():
+				if child is Button and child.button_pressed and child.get_meta("game_id") == game_id:
 					child.set_pressed_no_signal(false)
 					break
 			return

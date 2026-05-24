@@ -7,5 +7,6 @@ script = ExtResource("1_brxng")
 card_id = "wound"
 card_name = "伤口"
 card_type = 2
+card_effect = "无效果"
 card_cost = 1
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

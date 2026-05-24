@@ -24,6 +24,7 @@ func _on_show_ui() -> void:
 		var btn: Button = facility_button_scene.instantiate()
 		btn.text = FacilityManager.FACILITY_NAMES.get(fac_id, fac_id.capitalize())
 		btn.toggle_mode = true
+		btn.set_meta("facility_id", fac_id)          # ★ 存储原始ID，用于精确匹配
 		_setup_option_button(btn)
 		btn.toggled.connect(_on_facility_toggled.bind(fac_id))
 		button_container.add_child(btn)
@@ -42,9 +43,9 @@ func _on_facility_toggled(button_pressed: bool, facility_id: String) -> void:
 	if button_pressed:
 		# 已达上限，不允许再选，强制取消该按钮的按下状态
 		if _selected_ids.size() >= _max_selection:
-			# 需要找到触发信号的按钮并强制取消
+			# ★ 使用metadata精确查找触发信号的按钮，不再依赖文本
 			for child in button_container.get_children():
-				if child is Button and child.button_pressed and child.text == facility_id.capitalize():
+				if child is Button and child.button_pressed and child.get_meta("facility_id") == facility_id:
 					child.set_pressed_no_signal(false)
 					break
 			return
@@ -53,7 +54,7 @@ func _on_facility_toggled(button_pressed: bool, facility_id: String) -> void:
 	else:
 		_selected_ids.erase(facility_id)
 
-	# 更新确认按钮状态：只有选中数量恰好等于上限时才能确认（或至少1个？按需求：达到数量前不能确认，则等于上限时才启用）
+	# 更新确认按钮状态
 	confirm_button.disabled = (_selected_ids.size() != _max_selection)
 
 func _on_confirm() -> void:

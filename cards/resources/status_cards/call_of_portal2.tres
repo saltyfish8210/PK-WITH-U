@@ -7,7 +7,7 @@ script = ExtResource("1_hkgxc")
 card_id = "call_of_portal2"
 card_name = "传送门2的呼唤"
 card_type = 2
-card_type_str = "status"
+card_effect = "游戏的呼唤"
 card_cost = 1
 effects = Array[Dictionary]([{
 "count": 1,

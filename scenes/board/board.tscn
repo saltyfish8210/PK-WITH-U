@@ -17,10 +17,10 @@
 [ext_resource type="Script" uid="uid://dy6aq445ux5gu" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
 [ext_resource type="Script" uid="uid://d3pbjds5xai2u" path="res://scenes/board/facility_selection_ui.gd" id="14_dj4mb"]
 [ext_resource type="PackedScene" uid="uid://dyigwebfvjhod" path="res://scenes/game/game_button.tscn" id="14_xu7li"]
-[ext_resource type="PackedScene" uid="uid://cv4e7ad7dgcyl" path="res://scenes/hud/hud.tscn" id="18_bo4hw"]
 [ext_resource type="Script" uid="uid://b260lmvkqp651" path="res://scenes/board/game_result_ui.gd" id="15_bo4hw"]
 [ext_resource type="Script" uid="uid://xeylk3o7yrrk" path="res://scenes/board/player_info_panel.gd" id="16_ctilb"]
 [ext_resource type="Script" uid="uid://dkx1yr88glhc6" path="res://scenes/board/tutorial_panel.gd" id="17_vq54c"]
+[ext_resource type="PackedScene" uid="uid://cv4e7ad7dgcyl" path="res://scenes/hud/hud.tscn" id="18_bo4hw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv4ni"]
 corner_radius_top_left = 20
@@ -399,6 +399,7 @@ metadata/_custom_type_script = "uid://d2l8uaoel5whd"
 
 [node name="FacilitySelectionUI" type="Control" parent="MarginContainer" unique_id=1270654777 node_paths=PackedStringArray("button_container", "confirm_button")]
 visible = false
+z_index = 5
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 mouse_filter = 2
@@ -468,6 +469,7 @@ text = "确认"
 
 [node name="CardSelectionUI" type="Control" parent="MarginContainer" unique_id=984691215]
 visible = false
+z_index = 5
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 mouse_filter = 2
@@ -541,6 +543,7 @@ text = "确认"
 
 [node name="PlayerSelectionUI" type="Control" parent="MarginContainer" unique_id=946848823]
 visible = false
+z_index = 5
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 mouse_filter = 2
@@ -606,6 +609,7 @@ text = "确认"
 
 [node name="GameSelectionUI" type="Control" parent="MarginContainer" unique_id=2001872735 node_paths=PackedStringArray("button_container", "confirm_button")]
 visible = false
+z_index = 5
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 mouse_filter = 2
@@ -675,6 +679,7 @@ text = "确认"
 
 [node name="GameResultUI" type="Control" parent="MarginContainer" unique_id=1195223064 node_paths=PackedStringArray("rank_container", "graph_area")]
 visible = false
+z_index = 5
 layout_mode = 2
 script = ExtResource("15_bo4hw")
 rank_container = NodePath("RankContainer")
@@ -697,6 +702,7 @@ offset_bottom = 592.0
 
 [node name="PlayerInfoPanel" type="Control" parent="MarginContainer" unique_id=1991491005 node_paths=PackedStringArray("game_list", "ability_list", "status_list", "event_list", "draw_pile_list")]
 visible = false
+z_index = 5
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("16_ctilb")
@@ -789,6 +795,7 @@ layout_mode = 2
 
 [node name="TutorialPanel" type="Control" parent="MarginContainer" unique_id=436303157 node_paths=PackedStringArray("text_label", "confirm_button")]
 visible = false
+z_index = 5
 layout_mode = 2
 script = ExtResource("17_vq54c")
 text_label = NodePath("ScrollContainer/VBoxContainer/RichTextLabel")
@@ -871,6 +878,7 @@ game_container = NodePath("../MarginContainer/VBoxContainer")
 game_result_ui = NodePath("../MarginContainer/GameResultUI")
 
 [node name="HUD" parent="." unique_id=1995821255 instance=ExtResource("18_bo4hw")]
+z_index = 10
 layout_mode = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropButton" to="." method="_on_drop_button_pressed"]

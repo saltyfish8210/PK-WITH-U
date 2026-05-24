@@ -7,6 +7,7 @@ script = ExtResource("1_n6tah")
 card_id = "call_of_sf6"
 card_name = "街霸6的呼唤"
 card_type = 2
+card_effect = "游戏的呼唤"
 card_cost = 1
 effects = Array[Dictionary]([{
 "card_id": "play_sf6",
