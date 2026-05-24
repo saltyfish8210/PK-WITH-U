@@ -6,6 +6,7 @@
 script = ExtResource("1_fmnyi")
 card_id = "play_portal2"
 card_name = "玩传送门2"
+card_effect = "消耗牌库中所有对应呼唤，快乐+1，,从抽牌堆中选择1张牌，将手牌中的1张牌放入抽牌堆顶部"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

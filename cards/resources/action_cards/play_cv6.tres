@@ -6,6 +6,7 @@
 script = ExtResource("1_dp51n")
 card_id = "play_cv6"
 card_name = "玩文明6"
+card_effect = "消耗牌库中所有对应呼唤， 快乐+1，知识+1，向抽牌堆随机加入1张单位牌"
 card_cost = 2
 effects = Array[Dictionary]([{
 "type": "modify_knowledge",

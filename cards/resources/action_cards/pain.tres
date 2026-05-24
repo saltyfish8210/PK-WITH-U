@@ -6,6 +6,7 @@
 script = ExtResource("1_m6juj")
 card_id = "pain"
 card_name = "苦痛"
+card_effect = "选择手牌中的1张牌保留"
 effects = Array[Dictionary]([{
 "count": 1,
 "type": "select_cards_to_keep"

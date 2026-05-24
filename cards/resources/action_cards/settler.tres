@@ -6,6 +6,7 @@
 script = ExtResource("1_33ydk")
 card_id = "settler"
 card_name = "开拓者"
+card_effect = "知识-2，选择1名玩家，将1张城市放入其抽牌堆顶部"
 card_cost = 1
 money_cost = 250
 effects = Array[Dictionary]([{

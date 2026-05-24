@@ -6,6 +6,7 @@
 script = ExtResource("1_6qjv6")
 card_id = "happiness"
 card_name = "快乐"
+card_effect = "弃1张牌，下回合+1费"
 effects = Array[Dictionary]([{
 "count": 1,
 "type": "select_cards_to_discard"

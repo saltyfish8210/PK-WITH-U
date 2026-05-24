@@ -7,5 +7,6 @@ script = ExtResource("1_mnh04")
 card_id = "disrupt"
 card_name = "干扰"
 card_type = 2
+card_effect = "当此牌在你手牌中时，0费牌+1费"
 card_cost = 1
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

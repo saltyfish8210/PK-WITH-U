@@ -6,6 +6,7 @@
 script = ExtResource("1_u76hf")
 card_id = "play_tes5"
 card_name = "玩上古卷轴5"
+card_effect = "消耗牌库中所有对应呼唤，快乐+1，随机获得1张 龙吼"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

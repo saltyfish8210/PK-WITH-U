@@ -6,7 +6,7 @@
 script = ExtResource("1_iwhuq")
 card_id = "strike"
 card_name = "打击"
-card_type_str = "action"
+card_effect = "选择一名玩家 知识 -2"
 card_cost = 1
 effects = Array[Dictionary]([{
 "effects": [{

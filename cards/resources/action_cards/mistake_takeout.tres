@@ -6,7 +6,7 @@
 script = ExtResource("1_u8efu")
 card_id = "mistake_takeout"
 card_name = "误拿外卖"
-card_type_str = "action"
+card_effect = "获得场上所有玩家抽牌堆中的 外卖"
 effects = Array[Dictionary]([{
 "card_id": "takeout",
 "type": "collect_all_from_draw"

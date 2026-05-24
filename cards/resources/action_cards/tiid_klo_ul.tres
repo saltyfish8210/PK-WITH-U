@@ -6,7 +6,7 @@
 script = ExtResource("1_k3n1l")
 card_id = "tiid_klo_ul"
 card_name = "延缓时间 Tiid Klo Ul "
-card_type_str = "action"
+card_effect = "本回合内，你的行动随机数 + 3"
 effects = Array[Dictionary]([{
 "status": "action_roll_bonus",
 "type": "set_status",

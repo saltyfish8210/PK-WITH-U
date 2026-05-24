@@ -6,7 +6,7 @@
 script = ExtResource("1_iur3x")
 card_id = "play_sts2_together"
 card_name = "练吉他啊"
-card_type_str = "action"
+card_effect = "快乐+1，随机获得1张打击或防御，选择一名玩家抽牌堆顶部放入一张 握吉他"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

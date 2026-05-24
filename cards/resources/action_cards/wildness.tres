@@ -6,6 +6,7 @@
 script = ExtResource("1_nb10u")
 card_id = "wildness"
 card_name = "狂野"
+card_effect = "抽1张牌，弃1张牌，下回合+1费"
 effects = Array[Dictionary]([{
 "count": 1,
 "type": "select_cards_to_discard"

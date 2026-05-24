@@ -6,6 +6,7 @@
 script = ExtResource("1_38tn8")
 card_id = "simple_meal"
 card_name = "普通饭菜"
+card_effect = "-250元；选择并丢弃抽牌堆中的2张状态牌，行动点数+1"
 card_cost = null
 money_cost = 250
 effects = Array[Dictionary]([{

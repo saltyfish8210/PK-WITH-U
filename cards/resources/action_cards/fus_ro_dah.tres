@@ -6,7 +6,7 @@
 script = ExtResource("1_f0bxl")
 card_id = "fus_ro_dah"
 card_name = "冷酷之力 Fus Ro Dah"
-card_type_str = "action"
+card_effect = "丢弃手中所有状态牌，抽等量的牌"
 effects = Array[Dictionary]([{
 "type": "discard_all_status_and_draw"
 }])
