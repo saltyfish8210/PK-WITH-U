@@ -5,6 +5,7 @@ extends Control
 @export var confirm_button: Button
 
 var _selected_ids: Array[String] = []
+var _max_selection: int = 1
 
 func _ready() -> void:
 	hide()
@@ -14,17 +15,20 @@ func _ready() -> void:
 
 func _on_show_ui() -> void:
 	_selected_ids.clear()
+	_max_selection = FacilityManager.MAX_FACILITY_SELECTION   # 读取上限
+
 	for child in button_container.get_children():
 		child.queue_free()
 
 	for fac_id in FacilityManager.FACILITY_IDS:
 		var btn: Button = facility_button_scene.instantiate()
-		btn.text = fac_id.capitalize()
+		btn.text = FacilityManager.FACILITY_NAMES.get(fac_id, fac_id.capitalize())
 		btn.toggle_mode = true
 		_setup_option_button(btn)
 		btn.toggled.connect(_on_facility_toggled.bind(fac_id))
 		button_container.add_child(btn)
 
+	confirm_button.disabled = true   # 初始无选择，禁用确认
 	show()
 
 func _setup_option_button(btn: Button) -> void:
@@ -35,10 +39,21 @@ func _setup_option_button(btn: Button) -> void:
 
 func _on_facility_toggled(button_pressed: bool, facility_id: String) -> void:
 	if button_pressed:
+		# 已达上限，不允许再选，强制取消该按钮的按下状态
+		if _selected_ids.size() >= _max_selection:
+			# 需要找到触发信号的按钮并强制取消
+			for child in button_container.get_children():
+				if child is Button and child.button_pressed and child.text == facility_id.capitalize():
+					child.set_pressed_no_signal(false)
+					break
+			return
 		if not _selected_ids.has(facility_id):
 			_selected_ids.append(facility_id)
 	else:
 		_selected_ids.erase(facility_id)
+
+	# 更新确认按钮状态：只有选中数量恰好等于上限时才能确认（或至少1个？按需求：达到数量前不能确认，则等于上限时才启用）
+	confirm_button.disabled = (_selected_ids.size() != _max_selection)
 
 func _on_confirm() -> void:
 	hide()

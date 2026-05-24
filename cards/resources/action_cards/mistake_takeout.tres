@@ -8,7 +8,7 @@ card_id = "mistake_takeout"
 card_name = "误拿外卖"
 card_type_str = "action"
 effects = Array[Dictionary]([{
-"card_id": "take_out",
+"card_id": "takeout",
 "type": "collect_all_from_draw"
 }])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

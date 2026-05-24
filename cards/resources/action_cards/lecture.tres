@@ -6,7 +6,6 @@
 script = ExtResource("1_hjeir")
 card_id = "lecture"
 card_name = "听讲座"
-card_type_str = "action"
 card_cost = 2
 money_cost = 500
 effects = Array[Dictionary]([{
@@ -18,7 +17,7 @@ effects = Array[Dictionary]([{
 }, {
 "count": 1,
 "pool": ["read_run_talk", "read_solitude", "read_crime"],
-"type": "add_random_card_from_pool"
+"type": "add_random_card_from_pool_to_draw"
 }])
 tags = Array[String](["game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cfbppy2v76x23"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_ikuwi"]
+
+[resource]
+script = ExtResource("1_ikuwi")
+card_id = "joor_zah_frul"
+card_name = "撕裂龙魂 Joor Zah Frul"
+effects = Array[Dictionary]([{
+"effects": [{
+"type": "next_action_actionpoint_bonus",
+"value": -1
+}],
+"type": "select_player"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

@@ -104,6 +104,7 @@ theme_override_font_sizes/font_size = 20
 text = "Create Server (debug only)"
 
 [node name="FooterLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1258423172]
+visible = false
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_fonts/font = ExtResource("6_iyrkg")

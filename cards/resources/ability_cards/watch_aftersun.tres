@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_1skc1")
-card_id = "watch_after_sun"
+card_id = "watch_aftersun"
 card_name = "《晒后假日》"
 card_type = 1
-card_type_str = "ability"
+card_effect = "日日如此。 每回合开始时，向抽牌堆中加入1张快乐，1张苦痛"
 card_cost = 1
 effects = Array[Dictionary]([{
 "ability_id": "aftersun",

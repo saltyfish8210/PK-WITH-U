@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://btanmy8fq5w22"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_nocw6"]
+
+[resource]
+script = ExtResource("1_nocw6")
+card_id = "city"
+card_name = "城市"
+card_type = 2
+card_cost = 2
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

@@ -6,8 +6,11 @@ extends Control
 @export var drop_pile: CardPile
 @export var turn_manager: TurnManager
 @export var player_avatar: Avatar
+@export var others_avatar: Array[Avatar]
 
 # ---------- 新增 UI ----------
+@export var tutorial_panel: TutorialPanel
+@export var player_info_panel: Control
 @export var card_selection_ui: Control
 @export var draw_selection_vbox: VBoxContainer
 @export var card_confirm_button: Button
@@ -17,7 +20,7 @@ extends Control
 
 # ---------- 选择状态 ----------
 var players: Array = []
-var players_name: Dictionary = {}
+var sync_avatar: Dictionary = {}
 var _selection_mode: String = ""                    # "hand"/"draw"/"player"
 var _selection_count: int = 0
 var _selected_cards: Array[Card] = []
@@ -28,19 +31,15 @@ var _draw_selected_cards: Array[Card] = []
 var _draw_buttons: Array[Button] = []
 var _draw_selection_count: int = 0
 var _draw_selection_type: String = ""
+var _ready_players: Array[int] = []
 
 
 func _ready() -> void:
 	card_confirm_button.text = "Confirm"
 	player_confirm_button.text = "Confirm"
+	add_to_group("board")
 	player_avatar.add_to_group("local_avatar")
 	turn_manager.add_to_group("turn_manager")
-	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
-	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
-	player_avatar.initialize()
-
-	if multiplayer.is_server():
-		turn_manager.start_game(multiplayer.get_peers())
 
 	if not multiplayer.is_server():
 		rpc_record_players.rpc(IdName.local_player_id, IdName.local_player_name)
@@ -56,10 +55,61 @@ func _ready() -> void:
 			cm.player_selection_requested.connect(_on_player_selection_requested)
 			cm.draw_selection_requested.connect(_on_draw_selection_requested)
 
+	await get_tree().create_timer(0.2).timeout
+
 	if card_selection_ui:
 		card_selection_ui.visible = false
 	if player_list:
 		player_list.visible = false
+	if player_info_panel:
+		player_info_panel.visible = false
+
+	if not multiplayer.is_server():
+		for avatar in others_avatar:
+			avatar.modulate.a = 0.0
+		var others = []
+		for pid in players:
+			if pid != IdName.local_player_id:
+				others.append(pid)
+		for i in others.size():
+			others_avatar[i].player_data.player_name = IdName.players_name[others[i]]
+			others_avatar[i].player_data.player_id = others[i]
+			others_avatar[i].player_hud.initialize_display()
+			others_avatar[i].modulate.a = 1.0
+			sync_avatar[others[i]] = others_avatar[i]
+
+	await get_tree().create_timer(0.2).timeout
+
+	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
+	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
+	player_avatar.initialize()
+
+	#if multiplayer.is_server():
+		#turn_manager.start_game(multiplayer.get_peers())
+	
+	if tutorial_panel:
+		tutorial_panel.visible = false
+
+	if not multiplayer.is_server():
+		# 客户端：显示教程，确认后通知服务器
+		if tutorial_panel:
+			tutorial_panel.tutorial_finished.connect(_on_tutorial_finished)
+			call_deferred("_show_tutorial")
+		else:
+			# 如果没有教程面板，直接通知服务器就绪
+			_rpc_client_ready.rpc_id(1, multiplayer.get_unique_id())
+	else:
+		# 服务器：初始化就绪列表
+		_ready_players.clear()
+
+func _input(event):
+	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
+		if player_info_panel:
+			var is_visible = player_info_panel.visible
+			player_info_panel.visible = !is_visible
+			if not is_visible:
+				# 打开前刷新数据
+				player_info_panel.refresh(player_avatar.player_data)
 
 func _set_card_selection_panel(title: String, hint: String, show_list: bool) -> void:
 	var header := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/Header") as Label
@@ -118,15 +168,15 @@ func _on_draw_selection_requested(count: int, card_type_filter: String) -> void:
 		_set_card_selection_panel("Select from deck", "Choose cards from the list, then confirm.", true)
 		card_selection_ui.visible = true
 
-func _on_player_selection_requested(card_data: PKUCardResource, effect: Dictionary) -> void:
+func _on_player_selection_requested(card_data: PKUCardResource, effect: Dictionary, only_after: bool) -> void:
 	_selection_mode = "player"
 	_player_selected_id = -1
 	turn_manager.end_button.disabled = true
-	_show_player_buttons()
+	_show_player_buttons(only_after)
 
 # ======================== 选择玩家 ========================
 
-func _show_player_buttons() -> void:
+func _show_player_buttons(only_after: bool = false) -> void:
 	if not player_vbox or not player_list:
 		return
 
@@ -149,17 +199,18 @@ func _show_player_buttons() -> void:
 	var my_idx = turn_manager.action_order.find(my_id) if turn_manager else -1
 
 	for pid in others:
-		# 行动顺序限制（仅对其他人）
-		if my_idx != -1 and pid != my_id:
-			var pid_idx = turn_manager.action_order.find(pid)
-			if pid_idx <= my_idx:
-				continue
+		# 如果 only_after 为真，则仅显示行动顺序晚于自己的玩家
+		if only_after:
+			if my_idx != -1 and pid != my_id:
+				var pid_idx = turn_manager.action_order.find(pid)
+				if pid_idx <= my_idx:
+					continue
 
 		var btn = Button.new()
 		if pid == my_id:
 			btn.text = "you"
 		else:
-			btn.text = players_name[pid]
+			btn.text = IdName.players_name[pid]
 		btn.toggle_mode = true
 		_setup_choice_button(btn)
 		btn.pressed.connect(_on_player_button_pressed.bind(btn, pid))
@@ -317,8 +368,42 @@ func _cleanup_draw_selection() -> void:
 		if card_selection_ui:
 			card_selection_ui.visible = false
 
+func _show_tutorial() -> void:
+	if tutorial_panel:
+		var text = "
+新手教程：
+1.游戏流程：
+游戏为16个回合，每个回合分为早、中、晚这3个行动阶段，
+在每个行动阶段，玩家根据随机数决定行动顺序，依据行动顺序抽牌打牌
+
+2.属性：
+知识、快乐为基础属性，在回合开始时，为你提供其数值/2的 知识/快乐 卡牌。
+行动点数为基础资源，大多数卡牌打出时需要消耗行动点数，
+金钱为特殊资源，部分卡牌打出时需要消耗金钱，
+回合结束时，知识、快乐奇数回合-1，偶数回合-2，
+金钱每4个回合+2000
+
+3.满足度：
+满足度是游戏评分，受多种因素影响，
+主要在你通关游戏，
+和每个回合结束时根据你当时的 快乐值 获得，
+计算公式为 += 10 * 通关该游戏所需次数， += 5 * 快乐值
+"
+		tutorial_panel.show_tutorial(text)
+
+func _on_tutorial_finished() -> void:
+	_rpc_client_ready.rpc_id(1, multiplayer.get_unique_id())
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_client_ready(peer_id: int) -> void:
+	if not multiplayer.is_server(): return
+	if peer_id not in _ready_players:
+		_ready_players.append(peer_id)
+	# 所有客户端都已就绪
+	if _ready_players.size() == multiplayer.get_peers().size():
+		turn_manager.start_game(multiplayer.get_peers())
 
 @rpc("any_peer", "call_local", "reliable")
 func rpc_record_players(pid: int, pname: String):
 	players.append(pid)
-	players_name[pid] = pname
+	IdName.players_name[pid] = pname

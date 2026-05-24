@@ -6,15 +6,15 @@ var fixed_events: Array[Dictionary] = [
 		"id": "midterm_exam",
 		"name": "期中考试",
 		"type": "fixed",
-		"trigger_round": 1,
+		"trigger_round": 7,
 		"effects": [
 			{ "type": "set_max_knowledge", "value": 10 }
 		],
 		"end_effects": [
 			{ "type": "modify_satisfaction_expr", "expression": "knowledge / 8" },
-			{ "type": "set_max_knowledge", "value": 5 }
 		],
-		"duration": 2
+		"duration": 2,
+		"description": "知识上限提高到10，结束时满足度乘以知识/8"
 	},
 	{
 		"id": "final_exam",
@@ -26,9 +26,9 @@ var fixed_events: Array[Dictionary] = [
 		],
 		"end_effects": [
 			{ "type": "modify_satisfaction_expr", "expression": "knowledge / 10" },
-			{ "type": "set_max_knowledge", "value": 5 }
 		],
-		"duration": 2
+		"duration": 2,
+		"description": "知识上限提高到15，结束时满足度乘以知识/10"
 	},
 	{
 		"id": "km85",
@@ -41,20 +41,50 @@ var fixed_events: Array[Dictionary] = [
 		"end_effects": [
 			{ "type": "modify_satisfaction_expr", "expression": "mileage / 85" }
 		],
-		"duration": 12,   # 持续到第15回合结束
+		"duration": 12,
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "running", "count": 1 }
-		]
+		],
+		"description": "开启里程，每回合获得1张跑步牌，结束时满足度乘以里程/85"
 	},
 	{
 		"id": "guitar_fever",
 		"name": "吉他热？",
 		"type": "fixed",
 		"trigger_round": 5,
-		"duration": 3,
+		"duration": 4,
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "guitar_fever", "count": 2 }
-		]
+		],
+		"description": "每回合从吉他池中抽取2张牌（大量练吉他，少量啊！练吉他）"
+	},
+	{
+		"id": "spring_sale",
+		"name": "春促",
+		"type": "fixed",
+		"trigger_round": 6,
+		"duration": 2,
+		"per_turn_effects": [
+			{ "type": "draw_from_pool", "pool": "spring_sale", "count": 1 }
+		],
+		"description": "本回合向所有玩家的抽牌堆加入1张购买游戏牌"
+	},
+	{
+		"id": "love_season",
+		"name": "恋爱季",
+		"type": "fixed",
+		"trigger_round": 9,
+		"effects": [
+			{
+				"type": "set_random_status",
+				"statuses": [
+					{ "key": "straight", "weight": 75 },
+					{ "key": "gay", "weight": 25 }
+				],
+				"duration": 4
+			}
+		],
+		"description": "随机获得异性恋（75%）或同性恋（25%）状态，持续4回合"
 	}
 ]
 
@@ -142,16 +172,26 @@ static func get_event_cards_for_player(avatar: Avatar) -> Array[String]:
 
 	for active in EventManager.active_duration_events:
 		var event: Dictionary = active["event"]
-		# 处理每回合重复效果（如 draw_from_pool）
 		for eff in event.get("per_turn_effects", []):
 			if eff["type"] == "draw_from_pool":
 				var pool_name: String = eff["pool"]
 				var count: int = eff["count"]
 				var pool_ids := _get_pool_card_ids(pool_name)
 				if not pool_ids.is_empty():
-					pool_ids.shuffle()
-					var drawn = pool_ids.slice(0, min(count, pool_ids.size()))
-					ids.append_array(drawn)
+					# 过滤掉玩家已拥有的游戏对应的购买卡
+					var filtered_ids: Array[String] = []
+					var owned_games = avatar.player_data.owned_games
+					for card_id in pool_ids:
+						if card_id.begins_with("buy_"):
+							var game_id = card_id.trim_prefix("buy_")
+							if game_id in owned_games:
+								continue   # 已拥有，跳过
+						filtered_ids.append(card_id)
+
+					if not filtered_ids.is_empty():
+						filtered_ids.shuffle()
+						var drawn = filtered_ids.slice(0, min(count, filtered_ids.size()))
+						ids.append_array(drawn)
 
 	ids.shuffle()
 	return ids
@@ -185,11 +225,16 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 					pdata.knowledge = pdata.max_knowledge
 					pdata.knowledge_changed.emit(pdata.knowledge)
 			"modify_satisfaction_expr":
+				if AbilityManager.is_ability_active(avatar, "truth"):
+					continue
 				var expr: String = eff["expression"]
 				if expr.begins_with("knowledge /"):
 					var denom = float(expr.trim_prefix("knowledge /").strip_edges())
 					if denom > 0:
-						var bonus = int(pdata.knowledge / denom)
+						var base = pdata.knowledge
+						if AbilityManager.is_ability_active(avatar, "bear_wisdom"):
+							base = pdata.happiness
+						var bonus = int(base / denom)
 						pdata.multiply_satisfaction(bonus)
 				elif expr.begins_with("mileage /"):
 					var denom = float(expr.trim_prefix("mileage /").strip_edges())
@@ -197,7 +242,29 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 						var bonus = int(pdata.mileage / denom)
 						pdata.multiply_satisfaction(bonus)
 			"init_mileage":
-				pdata.mileage = 0   # 初始化里程
+				pdata.mileage = 0
+			"set_random_status":
+				var statuses: Array = eff.get("statuses", [])
+				var duration: int = eff.get("duration", 0)
+				if statuses.is_empty(): return
+# 计算总权重
+				var total_weight = 0
+				for s in statuses:
+					total_weight += s.get("weight", 1)
+# 按权重随机选择一个状态
+				var r = randi_range(1, total_weight)
+				var cumulative = 0
+				var chosen_key = ""
+				for s in statuses:
+					cumulative += s.get("weight", 1)
+					if r <= cumulative:
+						chosen_key = s["key"]
+						break
+				if chosen_key.is_empty(): return
+	# 设置状态（通过 status_manager 以自动同步到服务器）
+				var sm = avatar.card_manager.status_manager if avatar.card_manager else null
+				if sm:
+					sm.change_player_status(chosen_key, duration)
 			# 其他类型...
 
 ## 执行事件的结束效果（由 end_of_turn 调用）
@@ -215,8 +282,10 @@ static func _get_pool_card_ids(pool_name: String) -> Array[String]:
 			return ["running"]     # 假设有一张“跑步”牌
 		"guitar_fever":
 			var cards: Array[String] = []
-			for i in range(1):
+			for i in range(19):
 				cards.append("play_sts2_together")
 			cards.append("practice_guitar")
 			return cards
+		"spring_sale":
+			return ["buy_tes5", "buy_portal2", "buy_sf6", "buy_bd3", "buy_cv6"]   # 春促卡牌池
 	return []

@@ -34,7 +34,7 @@ func _on_card_focused(card: Card) -> void:
 	if _dragged_card != null:
 		return
 	card.z_index = 999
-	var ofs = -60
+	var ofs = -110
 	for c in cards:
 		if c != card:
 			c.position_offset.x = ofs

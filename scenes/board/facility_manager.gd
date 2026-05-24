@@ -1,8 +1,23 @@
 extends Node
 
-const FACILITY_IDS: Array[String] = ["library", "teaching_building", "canteen", "dormitory", "playground"]
+const MAX_FACILITY_SELECTION: int = 3
 
-# 暂存：peer_id -> Array[String]
+const FACILITY_IDS: Array[String] = ["library", "teaching_building", "canteen", "dormitory", "playground", "baijiang", "weiming"]
+
+const FOUR_FACILITY_IDS: Array[String] = ["canteen", "baijiang", "dormitory", "weiming"]
+
+const SIX_FACILITY_IDS: Array[String] = ["teaching_building", "playground", "library"]
+
+const FACILITY_NAMES = {
+	"library": "图书馆",
+	"canteen": "食堂",
+	"dormitory": "宿舍",
+	"teaching_building": "教学楼",
+	"playground": "五四",
+	"baijiang": "百讲",
+	"weiming": "未名湖"
+}
+
 var _pending_choices: Dictionary = {}
 
 signal all_players_selected()
@@ -43,31 +58,45 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 		var pool: Array[String] = []
 		match facility_id:
 			"library":
-				pool.append_array(_repeat("study_alone", 6))
+				pool.append_array(_repeat("study_alone", 4))
 				pool.append_array(_repeat("study_together", 8))
-				pool.append_array(_repeat("crowding", 6))
+				pool.append_array(_repeat("crowding", 8))
 			"teaching_building":
-				pool.append_array(_repeat("study_alone", 10))
-				pool.append_array(_repeat("study_together", 6))
+				pool.append_array(_repeat("study_alone", 12))
+				pool.append_array(_repeat("study_together", 4))
 				pool.append_array(_repeat("crowding", 4))
 			"canteen":
-				pool.append_array(_repeat("simple_meal", 8))
-				pool.append_array(_repeat("simple_meal", 4))
-				pool.append_array(_repeat("crowding", 8))
+				pool.append_array(_repeat("simple_meal", 6))
+				pool.append_array(_repeat("good_meal", 2))
+				pool.append_array(_repeat("crowding", 12))
 			"dormitory":
 				pool.append_array(_repeat("stay_up", 1))
 				pool.append_array(_repeat("early_sleep", 1))
 				pool.append_array(_repeat("order_takeout", 2))
 				pool.append_array(_repeat("study_alone", 2))
+				pool.append_array(_repeat("chat", 4))
 			"playground":
-				pool.append_array(_repeat("running", 5))
-				pool.append_array(_repeat("running_together", 5))
+				pool.append_array(_repeat("running", 2))
+				pool.append_array(_repeat("running_together", 4))
+				pool.append_array(_repeat("walk", 4))
+			"baijiang":
+				pool.append_array(_repeat("lecture", 1))
+				pool.append_array(_repeat("movie", 1))
+				pool.append_array(_repeat("crowding", 18))
+			"weiming":
+				pool.append_array(_repeat("dive", 2))
+				pool.append_array(_repeat("walk", 8))
 			# 其他设施...
 			_:
 				continue
-		if pool.size() > 5:
-			pool.shuffle()
-			pool = pool.slice(0, 5)
+		if facility_id in SIX_FACILITY_IDS: 
+			if pool.size() > 6:
+				pool.shuffle()
+				pool = pool.slice(0, 6)
+		elif facility_id in FOUR_FACILITY_IDS:
+			if pool.size() > 4:
+				pool.shuffle()
+				pool = pool.slice(0, 4)
 		ids.append_array(pool)
 		pool.clear()
 

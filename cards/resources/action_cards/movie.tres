@@ -6,7 +6,6 @@
 script = ExtResource("1_j3rjy")
 card_id = "movie"
 card_name = "看电影"
-card_type_str = "action"
 card_cost = 2
 money_cost = 500
 effects = Array[Dictionary]([{
@@ -14,8 +13,8 @@ effects = Array[Dictionary]([{
 "value": 2
 }, {
 "count": 1,
-"pool": ["watch_aftersun", "watch_moon_box", "watch_untouchable"],
-"type": "add_random_card_from_pool"
+"pool": ["watch_untouchable", "watch_untouchable", "watch_untouchable"],
+"type": "add_random_card_from_pool_to_draw"
 }])
 tags = Array[String](["game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

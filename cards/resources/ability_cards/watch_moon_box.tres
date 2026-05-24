@@ -7,7 +7,7 @@ script = ExtResource("1_8grbi")
 card_id = "watch_moon_box"
 card_name = "《大话西游》"
 card_type = 1
-card_type_str = "ability"
+card_effect = "波若波罗密。 每回合开始获得1张月光宝盒"
 card_cost = 1
 effects = Array[Dictionary]([{
 "ability_id": "moon_box",

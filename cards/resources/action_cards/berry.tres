@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cssmwoxv00yhj"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_t2y75"]
+
+[resource]
+script = ExtResource("1_t2y75")
+card_id = "berry"
+card_name = "神莓"
+card_effect = "-125元；行动点数+1"
+money_cost = 125
+effects = Array[Dictionary]([{
+"type": "modify_actionpoint",
+"value": 1
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

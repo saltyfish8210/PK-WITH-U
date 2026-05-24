@@ -15,4 +15,5 @@ effects = Array[Dictionary]([{
 "ability_id": "healthy_body",
 "type": "progress_ability"
 }])
+tags = Array[String](["running"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

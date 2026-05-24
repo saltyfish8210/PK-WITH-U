@@ -3,41 +3,89 @@ extends Node
 
 # ---------- 所有能力 ID 列表 ----------
 const ALL_ABILITY_IDS: Array[String] = [
-	"early_bird",
-	"night_cat",
-	"guitar",
-	"dragonborn",
-	"ai",
-	"portal",
-	"healthy_body",
-	"untouchable",
-	"aftersun",
-	"moon_box",
-	"crime",
-	"solitude",
-	"run_talk",
-	"grind_king"
+	"early_bird", "night_cat", "guitar", "dragonborn", "ai", "portal",
+	"healthy_body", "untouchable", "aftersun", "moon_box", "crime",
+	"solitude", "run_talk", "grind_king", "gamer", "master", "divine_berry",
+	"wild_transformation", "bear_wisdom", "conqueror", "truth",
+	"farewell_single", "bro_bro"
 ]
+
+const ABILITY_NAMES = {
+	"early_bird": "早鸟",
+	"night_cat": "夜猫",
+	"guitar": "吉他",
+	"dragonborn": "龙裔",
+	"ai": "人工智能",
+	"portal": "传送门",
+	"healthy_body": "健康身体",
+	"untouchable": "触不可及",
+	"aftersun": "晒后假日",
+	"moon_box": "月光宝盒",
+	"crime": "罪与罚",
+	"solitude": "百年孤独",
+	"run_talk": "当我谈跑步时我谈些什么",
+	"grind_king": "卷王",
+	"gamer": "玩家",
+	"master": "大师",
+	"divine_berry": "神莓术",
+	"wild_transformation": "野性变形：熊",
+	"bear_wisdom": "熊的智慧",
+	"conqueror": "征服者",
+	"truth": "世界的真相",
+	"farewell_single": "告别单身",
+	"bro_bro": "兄弟，兄弟..."
+	# 继续添加更多能力...
+}
+
+const ABILITY_DESCRIPTIONS = {
+	"early_bird": "早晨行动顺序+3，宿舍中熬夜变为早睡",
+	"night_cat": "午夜行动+1费，宿舍中早睡变为熬夜",
+	"guitar": "每偶数回合快乐+1",
+	"dragonborn": "每回合开始抽牌堆加入3张龙吼",
+	"ai": "每次行动开始随机免费打出一张牌",
+	"portal": "每回合开始向所有其他玩家塞3张传送门",
+	"healthy_body": "每个行动+1费，多抽1张牌",
+	"untouchable": "打出 together 牌时额外塞给目标一张该牌的复制",
+	"aftersun": "每回合开始获得快乐+1和苦痛+1",
+	"moon_box": "每回合开始获得1张月光宝盒",
+	"crime": "快乐为0时每次行动+1费",
+	"solitude": "允许选择自己为目标",
+	"run_talk": "跑步相关牌费用-1",
+	"grind_king": "打出独自学习时推进该能力进度",
+	"master": "街霸6胜率从50%提升至75%",
+	"divine_berry": "每回合开始将1张神莓加入抽牌堆",
+	"wild_transformation": "无法获得知识牌，快乐变为狂野，每行动多抽1张，快乐上限+2",
+	"bear_wisdom": "快乐上限+5，期末考试用快乐代替知识",
+	"conqueror": "打出 unit 标签牌费用-1",
+	"truth": "免疫满足度乘算效果",
+	"farewell_single": "异性恋状态下50%概率推进进度",
+	"bro_bro": "同性恋状态下50%概率推进进度"
+}
 
 const ABILITY_INIT_COUNT = {
 	"healthy_body": 6,   
 	"guitar": 1,
 	"untouchable": 3,
-	"aftersun": 2,
-	"moon_box": 2,
+	"aftersun": 3,
+	"moon_box": 3,
 	"crime": 3,
 	"solitude": 3,
-	"run_talk": 2,
-	"night_cat": 2,
+	"run_talk": 3,
+	"night_cat": 6,
 	"early_bird": 6,
-	"grind_king": 6
+	"grind_king": 6,
+	"gamer": 6,
+	"truth": 8
 }
 
 # 每回合提供额外卡牌的能力配置（ID -> 卡牌列表）
 const ABILITY_EXTRA_CARDS = {
-	"dragonborn": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul"],
-	"aftersun": ["happiness", "pain"],
-	"moon_box": ["moonlight_box"]
+	"dragonborn": {"cards": ["feim_zii_gron", "fus_ro_dah", "tiid_klo_ul", "joor_zah_frul"], "count": 2},
+	"aftersun": {"cards": ["happiness", "pain"], "count": 2},
+	"moon_box": {"cards": ["moonlight_box"], "count": 1},
+	"divine_berry": {"cards": ["berry"], "count": 1},
+	"wild_transformation": {"cards": ["bear_claw"], "count": 1},
+	"truth": {"cards": ["tell_turth"], "count": 1}
 }
 
 
@@ -64,13 +112,24 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 		return ids
 
 	var data = avatar.player_data
-
-	# 已获得的能力提供的额外卡牌
 	for ability_id in data.abilities:
 		if data.abilities[ability_id] == 0:
 			if ABILITY_EXTRA_CARDS.has(ability_id):
-				ids.append_array(ABILITY_EXTRA_CARDS[ability_id])
-
+				var config = ABILITY_EXTRA_CARDS[ability_id]
+				if config is Array:
+					# 旧格式：直接全部加入
+					ids.append_array(config)
+				elif config is Dictionary:
+					var pool: Array = config.get("cards", [])
+					var count: int = config.get("count", pool.size())
+					if not pool.is_empty():
+						var working_pool = pool.duplicate()
+						for _i in range(count):
+							if working_pool.is_empty():
+								break
+							var idx = randi() % working_pool.size()
+							ids.append(working_pool[idx])
+							working_pool.remove_at(idx)
 	return ids
 
 

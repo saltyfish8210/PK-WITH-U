@@ -2,6 +2,7 @@ extends Node
 class_name Avatar
 
 @export var player_data: PlayerData
+@export var player_hud: PlayerHUD
 @export var card_manager: CardManager
 
 func initialize() -> void:

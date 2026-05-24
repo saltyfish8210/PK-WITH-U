@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://bgreapgu8frco"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_0rg7t"]
+
+[resource]
+script = ExtResource("1_0rg7t")
+card_id = "buy_bd3"
+card_name = "买博德之门3"
+card_effect = "-500元；获得博德之门3"
+money_cost = 500
+effects = Array[Dictionary]([{
+"game_id": "bd3",
+"type": "add_game"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

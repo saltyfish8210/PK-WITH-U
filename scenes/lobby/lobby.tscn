@@ -269,6 +269,7 @@ theme_override_font_sizes/font_size = 20
 text = "LEAVE"
 
 [node name="FootLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2032415890]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_o1atq")
 theme_override_colors/font_color = Color(0.2901961, 0.2901961, 0.2901961, 1)

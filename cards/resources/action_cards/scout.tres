@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://cn61vdj05145o"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_abl2w"]
+
+[resource]
+script = ExtResource("1_abl2w")
+card_id = "scout"
+card_name = "侦察兵"
+card_cost = 1
+money_cost = 100
+effects = Array[Dictionary]([{
+"effects": [{
+"card_id": "disrupt",
+"to_top": true,
+"type": "add_card_to_target"
+}],
+"type": "select_player"
+}])
+tags = Array[String](["unit"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

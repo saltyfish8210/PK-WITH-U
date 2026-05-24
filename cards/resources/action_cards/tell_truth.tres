@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://r38gwku8orop"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_p8b03"]
+
+[resource]
+script = ExtResource("1_p8b03")
+card_id = "tell_truth"
+card_name = "告知真相"
+card_cost = 2
+effects = Array[Dictionary]([{
+"effects": [{
+"ability_id": "truth",
+"type": "progress_ability"
+}],
+"type": "select_player"
+}])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"

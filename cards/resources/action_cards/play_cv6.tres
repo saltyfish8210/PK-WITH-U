@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="PKUCardResource" format=3 uid="uid://ci3awks0ihiv6"]
+
+[ext_resource type="Script" uid="uid://dcydhh65r5jnx" path="res://cards/resources/pkucard_resource.gd" id="1_dp51n"]
+
+[resource]
+script = ExtResource("1_dp51n")
+card_id = "play_cv6"
+card_name = "玩文明6"
+card_cost = 2
+effects = Array[Dictionary]([{
+"type": "modify_knowledge",
+"value": 1
+}, {
+"type": "modify_happiness",
+"value": 1
+}, {
+"card_id": "call_of_cv6",
+"type": "consume_all_of_card_id"
+}, {
+"game_id": "cv6",
+"type": "progress_game"
+}, {
+"status": "game_alone",
+"type": "set_status",
+"value": 1
+}, {
+"count": 1,
+"pool": ["warrior", "scout", "settler"],
+"type": "add_random_card_from_pool_to_draw"
+}])
+tags = Array[String](["game", "game_alone"])
+metadata/_custom_type_script = "uid://dcydhh65r5jnx"
