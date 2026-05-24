@@ -4,3 +4,4 @@ addons
 .DS_Store
 *.bak
 *.tmp
+*.import
