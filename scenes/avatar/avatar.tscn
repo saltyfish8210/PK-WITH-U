@@ -13,11 +13,12 @@
 [ext_resource type="Resource" uid="uid://fpehkbe160wp" path="res://cards/YardCards.tres" id="10_1qfub"]
 [ext_resource type="Script" uid="uid://do8u1c0oj8rrf" path="res://scenes/avatar/status_manager.gd" id="11_sysro"]
 
-[node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data", "card_manager")]
+[node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data", "player_hud", "card_manager")]
 offset_right = 222.0
 offset_bottom = 184.0
 script = ExtResource("1_e5oh2")
 player_data = NodePath("PlayerData")
+player_hud = NodePath("PlayerHUD")
 card_manager = NodePath("CardManager")
 
 [node name="AvatarName" type="VBoxContainer" parent="." unique_id=685915579]

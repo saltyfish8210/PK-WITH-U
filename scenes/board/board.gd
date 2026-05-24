@@ -9,6 +9,7 @@ extends Control
 @export var others_avatar: Array[Avatar]
 
 # ---------- 新增 UI ----------
+@export var tutorial_panel: TutorialPanel
 @export var player_info_panel: Control
 @export var card_selection_ui: Control
 @export var draw_selection_vbox: VBoxContainer
@@ -30,6 +31,7 @@ var _draw_selected_cards: Array[Card] = []
 var _draw_buttons: Array[Button] = []
 var _draw_selection_count: int = 0
 var _draw_selection_type: String = ""
+var _ready_players: Array[int] = []
 
 
 func _ready() -> void:
@@ -72,16 +74,33 @@ func _ready() -> void:
 		for i in others.size():
 			others_avatar[i].player_data.player_name = IdName.players_name[others[i]]
 			others_avatar[i].player_data.player_id = others[i]
-			others_avatar[i].player_data.initialize()
+			others_avatar[i].player_hud.initialize_display()
 			others_avatar[i].modulate.a = 1.0
 			sync_avatar[others[i]] = others_avatar[i]
+
+	await get_tree().create_timer(0.2).timeout
 
 	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
 	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
 	player_avatar.initialize()
 
-	if multiplayer.is_server():
-		turn_manager.start_game(multiplayer.get_peers())
+	#if multiplayer.is_server():
+		#turn_manager.start_game(multiplayer.get_peers())
+	
+	if tutorial_panel:
+		tutorial_panel.visible = false
+
+	if not multiplayer.is_server():
+		# 客户端：显示教程，确认后通知服务器
+		if tutorial_panel:
+			tutorial_panel.tutorial_finished.connect(_on_tutorial_finished)
+			call_deferred("_show_tutorial")
+		else:
+			# 如果没有教程面板，直接通知服务器就绪
+			_rpc_client_ready.rpc_id(1, multiplayer.get_unique_id())
+	else:
+		# 服务器：初始化就绪列表
+		_ready_players.clear()
 
 func _input(event):
 	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
@@ -349,6 +368,40 @@ func _cleanup_draw_selection() -> void:
 		if card_selection_ui:
 			card_selection_ui.visible = false
 
+func _show_tutorial() -> void:
+	if tutorial_panel:
+		var text = "
+新手教程：
+1.游戏流程：
+游戏为16个回合，每个回合分为早、中、晚这3个行动阶段，
+在每个行动阶段，玩家根据随机数决定行动顺序，依据行动顺序抽牌打牌
+
+2.属性：
+知识、快乐为基础属性，在回合开始时，为你提供其数值/2的 知识/快乐 卡牌。
+行动点数为基础资源，大多数卡牌打出时需要消耗行动点数，
+金钱为特殊资源，部分卡牌打出时需要消耗金钱，
+回合结束时，知识、快乐奇数回合-1，偶数回合-2，
+金钱每4个回合+2000
+
+3.满足度：
+满足度是游戏评分，受多种因素影响，
+主要在你通关游戏，
+和每个回合结束时根据你当时的 快乐值 获得，
+计算公式为 += 10 * 通关该游戏所需次数， += 5 * 快乐值
+"
+		tutorial_panel.show_tutorial(text)
+
+func _on_tutorial_finished() -> void:
+	_rpc_client_ready.rpc_id(1, multiplayer.get_unique_id())
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_client_ready(peer_id: int) -> void:
+	if not multiplayer.is_server(): return
+	if peer_id not in _ready_players:
+		_ready_players.append(peer_id)
+	# 所有客户端都已就绪
+	if _ready_players.size() == multiplayer.get_peers().size():
+		turn_manager.start_game(multiplayer.get_peers())
 
 @rpc("any_peer", "call_local", "reliable")
 func rpc_record_players(pid: int, pname: String):

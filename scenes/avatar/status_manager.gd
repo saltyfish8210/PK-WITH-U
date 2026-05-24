@@ -16,6 +16,20 @@ const STATUS_NAMES = {
 	# 继续添加更多状态...
 }
 
+const STATUS_DESCRIPTIONS = {
+	"stay_up": "可以在午夜行动",
+	"early_sleep": "拥挤变为通畅",
+	"defending": "阻止一次知识降低",
+	"immune_to_target": "不能被其他玩家选中",
+	"action_roll_bonus": "行动掷骰结果+3",
+	"walk": "本行动无法打出 walk 牌",
+	"chat": "本行动无法打出 chat 牌",
+	"straight": "异性恋状态",
+	"gay": "同性恋状态",
+	"study_alone": "学习费用+1",
+	"game_alone": "游戏费用+1"
+}
+
 const ACTION_STATUS = ["walk", "chat"]
 const ROUND_STATUS = ["stay_up", "study_alone", "game_alone"]
 

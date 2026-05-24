@@ -18,13 +18,13 @@ class_name PlayerData
 
 var player_id: int = -1
 var player_name: String = ""
-var knowledge: int
-var happiness: int
-var health: int
-var money: int
-var satisfaction: int
-var actionpoint: int
-var mileage: int 
+var knowledge: int = 0
+var happiness: int = 0
+var health: int = 0
+var money: int = 0
+var satisfaction: int = 0
+var actionpoint: int = 0
+var mileage: int = -1
 var _propagating: bool = false
 
 var next_action_actionpoint_bonus: int
@@ -55,11 +55,11 @@ func initialize() -> void:
 		player_id = IdName.local_player_id
 	if player_name == "":
 		player_name = IdName.local_player_name
-	knowledge = initial_knowledge
-	happiness = initial_happiness
+	modify_knowledge(initial_knowledge - knowledge)
+	modify_happiness(initial_happiness - happiness)
+	modify_money(initial_money - money)
+	modify_actionpoint(max_actionpoint - actionpoint)
 	health = initial_health
-	money = initial_money
-	actionpoint = max_actionpoint
 	satisfaction = 0
 	next_action_actionpoint_bonus = 0
 	next_action_draw_bonus = 0
