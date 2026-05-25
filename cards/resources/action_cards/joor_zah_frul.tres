@@ -6,7 +6,7 @@
 script = ExtResource("1_ikuwi")
 card_id = "joor_zah_frul"
 card_name = "龙魂撕裂 Joor Zah Frul"
-card_effect = "选择1名玩家，使其下次行动-1费"
+card_effect = "选择1名玩家，使其下次行动-1行动点数"
 effects = Array[Dictionary]([{
 "effects": [{
 "type": "next_action_actionpoint_bonus",

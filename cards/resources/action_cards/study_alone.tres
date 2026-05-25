@@ -6,7 +6,7 @@
 script = ExtResource("1_q3xya")
 card_id = "study_alone"
 card_name = "自学"
-card_effect = "知识+1，进入 已独自学习 状态"
+card_effect = "知识+1，进入已独自学习状态"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_knowledge",

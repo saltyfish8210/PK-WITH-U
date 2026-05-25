@@ -12,8 +12,8 @@ class_name PlayerData
 @export var initial_happiness: int = 2
 @export var initial_health: int = 5
 @export var initial_money: int = 2000
-@export var knowledge_decay: int = 1
-@export var happiness_decay: int = 1
+@export var knowledge_decay: int = 2
+@export var happiness_decay: int = 2
 @export var max_actionpoint: int = 3
 
 var player_id: int = -1
@@ -79,6 +79,8 @@ func modify_knowledge(delta: int) -> void:
 		_portal_propagate("knowledge", actual_delta)
 	if player_id == IdName.local_player_id:
 		_sync_knowledge.rpc(delta)
+		if actual_delta > 0:
+			Events.floating_icons_requested.emit("knowledge", actual_delta)
 
 func modify_happiness(delta: int) -> void:
 	if multiplayer.is_server():
@@ -91,6 +93,9 @@ func modify_happiness(delta: int) -> void:
 		_portal_propagate("happiness", actual_delta)
 	if player_id == IdName.local_player_id:
 		_sync_happiness.rpc(delta)
+		if actual_delta > 0:
+			Events.floating_icons_requested.emit("happiness", actual_delta)
+
 
 func modify_health(delta: int) -> void:
 	if multiplayer.is_server():
@@ -144,12 +149,9 @@ func apply_turn_effects(current_round: int) -> void:
 	var count = 5
 	if AbilityManager.is_ability_active(avatar, "truth"):
 		count = 8
-	modify_satisfaction(happiness * 5)
+	modify_satisfaction(happiness * count)
 	modify_knowledge(-knowledge_decay)
 	modify_happiness(-happiness_decay)
-	if current_round % 2 == 0:
-		modify_knowledge(-knowledge_decay)
-		modify_happiness(-happiness_decay)
 	IdName.satisfaction_record.append(satisfaction)
 	print("round satisfaction: %d" % satisfaction)
 	if current_round % 4 == 0:
@@ -249,7 +251,7 @@ func _portal_propagate(type: String, delta: int) -> void:
 				_propagating = true
 				gived.append(giver)
 				if type == "knowledge":
-					card_manager.rpc_id(giver, "rpc_modify_knowledge", delta)
+					rpc_id(giver, "rpc_modify_knowledge", delta)
 				elif type == "happiness":
-					card_manager.rpc_id(giver, "rpc_modify_happiness", delta)
+					rpc_id(giver, "rpc_modify_happiness", delta)
 				_propagating = false

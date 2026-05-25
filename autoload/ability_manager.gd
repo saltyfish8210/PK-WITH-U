@@ -54,8 +54,8 @@ const ABILITY_POST_DESCRIPTIONS = {
 	"gamer": "别逗你玩哥笑了。 独自游戏类卡牌的费用不再因‘已独自游戏’增加",
 	"master": "Fighting Master! 街霸6胜率从50%提升至75%",
 	"divine_berry": "Fructus salutares, mihi succurrite. 每回合开始时，向抽牌堆加入1张神莓",
-	"wild_transformation": "Roar! 无法获得知识牌，快乐变为狂野，每次行动，抽牌+1，快乐上限+2",
-	"bear_wisdom": "大德鲁伊。 快乐上限+5，期末考试用快乐代替知识",
+	"wild_transformation": "Roar! 无法获得知识牌，快乐变为狂野，每次行动，抽牌+1，快乐上限变为10",
+	"bear_wisdom": "大德鲁伊。 快乐上限变为15，期末考试用快乐代替知识",
 	"conqueror": "帝王之征。 文明6单位牌费用-1",
 	"truth": "太阳照常升起。 免疫满足度乘算效果，每快乐增长为+8满足度",
 	"farewell_single": "你不是我兄弟。 每个回合，快乐+1，获得该能力时 满足度*1.1",
@@ -75,7 +75,7 @@ const ABILITY_PRE_DESCRIPTIONS = {
 	"run_talk": "但是跑步的时候别谈。 跑步相关牌费用-1",
 	"grind_king": "要卷吗？ 自学的费用不再因‘已独自学习’增加",
 	"gamer": "累吗？ 独自游戏类卡牌的费用不再因‘已独自游戏’增加",
-	"truth": "沉在底部的，不是松软的泥土，而是一张张记录着你过往人生的卡牌......你期望找到什么？ 免疫满足度乘算效果，每快乐增长为+8满足度",
+	"truth": "沉在底部的，不是松软的泥土，而是一张张记录着你过往人生的卡牌......什么？ 满足度不再受85km/期中考/期末考影响，每快乐+8满足度",
 	"farewell_single": "当然。 每个回合，快乐+1，获得该能力时 满足度*1.1",
 	"bro_bro": "果然。 每个回合开始时，添加2张 别回头 到你的抽牌堆"
 }
@@ -84,18 +84,18 @@ const ABILITY_INIT_COUNT = {
 	"healthy_body": 6,   
 	"guitar": 1,
 	"untouchable": 3,
-	"aftersun": 3,
-	"moon_box": 3,
-	"crime": 3,
+	"aftersun": 2,
+	"moon_box": 2,
+	"crime": 2,
 	"solitude": 3,
-	"run_talk": 3,
+	"run_talk": 2,
 	"night_cat": 6,
 	"early_bird": 6,
 	"grind_king": 6,
 	"gamer": 6,
-	"truth": 8,
-	"farewell_single": 6,
-	"bro_bro": 6
+	"truth": 7,
+	"farewell_single": 4,
+	"bro_bro": 4
 }
 
 # 每回合提供额外卡牌的能力配置（ID -> 卡牌列表）
@@ -121,7 +121,11 @@ func changer_player_ability(ability_id: String, data: PlayerData, i: int) -> voi
 		# 新增：能力激活时的瞬时效果
 		match ability_id:
 			"farewell_single":
-				data.multiply_satisfaction(1.1)
+				data.multiply_satisfaction(1.2)
+			"wild_transformation":
+				data.max_happiness = 10
+			"bear_wisdom":
+				data.max_happiness = 15
 	else:
 		print("%s progress %s %d" % [data.player_name, ability_id, data.abilities[ability_id]])
 	# 同步逻辑保持不变

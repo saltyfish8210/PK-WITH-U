@@ -6,7 +6,7 @@
 script = ExtResource("1_iwold")
 card_id = "accept_running_together"
 card_name = "接受一起跑步"
-card_effect = "里程+20km；给予你这张牌的玩家里程+20km"
+card_effect = "里程+20km；给你这张牌的玩家里程+20km"
 card_cost = 2
 effects = Array[Dictionary]([{
 "type": "modify_mileage",

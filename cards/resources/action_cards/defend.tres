@@ -6,7 +6,7 @@
 script = ExtResource("1_scokp")
 card_id = "defend"
 card_name = "防御"
-card_effect = "进入防御状态，避免1次知识降低"
+card_effect = "进入防御状态：本回合内，避免1次知识降低"
 card_cost = 1
 effects = Array[Dictionary]([{
 "status": "defending",

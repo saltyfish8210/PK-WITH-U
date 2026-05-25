@@ -154,6 +154,8 @@ func play_card(card: Card) -> void:
 	if card not in hand_cards:
 		return
 	hand_cards.erase(card)
+	if card in kept_cards:
+		kept_cards.erase(card)
 	hand_changed.emit()
 	_start_effects(card.card_data)
 
@@ -220,6 +222,11 @@ func _start_effects(resource: CardResource, skip_cost: bool = false) -> void:
 		return
 	var pku_card := resource as PKUCardResource
 
+	if pku_card.card_id == "walk" and data.statuses.get("walk", 0) > 0:
+		return
+	if pku_card.card_id == "chat" and data.statuses.get("chat", 0) > 0:
+		return
+
 	# 扣费
 	if not skip_cost:
 		var actionpoint_cost = get_actionpoint_cost(pku_card)
@@ -232,7 +239,7 @@ func _start_effects(resource: CardResource, skip_cost: bool = false) -> void:
 	if pku_card.card_id == "study_alone" and data.statuses.get("study_alone", 0) > 0:
 		_progress_ability("grind_king")
 	
-	if pku_card.tags.has("game_alone") and data.statuses.get("gamer", 0) > 0:
+	if pku_card.tags.has("game_alone") and data.statuses.get("game_alone", 0) > 0:
 		_progress_ability("gamer")
 		
 	# 初始化待处理列表
@@ -244,10 +251,6 @@ func _start_effects(resource: CardResource, skip_cost: bool = false) -> void:
 
 func _process_next_effect() -> void:
 	while _pending_effect_index < _pending_effects.size():
-		if _pending_card_resource.card_id == "walk" and data.statuses.get("walk", 0) > 0:
-			return
-		if _pending_card_resource.card_id == "chat" and data.statuses.get("chat", 0) > 0:
-			return
 		var eff = _pending_effects[_pending_effect_index]
 		var type: String = eff.get("type", "")
 
@@ -723,6 +726,11 @@ func _card_id_tag_check(pku: PKUCardResource) -> bool:
 	for c in hand_cards:
 		if c.card_data.card_id == "look_back" and pku.card_id != "look_back":
 			Events.hint_show_timed.emit("你真得回头", 2.0)
+			return false
+
+	if pku.tags.has("buy_game"):
+		if data.owned_games.size() >= 2:
+			Events.hint_show_timed.emit("你只能买1份游戏", 2.0)
 			return false
 
 	if pku.card_id in CARD_CONFLICTS:

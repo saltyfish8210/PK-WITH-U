@@ -13,7 +13,6 @@ var _font: Font = load("res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf")
 func _ready() -> void:
 	hide()
 	GameManager.show_ui_request.connect(_on_show_ui)
-	confirm_button.text = "确认"
 	confirm_button.pressed.connect(_on_confirm)
 
 func _on_show_ui() -> void:

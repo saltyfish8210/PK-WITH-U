@@ -7,6 +7,6 @@ script = ExtResource("1_v162h")
 card_id = "portal"
 card_name = "传送门"
 card_type = 2
-card_effect = "当该牌在你手牌中，给你这张牌的玩家获得你在 知识 和 快乐 上的变化"
+card_effect = "当该牌在你手牌中，给你这张牌的玩家获得你在知识和快乐上的变化"
 card_cost = 1
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

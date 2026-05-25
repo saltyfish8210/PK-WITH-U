@@ -37,8 +37,8 @@ var _tab_pressed: bool = false
 var _space_pressed: bool = false
 
 func _ready() -> void:
-	card_confirm_button.text = "Confirm"
-	player_confirm_button.text = "Confirm"
+	card_confirm_button.text = "确认"
+	player_confirm_button.text = "确认"
 	add_to_group("board")
 	player_avatar.add_to_group("local_avatar")
 	turn_manager.add_to_group("turn_manager")
@@ -397,15 +397,15 @@ func _show_tutorial() -> void:
 在游戏开始时，你需要选择你的 初始游戏（限选1个），
 在回合开始时，你需要选择你本回合的设施（限选3个），设施会决定你本回合的牌组
 每个行动阶段，玩家根据随机数决定行动顺序，依序抽牌、打牌。
-[color=#FFD250]点击卡牌[/color]即可选取，再点击 [color=#FFD250]未名湖[/color] 即可打出。
-按下 [color=#87CEEB]Tab[/color] 键可查看 玩家信息（游戏进度，能力进度，所处状态，所处事件，抽牌堆卡牌）。
-按下 [color=#87CEEB]Space[/color] 键可查看 通用信息（游戏与设施介绍）。
+点击卡牌即可选取，再点击 未名湖 即可打出。
+按下 Tab 键可查看 玩家信息（游戏进度，能力进度，所处状态，所处事件，抽牌堆卡牌）。
+按下 Space 键可查看 通用信息（游戏与设施介绍）。
 
 [font_size=18]2. 各项属性：[/font_size]
 知识 & 快乐：基础属性。回合开始时，为你提供 数值÷2 的知识/快乐牌。
 行动点数：基础资源，大多数卡牌打出时需要消耗。
 金钱：特殊资源，部分卡牌打出时需要消耗。
-回合结束时：奇数回合 知识、快乐 -1，偶数回合 -2。
+回合结束时： 知识、快乐 -2
 金钱每 4 回合 +2000。
 以上属性显示在玩家面板上，自上而下依次为：快乐 → 知识 → 行动点数 → 金钱。
 

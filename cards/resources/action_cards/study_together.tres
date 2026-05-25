@@ -6,7 +6,7 @@
 script = ExtResource("1_4nc16")
 card_id = "study_together"
 card_name = "共同学习"
-card_effect = "选择1名玩家，向其抽牌堆顶部放入1张 接受共同学习"
+card_effect = "选择1名玩家，向其抽牌堆顶部放入1张接受共同学习"
 card_cost = 1
 effects = Array[Dictionary]([{
 "effects": [{

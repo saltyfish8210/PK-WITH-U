@@ -4,9 +4,9 @@ const MAX_FACILITY_SELECTION: int = 3
 
 const FACILITY_IDS: Array[String] = ["library", "teaching_building", "canteen", "dormitory", "playground", "baijiang", "weiming"]
 
-const FOUR_FACILITY_IDS: Array[String] = ["canteen", "baijiang", "dormitory", "weiming"]
+const FOUR_FACILITY_IDS: Array[String] = ["canteen", "baijiang", "dormitory", "weiming", "playground"]
 
-const SIX_FACILITY_IDS: Array[String] = ["teaching_building", "playground", "library"]
+const SIX_FACILITY_IDS: Array[String] = ["teaching_building", "library"]
 
 const FACILITY_NAMES = {
 	"library": "图书馆",
@@ -68,9 +68,9 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 				pool.append_array(_repeat("crowding", 4))
 				pool.append_array(_repeat("meditation", 2))
 			"canteen":
-				pool.append_array(_repeat("simple_meal", 6))
-				pool.append_array(_repeat("good_meal", 2))
-				pool.append_array(_repeat("crowding", 12))
+				pool.append_array(_repeat("simple_meal", 7))
+				pool.append_array(_repeat("good_meal", 3))
+				pool.append_array(_repeat("crowding", 10))
 			"dormitory":
 				pool.append_array(_repeat("stay_up", 1))
 				pool.append_array(_repeat("early_sleep", 1))

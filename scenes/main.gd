@@ -4,6 +4,7 @@ enum UIState { ENTRANCE, LOBBY, BOARD, BACKEND }
 
 @export var entrance: Control
 @export var lobby: Control
+@export var loading: ColorRect
 
 var enet = ENetMultiplayerPeer.new()
 var my_id: int = 0
@@ -12,6 +13,8 @@ var state: UIState
 
 func _ready() -> void:
 	_apply_window_scaling()
+	if loading:
+		loading.hide()
 	if OS.has_feature("dedicated_server"):
 		_on_entrance_create_server()
 	else:
@@ -109,6 +112,7 @@ func create_game_world() -> void:
 	entrance.hide()
 	lobby.hide()
 	if multiplayer.is_server() and OS.has_feature("dedicated_server"):
+		loading.show()
 		var board_scene = load("res://scenes/board/board.tscn")
 		game_board = board_scene.instantiate()
 		add_child(game_board)
@@ -121,12 +125,16 @@ func create_game_world() -> void:
 		state = UIState.BACKEND
 		
 	else:
+		loading.show()
 		var board_scene = load("res://scenes/board/board.tscn")
 		game_board = board_scene.instantiate()
 		# game_world.player_a/b/c/d_id = ...3
 		# game_world.player_role = enum {PLAYER.A/B/C/D}
 		add_child(game_board)
 		state = UIState.BOARD
+		await get_tree().create_timer(1.2).timeout
+		if not multiplayer.is_server():
+			loading.hide()
 
 #region Multiplayer Signals
 func _mtp_server_connect_signals() -> void:

@@ -8,13 +8,13 @@ var _font: Font = load("res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf")
 
 # ---------- 设施描述 ----------
 const FACILITY_DESCRIPTIONS = {
-	"library": "自学，共同学习，冥想和大量拥挤",
-	"canteen": "各色饭菜，大量拥挤",
-	"dormitory": "早睡，熬夜，点外卖，自学，冥想和大量闲谈",
-	"teaching_building": "自学，共同学习，冥想和少量拥挤",
-	"playground": "是接力跑的时候了，另有跑步和散步",
-	"baijiang": "真能抢到票吗",
-	"weiming": "湖底潜藏着秘密......你别真潜下去啊"
+	"library": "自学，较多共同学习，冥想和较多拥挤 （抽6）",
+	"canteen": "各色饭菜，大量拥挤 （抽4）",
+	"dormitory": "早睡，熬夜，点外卖，自学，冥想和大量闲谈 （抽4）",
+	"teaching_building": "自学，较多共同学习，冥想和较少拥挤 （抽6）",
+	"playground": "是接力跑的时候了，另有跑步和散步 （抽4）",
+	"baijiang": "真能抢到票吗 （抽4）",
+	"weiming": "湖底潜藏着秘密......你别真潜下去啊 （抽4）"
 }
 
 # ---------- 游戏描述 ----------

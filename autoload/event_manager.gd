@@ -62,7 +62,7 @@ var fixed_events: Array[Dictionary] = [
 		"id": "spring_sale",
 		"name": "春促",
 		"type": "fixed",
-		"trigger_round": 6,
+		"trigger_round": 7,
 		"duration": 2,
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "spring_sale", "count": 1 }
@@ -234,12 +234,12 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 						var base = pdata.knowledge
 						if AbilityManager.is_ability_active(avatar, "bear_wisdom"):
 							base = pdata.happiness
-						var bonus = int(base / denom)
+						var bonus = float(base / denom)
 						pdata.multiply_satisfaction(bonus)
 				elif expr.begins_with("mileage /"):
 					var denom = float(expr.trim_prefix("mileage /").strip_edges())
 					if denom > 0:
-						var bonus = int(pdata.mileage / denom)
+						var bonus = float(pdata.mileage / denom)
 						pdata.multiply_satisfaction(bonus)
 			"init_mileage":
 				pdata.mileage = 0

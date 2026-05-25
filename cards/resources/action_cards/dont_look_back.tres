@@ -6,7 +6,7 @@
 script = ExtResource("1_anbg3")
 card_id = "dont_look_back"
 card_name = "别回头"
-card_effect = "快乐+1；选择一名玩家，向其抽牌堆顶部放入1张 回头"
+card_effect = "快乐+1；选择1名玩家，向其抽牌堆顶部放入1张回头"
 card_cost = 1
 effects = Array[Dictionary]([{
 "effects": [{

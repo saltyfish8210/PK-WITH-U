@@ -6,7 +6,7 @@
 script = ExtResource("1_a14pn")
 card_id = "running"
 card_name = "跑步"
-card_effect = "里程增加10km，健康身体 进度+1"
+card_effect = "里程增加10km，健康身体进度+1"
 card_cost = 3
 effects = Array[Dictionary]([{
 "type": "modify_mileage",

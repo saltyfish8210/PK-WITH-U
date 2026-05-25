@@ -6,7 +6,7 @@
 script = ExtResource("1_q44ll")
 card_id = "play_sf6"
 card_name = "玩街霸6"
-card_effect = "消耗牌库中所有对应呼唤，获胜后获得1张 舒爽，快乐+1；否则获得1张 红温"
+card_effect = "消耗牌库中所有对应呼唤，获胜后获得1张舒爽，快乐+1；否则获得1张红温"
 card_cost = 1
 effects = Array[Dictionary]([{
 "card_id": "call_of_sf6",

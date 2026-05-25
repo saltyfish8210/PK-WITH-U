@@ -6,7 +6,7 @@
 script = ExtResource("1_mt07g")
 card_id = "accept_play_portal2_together"
 card_name = "接受联机玩传送门2"
-card_effect = "快乐+1;给你这张牌的玩家 快乐+1"
+card_effect = "快乐+1;给你这张牌的玩家快乐+1"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

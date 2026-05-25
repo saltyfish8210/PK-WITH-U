@@ -6,7 +6,7 @@
 script = ExtResource("1_2au1s")
 card_id = "early_sleep"
 card_name = "早睡"
-card_effect = "下回合你的 拥挤 变化为 通畅，本回合无法打出 熬夜"
+card_effect = "下回合你的拥挤变化为通畅，本回合无法打出熬夜，早鸟进度+1"
 card_cost = 1
 effects = Array[Dictionary]([{
 "status": "early_sleep",

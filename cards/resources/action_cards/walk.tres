@@ -6,7 +6,7 @@
 script = ExtResource("1_w2p5o")
 card_id = "walk"
 card_name = "散步/硬走"
-card_effect = "散步：快乐+1；春天 状态下，告别单身 进度+0或+1  (50%)"
+card_effect = "散步：快乐+1；春天状态下，告别单身进度+0或+1"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

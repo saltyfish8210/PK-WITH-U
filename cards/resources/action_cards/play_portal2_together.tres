@@ -6,7 +6,7 @@
 script = ExtResource("1_3b6sw")
 card_id = "play_portal2_together"
 card_name = "联机玩传送门2"
-card_effect = "消耗牌库中所有对应呼唤，选择1名玩家，向其抽牌堆顶部放入1张 接受联机玩传送门2，向所有玩家抽牌堆放入1张 传送门"
+card_effect = "消耗牌库中所有对应呼唤，选择1名玩家，向其抽牌堆顶部放入1张接受联机玩传送门2，向所有玩家抽牌堆放入1张传送门"
 card_cost = 1
 effects = Array[Dictionary]([{
 "card_id": "call_of_portal2",

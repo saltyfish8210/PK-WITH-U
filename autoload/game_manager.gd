@@ -101,12 +101,12 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 	for game_id in avatar.player_data.owned_games:
 		# 每个游戏每回合添加 1 张“游戏的呼唤”和 2 张“玩游戏”
 		if game_id in Single_GAME_IDS:
-			if avatar.player_data.played_games[game_id] >= 0:
+			if avatar.player_data.played_games[game_id] > 0:
 				ids.append("call_of_" + game_id)
 			ids.append("play_" + game_id)
 			ids.append("play_" + game_id)
 		if game_id in Multi_GAME_IDS:
-			if avatar.player_data.played_games[game_id] >= 0:
+			if avatar.player_data.played_games[game_id] > 0:
 				ids.append("call_of_" + game_id)
 			ids.append("play_" + game_id + "_together")
 			ids.append("play_" + game_id)

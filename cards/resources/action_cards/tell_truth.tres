@@ -6,7 +6,7 @@
 script = ExtResource("1_p8b03")
 card_id = "tell_truth"
 card_name = "告知真相"
-card_effect = "选择1名玩家，使其 世界的真相 进度 + 2"
+card_effect = "选择1名玩家，使其世界的真相进度 + 2，快乐-1"
 card_cost = 2
 effects = Array[Dictionary]([{
 "effects": [{
@@ -14,5 +14,8 @@ effects = Array[Dictionary]([{
 "type": "progress_ability"
 }],
 "type": "select_player"
+}, {
+"type": "modify_happiness",
+"value": -1
 }])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"

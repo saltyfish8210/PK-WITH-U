@@ -6,7 +6,7 @@
 script = ExtResource("1_35ft6")
 card_id = "feim_zii_gron"
 card_name = "幻灵虚化 Feim Zii Gron"
-card_effect = "进入 免疫目标 状态；下次行动前，你无法被其他玩家选中"
+card_effect = "进入免疫目标状态：下次行动前，你无法被其他玩家选中"
 effects = Array[Dictionary]([{
 "status": "immune_to_target",
 "type": "set_status",

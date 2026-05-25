@@ -4,14 +4,21 @@
 [ext_resource type="PackedScene" uid="uid://qqr31gwogfkg" path="res://scenes/entrance/entrance.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://27vrxpafci8i" path="res://scenes/lobby/lobby.tscn" id="3_tbgi4"]
 
-[node name="Manager" type="Node" unique_id=1304836091 node_paths=PackedStringArray("entrance", "lobby")]
+[node name="Manager" type="Node" unique_id=1304836091 node_paths=PackedStringArray("entrance", "lobby", "loading")]
 script = ExtResource("1_sugp2")
 entrance = NodePath("Entrance")
 lobby = NodePath("Lobby")
+loading = NodePath("ColorRect")
 
 [node name="Entrance" parent="." unique_id=1038494615 instance=ExtResource("2_jyhfs")]
 
 [node name="Lobby" parent="." unique_id=1343292930 instance=ExtResource("3_tbgi4")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=404094965]
+visible = false
+z_index = 10
+offset_right = 1279.0
+offset_bottom = 722.0
 
 [connection signal="cancel_join" from="Entrance" to="." method="_on_entrance_cancel_join"]
 [connection signal="create_server" from="Entrance" to="." method="_on_entrance_create_server"]

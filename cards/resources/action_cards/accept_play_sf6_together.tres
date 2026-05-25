@@ -6,7 +6,7 @@
 script = ExtResource("1_rbxym")
 card_id = "accept_play_sf6_together"
 card_name = "接受联机玩街霸6"
-card_effect = "游戏的呼唤；快乐+1;给你这张牌的玩家 快乐+1，赢家获得 舒爽，输家获得 红温"
+card_effect = "游戏的呼唤；快乐+1;给你这张牌的玩家快乐+1，赢家获得舒爽，输家获得红温"
 card_cost = 1
 effects = Array[Dictionary]([{
 "type": "modify_happiness",

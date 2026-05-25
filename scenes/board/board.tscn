@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://uxefa4daopgk"]
 
 [ext_resource type="Script" uid="uid://grsav6158ryt" path="res://scenes/board/board.gd" id="1_w0prs"]
-[ext_resource type="Texture2D" uid="uid://cfm7nkw5yujc4" path="res://art/早晨背景.png" id="2_0avwi"]
+[ext_resource type="Texture2D" uid="uid://bg6y2j1x30ryo" path="res://art/早晨背景.png" id="2_0avwi"]
 [ext_resource type="Texture2D" uid="uid://bx4xi3pbl14dc" path="res://assets/img/widget/sun.png" id="2_hxlvt"]
 [ext_resource type="Texture2D" uid="uid://cs7771xmkbidr" path="res://assets/img/widget/moon.png" id="3_dj4mb"]
 [ext_resource type="Texture2D" uid="uid://cy3wcnjnlyqwg" path="res://assets/img/widget/star.png" id="4_kug5n"]
@@ -23,13 +23,16 @@
 [ext_resource type="Script" uid="uid://dkx1yr88glhc6" path="res://scenes/board/tutorial_panel.gd" id="17_vq54c"]
 [ext_resource type="PackedScene" uid="uid://cv4e7ad7dgcyl" path="res://scenes/hud/hud.tscn" id="18_bo4hw"]
 [ext_resource type="Script" uid="uid://dd5fu2sqghajf" path="res://scenes/board/general_info_panel.gd" id="18_s0ety"]
-[ext_resource type="Texture2D" uid="uid://cwm1hrujjnuc2" path="res://art/早晨.png" id="21_0t3ev"]
-[ext_resource type="Texture2D" uid="uid://bl0o7xtdmeix" path="res://art/下午.png" id="22_s0ety"]
-[ext_resource type="Texture2D" uid="uid://ducxaenbnut4b" path="res://art/夜晚.png" id="23_0avwi"]
-[ext_resource type="Texture2D" uid="uid://dr7e1rj0g0o3p" path="res://art/午夜.png" id="24_jhx4t"]
-[ext_resource type="Texture2D" uid="uid://cljt7wxocwa2f" path="res://art/下午背景.png" id="27_x4jil"]
-[ext_resource type="Texture2D" uid="uid://cu7ftq8v3jsl0" path="res://art/夜晚背景.png" id="28_x2ryx"]
-[ext_resource type="Texture2D" uid="uid://rcwioqsh8f3d" path="res://art/午夜背景.png" id="29_mvawi"]
+[ext_resource type="Texture2D" uid="uid://dndmxmcxsrfbh" path="res://art/早晨.png" id="21_0t3ev"]
+[ext_resource type="Script" uid="uid://sanowy612mll" path="res://scenes/board/floating_icons_manager.gd" id="21_x2ryx"]
+[ext_resource type="Texture2D" uid="uid://noxdsr80n7dr" path="res://art/知识.png" id="22_kg2b1"]
+[ext_resource type="Texture2D" uid="uid://bek4w1mxcp5bg" path="res://art/下午.png" id="22_s0ety"]
+[ext_resource type="Texture2D" uid="uid://cr5p31dhq74dv" path="res://art/夜晚.png" id="23_0avwi"]
+[ext_resource type="Texture2D" uid="uid://drvm1bqv2w80v" path="res://art/快乐.png" id="23_pxvym"]
+[ext_resource type="Texture2D" uid="uid://dpbk0r7flvsnj" path="res://art/午夜.png" id="24_jhx4t"]
+[ext_resource type="Texture2D" uid="uid://ciilgpsgwx2gv" path="res://art/下午背景.png" id="27_x4jil"]
+[ext_resource type="Texture2D" uid="uid://be4aq32xdtqjl" path="res://art/夜晚背景.png" id="28_x2ryx"]
+[ext_resource type="Texture2D" uid="uid://c11toe4cj53js" path="res://art/午夜背景.png" id="29_mvawi"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0avwi"]
 
@@ -725,7 +728,6 @@ layout_mode = 2
 text = "确认"
 
 [node name="GameResultUI" type="Control" parent="MarginContainer" unique_id=1195223064 node_paths=PackedStringArray("rank_container", "graph_area")]
-visible = false
 z_index = 5
 layout_mode = 2
 script = ExtResource("15_bo4hw")
@@ -737,17 +739,19 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.99500006
 anchor_bottom = 0.99700004
-offset_right = 0.29992676
-offset_bottom = 0.1539917
+offset_left = 85.0
+offset_top = 110.0
+offset_right = -839.6001
+offset_bottom = -123.86401
 
 [node name="GraphArea" type="Control" parent="MarginContainer/GameResultUI" unique_id=693868343]
 anchors_preset = 0
-offset_left = 320.0
-offset_top = 329.0
-offset_right = 942.0
-offset_bottom = 592.0
+offset_left = 468.0
+offset_top = 124.0
+offset_right = 1247.0
+offset_bottom = 573.0
 
-[node name="PlayerInfoPanel" type="Control" parent="MarginContainer" unique_id=1991491005 node_paths=PackedStringArray("game_list", "ability_list", "status_list", "event_list", "draw_pile_list")]
+[node name="PlayerInfoPanel" type="Control" parent="MarginContainer" unique_id=1991491005 node_paths=PackedStringArray("game_list", "ability_list", "status_list", "event_list", "draw_pile_list", "other_stats_list")]
 visible = false
 z_index = 5
 layout_mode = 2
@@ -758,6 +762,7 @@ ability_list = NodePath("ScrollContainer/VBoxContainer/AbilityContainer")
 status_list = NodePath("ScrollContainer/VBoxContainer/StatusContainer")
 event_list = NodePath("ScrollContainer/VBoxContainer/EventContainer")
 draw_pile_list = NodePath("ScrollContainer/VBoxContainer/DrawContainer")
+other_stats_list = NodePath("ScrollContainer/VBoxContainer/OtherStatsContainer")
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer/PlayerInfoPanel" unique_id=1770345268]
 layout_mode = 0
@@ -795,6 +800,16 @@ text = "
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=453833352]
+layout_mode = 2
+
+[node name="OtherStatsLabel" type="Label" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=1594370761]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
+theme_override_font_sizes/font_size = 20
+text = "  其他属性"
+
+[node name="OtherStatsContainer" type="VBoxContainer" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=1633292097]
 layout_mode = 2
 
 [node name="GameLabel" type="Label" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=39155614]
@@ -982,6 +997,14 @@ text = "  所有设施"
 
 [node name="FacilityContainer" type="VBoxContainer" parent="MarginContainer/GeneralInfoPanel/ScrollContainer/VBoxContainer" unique_id=448204470]
 layout_mode = 2
+
+[node name="FloatingIconsManager" type="Control" parent="MarginContainer" unique_id=1784643114]
+z_index = 100
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("21_x2ryx")
+knowledge_texture = ExtResource("22_kg2b1")
+happiness_texture = ExtResource("23_pxvym")
 
 [node name="TestCardDeckManager" type="Node" parent="." unique_id=1795604600]
 script = ExtResource("11_j2n54")

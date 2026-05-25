@@ -12,4 +12,5 @@ effects = Array[Dictionary]([{
 "game_id": "bd3",
 "type": "add_game"
 }])
+tags = Array[String](["buy_game"])
 metadata/_custom_type_script = "uid://dcydhh65r5jnx"
