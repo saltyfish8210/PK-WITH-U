@@ -84,7 +84,7 @@ func _ready() -> void:
 			others_avatar[i].modulate.a = 1.0
 			sync_avatar[others[i]] = others_avatar[i]
 
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.2).timeout
 
 	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
 	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
