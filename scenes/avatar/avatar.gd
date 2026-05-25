@@ -254,7 +254,6 @@ func _on_avatar_button_pressed() -> void:
 	Bus.avatar_button_pressed.emit(self)
 
 func _on_avatar_button_mouse_entered() -> void:
-	print("entered")
 	background_light.modulate.a = 1.0
 
 func _on_avatar_button_mouse_exited() -> void:

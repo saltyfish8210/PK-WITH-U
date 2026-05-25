@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://by7ks2mqfpg8" path="res://scenes/hud/panel/panel_ui.tscn" id="4_0bx4p"]
 [ext_resource type="PackedScene" uid="uid://c31ua0hg2n443" path="res://scenes/hud/arrow/arrow.tscn" id="5_mgtrf"]
 
-[node name="HUD" type="Control" unique_id=1995821255 node_paths=PackedStringArray("top_hint_text", "bottom_hint_text")]
+[node name="HUD" type="Control" unique_id=1995821255 node_paths=PackedStringArray("top_hint_text", "bottom_hint_text", "top_timer", "bottom_timer")]
 z_index = 999
 layout_mode = 3
 anchors_preset = 15
@@ -18,6 +18,8 @@ mouse_filter = 2
 script = ExtResource("1_48c2t")
 top_hint_text = NodePath("TopHintText")
 bottom_hint_text = NodePath("BottomHintText")
+top_timer = NodePath("TopTimer")
+bottom_timer = NodePath("BottomTimer")
 
 [node name="TopHintText" type="Label" parent="." unique_id=1560852707]
 layout_mode = 0
@@ -82,3 +84,10 @@ offset_right = 640.0
 offset_bottom = 560.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="TopTimer" type="Timer" parent="." unique_id=861991062]
+
+[node name="BottomTimer" type="Timer" parent="." unique_id=323554759]
+
+[connection signal="timeout" from="TopTimer" to="." method="_on_top_timer_timeout"]
+[connection signal="timeout" from="BottomTimer" to="." method="_on_bottom_timer_timeout"]

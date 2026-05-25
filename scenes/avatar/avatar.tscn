@@ -26,8 +26,7 @@ status_manager = NodePath("StatusManager")
 
 [node name="BackgroundLight" type="Panel" parent="BGlightNode" unique_id=1678581679]
 modulate = Color(1, 1, 1, 0)
-offset_left = -14.0
-offset_right = 207.0
+offset_right = 190.0
 offset_bottom = 165.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_1qfub")
 

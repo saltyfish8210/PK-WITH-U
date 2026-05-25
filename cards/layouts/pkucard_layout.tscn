@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jlqkthffcy0d" path="res://cards/layouts/pkucard_layout.gd" id="1_ni5j5"]
 [ext_resource type="Texture2D" uid="uid://bpxde0rvqrubh" path="res://art/正面.png" id="2_631qy"]
+[ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="2_j1lac"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0a68r"]
 bg_color = Color(0, 0.72156864, 0.3019608, 0.4862745)
@@ -48,9 +49,9 @@ offset_top = 24.0
 offset_right = 139.0
 offset_bottom = 73.0
 theme_override_constants/line_spacing = -5
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("2_j1lac")
+theme_override_font_sizes/font_size = 16
 text = "中文"
-horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="TextureRect" type="TextureRect" parent="SubViewport" unique_id=1213004655]
@@ -80,7 +81,9 @@ offset_left = 17.0
 offset_top = 139.0
 offset_right = 133.0
 offset_bottom = 198.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = -3
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("2_j1lac")
+theme_override_font_sizes/font_size = 12
 text = "效果"
 autowrap_mode = 3
