@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://by7ks2mqfpg8"]
+
+[ext_resource type="FontFile" uid="uid://cdj8ulmslfacw" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf" id="1_6qrn8"]
+[ext_resource type="Script" uid="uid://cpxl6f5qlcy45" path="res://scenes/hud/panel/panel_ui.gd" id="1_ms8uw"]
+
+[node name="PanelUI" type="Control" unique_id=241910395 node_paths=PackedStringArray("tutorial_content", "tutorial_label", "player_info_content", "game_list", "ability_list", "status_list", "event_list", "draw_pile_list", "confirm_button")]
+custom_minimum_size = Vector2(740, 410)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ms8uw")
+tutorial_content = NodePath("MarginContainer/VBoxContainer/TutorialContent")
+tutorial_label = NodePath("MarginContainer/VBoxContainer/TutorialContent/RichTextLabel")
+player_info_content = NodePath("MarginContainer/VBoxContainer/PlayerInfoContent")
+game_list = NodePath("MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/GameSection/GameList")
+ability_list = NodePath("MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/AbilitySection/AbilityList")
+status_list = NodePath("MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/StatusSection/StatusList")
+event_list = NodePath("MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/EventSection/EventList")
+draw_pile_list = NodePath("MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/DrawPileSection/DrawPileList")
+confirm_button = NodePath("MarginContainer/VBoxContainer/ConfirmButton")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=169457101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.41798228, 0.2717904, 0.28995723, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1015800813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1336557581]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TutorialContent" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1662646867]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TutorialContent" unique_id=1308966289]
+custom_minimum_size = Vector2(660, 300)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_6qrn8")
+theme_override_fonts/bold_font = ExtResource("1_6qrn8")
+bbcode_enabled = true
+text = "[center][font_size=22][b]新手教程[/b][/font_size][/center]
+
+[font_size=16][b][color=#FFB74D]1. 游戏流程[/color][/b][/font_size]
+[color=#BDBDBD]游戏为16个回合，每个回合分为早、中、晚这3个行动阶段，
+在每个行动阶段，玩家根据随机数决定行动顺序，依据行动顺序抽牌打牌[/color]
+
+[font_size=16][b][color=#4FC3F7]2. 属性[/color][/b][/font_size]
+[color=#BDBDBD]知识、快乐为基础属性，在回合开始时，为你提供其数值/2的 知识/快乐 卡牌。
+行动点数为基础资源，大多数卡牌打出时需要消耗行动点数，
+金钱为特殊资源，部分卡牌打出时需要消耗金钱，
+回合结束时，知识、快乐奇数回合-1，偶数回合-2，
+金钱每4个回合+2000[/color]
+
+[font_size=16][b][color=#81C784]3. 满足度[/color][/b][/font_size]
+[color=#BDBDBD]满足度是游戏评分，受多种因素影响，
+主要在你通关游戏，
+和每个回合结束时根据你当时的 快乐值 获得，
+计算公式为 [b]+= 10 * 通关该游戏所需次数， += 5 * 快乐值[/b][/color]"
+
+[node name="PlayerInfoContent" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=445632389]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InfoVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent" unique_id=331404211]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GameSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox" unique_id=1283000023]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/GameSection" unique_id=489687434]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6qrn8")
+text = "游戏进度"
+
+[node name="GameList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/GameSection" unique_id=1420268693]
+layout_mode = 2
+
+[node name="AbilitySection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox" unique_id=1705724474]
+layout_mode = 2
+
+[node name="AbilityTitle" type="Label" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/AbilitySection" unique_id=422726163]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6qrn8")
+text = "能力"
+
+[node name="AbilityList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/AbilitySection" unique_id=1067145206]
+layout_mode = 2
+
+[node name="StatusSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox" unique_id=97965097]
+layout_mode = 2
+
+[node name="StatusTitle" type="Label" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/StatusSection" unique_id=1855297696]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6qrn8")
+text = "状态"
+
+[node name="StatusList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/StatusSection" unique_id=374756910]
+layout_mode = 2
+
+[node name="EventSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox" unique_id=395880580]
+layout_mode = 2
+
+[node name="EventTitle" type="Label" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/EventSection" unique_id=1768930146]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6qrn8")
+text = "全局事件"
+
+[node name="EventList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/EventSection" unique_id=996150880]
+layout_mode = 2
+
+[node name="DrawPileSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox" unique_id=558265184]
+layout_mode = 2
+
+[node name="DrawPileTitle" type="Label" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/DrawPileSection" unique_id=1815841636]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6qrn8")
+text = "抽牌堆"
+
+[node name="DrawPileList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PlayerInfoContent/InfoVBox/DrawPileSection" unique_id=137499045]
+layout_mode = 2
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1715968958]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6qrn8")
+theme_override_font_sizes/font_size = 28
+text = "确认"
+flat = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]

@@ -179,7 +179,7 @@ static func get_event_cards_for_player(avatar: Avatar) -> Array[String]:
 				if not pool_ids.is_empty():
 					# 过滤掉玩家已拥有的游戏对应的购买卡
 					var filtered_ids: Array[String] = []
-					var owned_games = avatar.player_data.owned_games
+					var owned_games = avatar.owned_games
 					for card_id in pool_ids:
 						if card_id.begins_with("buy_"):
 							var game_id = card_id.trim_prefix("buy_")
@@ -200,7 +200,7 @@ static func get_event_cards_for_player(avatar: Avatar) -> Array[String]:
 
 ## 执行效果列表（属性修改、特殊效果）
 func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
-	var pdata = avatar.player_data
+	var pdata = avatar
 	if not pdata:
 		return
 
@@ -261,7 +261,7 @@ func _apply_non_draw_effects(avatar: Avatar, effects: Array) -> void:
 						break
 				if chosen_key.is_empty(): return
 	# 设置状态（通过 status_manager 以自动同步到服务器）
-				var sm = avatar.card_manager.status_manager if avatar.card_manager else null
+				var sm = avatar.status_manager if avatar else null
 				if sm:
 					sm.change_player_status(chosen_key, duration)
 			# 其他类型...

@@ -57,5 +57,4 @@ func _on_game_toggled(pressed: bool, game_id: String) -> void:
 
 func _on_confirm() -> void:
 	hide()
-	Events.update_hud_hint_text.emit("等待其他玩家选择游戏")
 	GameManager.submit_choices(_selected_ids)

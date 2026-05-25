@@ -58,5 +58,4 @@ func _on_facility_toggled(button_pressed: bool, facility_id: String) -> void:
 
 func _on_confirm() -> void:
 	hide()
-	Events.update_hud_hint_text.emit("等待其他玩家选择设施")
 	FacilityManager.submit_choices(_selected_ids)

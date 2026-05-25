@@ -19,12 +19,12 @@ config/icon="res://icon.svg"
 
 CG="*uid://di2oxtaq5vhmh"
 Global="*uid://7j4ot8jqi2hu"
-IdName="*uid://3rt6dkyhlfw8"
-Events="*uid://c7wrhi0jws443"
-FacilityManager="*uid://bll6membo7r5h"
+Bus="*uid://c7wrhi0jws443"
+NameId="*uid://3rt6dkyhlfw8"
 AbilityManager="*uid://b4mp4hp7smxld"
-EventManager="*uid://yulr57le4vj5"
 GameManager="*uid://cccstpu33akk3"
+FacilityManager="*uid://bll6membo7r5h"
+EventManager="*uid://yulr57le4vj5"
 
 [display]
 

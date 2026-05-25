@@ -33,22 +33,21 @@ const ACTION_STATUS = ["walk", "chat", "short_action_roll_bonus", "immune_to_tar
 const ROUND_STATUS = ["stay_up", "study_alone", "game_alone"]
 
 @export var avatar: Avatar
-@export var data: PlayerData
 
 func change_player_status(type: String, i: int) -> void:
-	data.statuses[type] = data.statuses.get(type, 0) + i
-	if data.statuses[type] < 0:
-		data.statuses[type] = 0
-	print("%s in %s: %d"% [data.player_name, type, data.statuses[type]])
+	avatar.statuses[type] = avatar.statuses.get(type, 0) + i
+	if avatar.statuses[type] < 0:
+		avatar.statuses[type] = 0
+	print("%s in %s: %d"% [avatar.player_name, type, avatar.statuses[type]])
 	var tm = get_tree().get_first_node_in_group("turn_manager")
 	if tm:
-		tm.player_statuses[IdName.local_player_id] = data.statuses.duplicate()
-		tm.rpc_update_status.rpc(data.statuses.duplicate())
+		tm.player_statuses[NameId.local_player_id] = avatar.statuses.duplicate()
+		tm.rpc_update_status.rpc(avatar.statuses.duplicate())
 
 func tick_statuses() -> void:
-	for key in data.statuses.keys():
+	for key in avatar.statuses.keys():
 		if key in ROUND_STATUS:
 			change_player_status(key, -100)
-		var value = data.statuses[key]
+		var value = avatar.statuses[key]
 		if value > 0:
 			change_player_status(key, -1)
