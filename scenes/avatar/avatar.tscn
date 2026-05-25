@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bisowcucn1ytr" path="res://scenes/avatar/avatar.gd" id="1_e5oh2"]
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="1_l64a6"]
-[ext_resource type="Texture2D" uid="uid://g4n5xuxken4y" path="res://art/临时头像.png" id="2_kodwf"]
+[ext_resource type="Texture2D" uid="uid://cqexvtiwwbbct" path="res://art/头像.png" id="2_kodwf"]
 [ext_resource type="Texture2D" uid="uid://drvm1bqv2w80v" path="res://art/快乐.png" id="4_sr5dw"]
 [ext_resource type="Texture2D" uid="uid://noxdsr80n7dr" path="res://art/知识.png" id="5_trbyi"]
 [ext_resource type="Texture2D" uid="uid://b61pb4r12ysix" path="res://art/行动点数.png" id="6_jnvkr"]
