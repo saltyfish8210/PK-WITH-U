@@ -223,7 +223,7 @@ func end_turn():
 	# 接口：处理回合结束效果（增减属性等）
 	process_turn_end_effects.rpc(current_round)
 
-	if current_round >= 2:
+	if current_round >= 16:
 		end_game()
 	else:
 		current_round += 1
