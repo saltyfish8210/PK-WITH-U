@@ -64,11 +64,12 @@ expand_mode = 1
 [node name="CostLabel" type="Label" parent="SubViewport" unique_id=1377603267]
 unique_name_in_owner = true
 z_index = 1
-offset_left = 5.0
-offset_top = 4.0
-offset_right = 26.0
-offset_bottom = 49.0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 27.0
+offset_bottom = 54.0
 theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("2_j1lac")
 theme_override_font_sizes/font_size = 32
 text = "0"
 horizontal_alignment = 1

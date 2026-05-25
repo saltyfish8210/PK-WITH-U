@@ -20,7 +20,6 @@ enum Phase {
 @export var draw_pile: CardPile
 @export var drop_pile: CardPile
 @export var game_container: VBoxContainer
-@export var game_result_ui: GameResultUI 
 @export var round_label: Label
 @export var phase_texture: TextureRect
 @export var phasebg_texture: TextureRect
@@ -372,27 +371,6 @@ func _rpc_send_satisfaction_record(peer_id: int, record: Array) -> void:
 	_temp_satisfaction_records[peer_id] = record
 	if _temp_satisfaction_records.size() == players.size():
 		rpc("_rpc_display_game_results", _temp_satisfaction_records)
-
-@rpc("authority", "call_remote", "reliable")
-func _rpc_display_game_results(all_records: Dictionary) -> void:
-	# all_records: { peer_id: [round1_score, round2_score, ...], ... }
-	if not game_result_ui: return
-
-	# 计算最终得分（最后一回合）
-	var final_scores: Array = []
-	for pid in all_records:
-		var record: Array = all_records[pid]
-		var final = 0
-		if record.size() > 0:
-			final = record[-1]   # 最后一个元素
-		final_scores.append({
-			"peer": pid,
-			"score": final,
-			"name": NameId.players_name[pid]
-		})
-	final_scores.sort_custom(func(a, b): return a["score"] > b["score"])
-	game_container.hide()
-	game_result_ui.show_results(final_scores, all_records)
 
 # ---------- 辅助函数 ----------
 func enable_action_ui(enabled: bool) -> void:

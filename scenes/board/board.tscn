@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="11_j2n54"]
 [ext_resource type="Resource" uid="uid://d0uugxlfes3lp" path="res://cards/decks/library.tres" id="12_mvp8v"]
 [ext_resource type="Script" uid="uid://dy6aq445ux5gu" path="res://scenes/board/turn_manager.gd" id="13_hxlvt"]
-[ext_resource type="Script" uid="uid://b260lmvkqp651" path="res://scenes/board/game_result_ui.gd" id="15_bo4hw"]
 [ext_resource type="PackedScene" uid="uid://cv4e7ad7dgcyl" path="res://scenes/hud/hud.tscn" id="18_bo4hw"]
 [ext_resource type="Texture2D" uid="uid://cwm1hrujjnuc2" path="res://art/早晨.png" id="21_0t3ev"]
 [ext_resource type="Texture2D" uid="uid://bl0o7xtdmeix" path="res://art/下午.png" id="22_s0ety"]
@@ -465,6 +464,7 @@ theme_override_constants/separation = 12
 [node name="Header" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1020099286]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 28
 text = "选择卡牌"
 horizontal_alignment = 1
@@ -472,6 +472,7 @@ horizontal_alignment = 1
 [node name="Hint" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1412237706]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.24, 0.22, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 16
 text = "从手牌或从下面的列表中选择"
 horizontal_alignment = 1
@@ -498,35 +499,12 @@ custom_minimum_size = Vector2(132, 44)
 layout_mode = 2
 text = "确认"
 
-[node name="GameResultUI" type="Control" parent="MarginContainer" unique_id=1195223064 node_paths=PackedStringArray("rank_container", "graph_area")]
-visible = false
-z_index = 5
-layout_mode = 2
-script = ExtResource("15_bo4hw")
-rank_container = NodePath("RankContainer")
-graph_area = NodePath("GraphArea")
-
-[node name="RankContainer" type="VBoxContainer" parent="MarginContainer/GameResultUI" unique_id=469493870]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.99500006
-anchor_bottom = 0.99700004
-offset_right = 0.29992676
-offset_bottom = 0.1539917
-
-[node name="GraphArea" type="Control" parent="MarginContainer/GameResultUI" unique_id=693868343]
-anchors_preset = 0
-offset_left = 320.0
-offset_top = 329.0
-offset_right = 942.0
-offset_bottom = 592.0
-
 [node name="TestCardDeckManager" type="Node" parent="." unique_id=1795604600]
 script = ExtResource("11_j2n54")
 deck = ExtResource("12_mvp8v")
 metadata/_custom_type_script = "uid://bisyk4bowdvsf"
 
-[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile", "game_container", "game_result_ui", "round_label", "phase_texture", "phasebg_texture")]
+[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile", "game_container", "round_label", "phase_texture", "phasebg_texture")]
 script = ExtResource("13_hxlvt")
 player_avatar = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
 end_button = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton")
@@ -536,7 +514,6 @@ hand_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/HandMarginC
 draw_pile = NodePath("../MarginContainer/VBoxContainer/SelfContainer/DrawMarginContainer/DrawZonePanel/DrawPile")
 drop_pile = NodePath("../MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel/DropPile")
 game_container = NodePath("../MarginContainer/VBoxContainer")
-game_result_ui = NodePath("../MarginContainer/GameResultUI")
 round_label = NodePath("../MarginContainer/VBoxContainer/TopContainer/TurnIndicator/RoundLabel")
 phase_texture = NodePath("../MarginContainer/VBoxContainer/TopContainer/TurnIndicator/PhaseRect")
 phasebg_texture = NodePath("../TextureRect")

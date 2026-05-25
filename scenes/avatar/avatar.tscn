@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bisowcucn1ytr" path="res://scenes/avatar/avatar.gd" id="1_e5oh2"]
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="1_l64a6"]
-[ext_resource type="Texture2D" uid="uid://g4n5xuxken4y" path="res://art/临时头像.png" id="2_kodwf"]
+[ext_resource type="Texture2D" uid="uid://ca8hmib54v370" path="res://art/头像.png" id="2_kodwf"]
 [ext_resource type="Texture2D" uid="uid://drvm1bqv2w80v" path="res://art/快乐.png" id="4_sr5dw"]
 [ext_resource type="Texture2D" uid="uid://noxdsr80n7dr" path="res://art/知识.png" id="5_trbyi"]
 [ext_resource type="Texture2D" uid="uid://b61pb4r12ysix" path="res://art/行动点数.png" id="6_jnvkr"]
 [ext_resource type="Texture2D" uid="uid://bfs012x3iremw" path="res://art/金钱.png" id="7_av88a"]
-[ext_resource type="Script" uid="uid://cpu54qxwcf7xu" path="res://scenes/avatar/utils/card_manager.gd" id="9_wpnwg"]
+[ext_resource type="Script" uid="uid://cob5o7mjfmg20" path="res://scenes/avatar/utils/card_manager.gd" id="9_wpnwg"]
 [ext_resource type="Resource" uid="uid://fpehkbe160wp" path="res://cards/YardCards.tres" id="10_1qfub"]
-[ext_resource type="Script" uid="uid://do8u1c0oj8rrf" path="res://scenes/avatar/utils/status_manager.gd" id="11_sysro"]
+[ext_resource type="Script" uid="uid://cs1ulsv47l3tw" path="res://scenes/avatar/utils/status_manager.gd" id="11_sysro"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qfub"]
 bg_color = Color(0.78431374, 0.5019608, 0.61960787, 1)

@@ -18,13 +18,13 @@ config/icon="res://icon.svg"
 [autoload]
 
 CG="*uid://di2oxtaq5vhmh"
-Global="*uid://7j4ot8jqi2hu"
-Bus="*uid://c7wrhi0jws443"
-NameId="*uid://3rt6dkyhlfw8"
+Global="*uid://dnbmxn1r6ilit"
+NameId="*uid://ctlltwp3nfg3i"
+Bus="*uid://cggkuchxxyah6"
 AbilityManager="*uid://b4mp4hp7smxld"
-GameManager="*uid://cccstpu33akk3"
-FacilityManager="*uid://bll6membo7r5h"
-EventManager="*uid://yulr57le4vj5"
+EventManager="*uid://dcj0fj8pq7skm"
+FacilityManager="*uid://bg5qcixwu0cut"
+GameManager="*uid://wyokmdu7gnel"
 
 [display]
 

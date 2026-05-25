@@ -8,7 +8,6 @@ class_name Avatar extends Control
 @export var max_happiness: int = 8
 @export var initial_knowledge: int = 2
 @export var initial_happiness: int = 2
-@export var initial_health: int = 5
 @export var initial_money: int = 2000
 @export var knowledge_decay: int = 1
 @export var happiness_decay: int = 1
@@ -18,7 +17,6 @@ var player_id: int = -1
 var player_name: String = ""
 var knowledge: int = 0
 var happiness: int = 0
-var health: int = 0
 var money: int = 0
 var satisfaction: int = 0
 var actionpoint: int = 0
@@ -37,7 +35,6 @@ var statuses: Dictionary = {}
 
 signal knowledge_changed(new_value: int)
 signal happiness_changed(new_value: int)
-signal health_changed(new_value: int)
 signal money_changed(new_value: int)
 signal actionpoint_changed(new_value: int)
 signal satisfaction_changed(new_value: int)
@@ -64,11 +61,11 @@ func initialize() -> void:
 		player_id = NameId.local_player_id
 	if player_name == "":
 		player_name = NameId.local_player_name
-	modify_knowledge(initial_knowledge - knowledge)
-	modify_happiness(initial_happiness - happiness)
-	modify_money(initial_money - money)
-	modify_actionpoint(max_actionpoint - actionpoint)
-	health = initial_health
+	if player_id == NameId.local_player_id:
+		modify_knowledge(initial_knowledge - knowledge)
+		modify_happiness(initial_happiness - happiness)
+		modify_money(initial_money - money)
+		modify_actionpoint(max_actionpoint - actionpoint)
 	satisfaction = 0
 	next_action_actionpoint_bonus = 0
 	next_action_draw_bonus = 0
@@ -98,12 +95,6 @@ func modify_happiness(delta: int) -> void:
 		_portal_propagate("happiness", delta)
 		if player_id == NameId.local_player_id:
 			_sync_happiness.rpc(delta)
-
-func modify_health(delta: int) -> void:
-	if multiplayer.is_server():
-		return
-	health = maxi(health + delta, 0)
-	health_changed.emit(health)
 
 func modify_money(delta: int) -> void:
 	if multiplayer.is_server():
@@ -184,10 +175,6 @@ func rpc_modify_knowledge(value: int) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_happiness(value: int) -> void:
 	modify_happiness(value)
-
-@rpc("any_peer", "call_remote", "reliable")
-func rpc_modify_health(value: int) -> void:
-	modify_health(value)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_modify_money(value: int) -> void:
