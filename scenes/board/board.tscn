@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uxefa4daopgk"]
 
 [ext_resource type="Script" uid="uid://grsav6158ryt" path="res://scenes/board/board.gd" id="1_w0prs"]
+[ext_resource type="Texture2D" uid="uid://cfm7nkw5yujc4" path="res://art/早晨背景.png" id="2_0avwi"]
 [ext_resource type="Texture2D" uid="uid://bx4xi3pbl14dc" path="res://assets/img/widget/sun.png" id="2_hxlvt"]
 [ext_resource type="Texture2D" uid="uid://cs7771xmkbidr" path="res://assets/img/widget/moon.png" id="3_dj4mb"]
 [ext_resource type="Texture2D" uid="uid://cy3wcnjnlyqwg" path="res://assets/img/widget/star.png" id="4_kug5n"]
@@ -26,12 +27,11 @@
 [ext_resource type="Texture2D" uid="uid://bl0o7xtdmeix" path="res://art/下午.png" id="22_s0ety"]
 [ext_resource type="Texture2D" uid="uid://ducxaenbnut4b" path="res://art/夜晚.png" id="23_0avwi"]
 [ext_resource type="Texture2D" uid="uid://dr7e1rj0g0o3p" path="res://art/午夜.png" id="24_jhx4t"]
+[ext_resource type="Texture2D" uid="uid://cljt7wxocwa2f" path="res://art/下午背景.png" id="27_x4jil"]
+[ext_resource type="Texture2D" uid="uid://cu7ftq8v3jsl0" path="res://art/夜晚背景.png" id="28_x2ryx"]
+[ext_resource type="Texture2D" uid="uid://rcwioqsh8f3d" path="res://art/午夜背景.png" id="29_mvawi"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv4ni"]
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0avwi"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n230i"]
 
@@ -46,11 +46,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxjtj"]
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jhx4t"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wmvsh"]
 
@@ -69,6 +65,8 @@ corner_radius_bottom_left = 20
 [sub_resource type="Resource" id="Resource_ba0us"]
 script = ExtResource("10_jngt6")
 metadata/_custom_type_script = "uid://cle02hultetj5"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m0x5n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_scrim"]
 bg_color = Color(0.08, 0.09, 0.08, 0.38)
@@ -110,7 +108,16 @@ player_list = NodePath("MarginContainer/PlayerSelectionUI")
 player_vbox = NodePath("MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer")
 player_confirm_button = NodePath("MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer/Footer/ConfirmButton")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=91042510]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 1.0
+texture = ExtResource("2_0avwi")
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=579357866]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -124,23 +131,28 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -5.0
+offset_right = 5.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=534376356]
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 50
 
 [node name="TopContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1387006371]
 layout_mode = 2
 
 [node name="TurnIndicator" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopContainer" unique_id=93683875]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+alignment = 1
 
 [node name="RoundLabel" type="Label" parent="MarginContainer/VBoxContainer/TopContainer/TurnIndicator" unique_id=2064011821]
 visible = false
@@ -168,6 +180,7 @@ texture = ExtResource("4_kug5n")
 
 [node name="MidContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=326110676]
 layout_mode = 2
+theme_override_constants/separation = 40
 alignment = 1
 
 [node name="LeftContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MidContainer" unique_id=70367067]
@@ -176,6 +189,7 @@ theme_override_constants/margin_top = 100
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MidContainer/LeftContainer" unique_id=1947974481]
 layout_mode = 2
+size_flags_vertical = 0
 
 [node name="PlayerLeftAvatar" parent="MarginContainer/VBoxContainer/MidContainer/LeftContainer/VBoxContainer" unique_id=1568038150 instance=ExtResource("5_55xd5")]
 layout_mode = 2
@@ -190,7 +204,7 @@ theme_override_constants/margin_bottom = 105
 [node name="DropZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer" unique_id=1629670588]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fv4ni")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0avwi")
 
 [node name="DropPile" type="Panel" parent="MarginContainer/VBoxContainer/MidContainer/CenterContainer/DropZonePanel" unique_id=955733759]
 layout_mode = 1
@@ -221,16 +235,18 @@ flat = true
 [node name="RightContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MidContainer" unique_id=1892091276]
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MidContainer/RightContainer" unique_id=597040541]
 layout_mode = 2
-theme_override_constants/separation = 100
+theme_override_constants/separation = 15
 
 [node name="PlayerUpAvatar" parent="MarginContainer/VBoxContainer/MidContainer/RightContainer/VBoxContainer" unique_id=2062497607 instance=ExtResource("5_55xd5")]
 layout_mode = 2
 
 [node name="PlayerRightAvatar" parent="MarginContainer/VBoxContainer/MidContainer/RightContainer/VBoxContainer" unique_id=1766071474 instance=ExtResource("5_55xd5")]
 layout_mode = 2
+theme_override_constants/separation = 4
 
 [node name="BottomContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=95290199]
 visible = false
@@ -304,6 +320,7 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_c3r7o")
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=400734256]
+visible = false
 layout_mode = 2
 
 [node name="SelfContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1628334100]
@@ -334,7 +351,7 @@ theme_override_constants/margin_bottom = 18
 [node name="HandZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer" unique_id=1401016482]
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_dxjtj")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jhx4t")
 
 [node name="CardHand" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/HandMarginContainer/HandZonePanel" unique_id=1958407991]
 layout_mode = 1
@@ -398,7 +415,7 @@ theme_override_constants/margin_bottom = 18
 [node name="DiscardZonePanel" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer" unique_id=1546328170]
 custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mvl7x")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_m0x5n")
 
 [node name="DiscardPile" type="Panel" parent="MarginContainer/VBoxContainer/SelfContainer/DiscardMarginContainer/DiscardZonePanel" unique_id=1299972470]
 layout_mode = 1
@@ -953,7 +970,7 @@ script = ExtResource("11_j2n54")
 deck = ExtResource("12_mvp8v")
 metadata/_custom_type_script = "uid://bisyk4bowdvsf"
 
-[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile", "game_container", "game_result_ui", "round_label", "phase_texture")]
+[node name="TurnManager" type="Node" parent="." unique_id=472377502 node_paths=PackedStringArray("player_avatar", "end_button", "draw_button", "drop_button", "hand_pile", "draw_pile", "drop_pile", "game_container", "game_result_ui", "round_label", "phase_texture", "phasebg_texture")]
 script = ExtResource("13_hxlvt")
 player_avatar = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/PlayerDownAvatar")
 end_button = NodePath("../MarginContainer/VBoxContainer/SelfContainer/VBoxContainer/EndtrunButton")
@@ -966,10 +983,15 @@ game_container = NodePath("../MarginContainer/VBoxContainer")
 game_result_ui = NodePath("../MarginContainer/GameResultUI")
 round_label = NodePath("../MarginContainer/VBoxContainer/TopContainer/TurnIndicator/RoundLabel")
 phase_texture = NodePath("../MarginContainer/VBoxContainer/TopContainer/TurnIndicator/PhaseRect")
+phasebg_texture = NodePath("../TextureRect")
 morning_texture = ExtResource("21_0t3ev")
 afternoon_texture = ExtResource("22_s0ety")
 evening_texture = ExtResource("23_0avwi")
 midnight_texture = ExtResource("24_jhx4t")
+morningbg_texture = ExtResource("2_0avwi")
+afternoonbg_texture = ExtResource("27_x4jil")
+eveningbg_texture = ExtResource("28_x2ryx")
+midnightbg_texture = ExtResource("29_mvawi")
 
 [node name="HUD" parent="." unique_id=1995821255 instance=ExtResource("18_bo4hw")]
 z_index = 10

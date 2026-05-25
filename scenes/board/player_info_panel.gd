@@ -38,15 +38,28 @@ func _fill_abilities(abilities: Dictionary) -> void:
 	if abilities.is_empty():
 		_add_no_label(ability_list)
 		return
+
 	for ability_id in abilities:
+		var remaining = abilities[ability_id]
 		var label = Label.new()
 		var name = AbilityManager.ABILITY_NAMES.get(ability_id, ability_id)
-		var remaining = abilities[ability_id]
-		var desc = AbilityManager.ABILITY_DESCRIPTIONS.get(ability_id, "")
-		if desc.is_empty():
-			label.text = "%s (距离获得能力： %d)" % [name, remaining]
+		var desc = ""
+
+		if remaining == 0:
+			# 能力已激活
+			desc = AbilityManager.ABILITY_POST_DESCRIPTIONS.get(ability_id, "")
+			if desc.is_empty():
+				label.text = "%s (已获得)" % name
+			else:
+				label.text = "%s (已获得)： %s" % [name, desc]
 		else:
-			label.text = "%s (距离获得能力： %d)： %s" % [name, remaining, desc]
+			# 能力未激活
+			desc = AbilityManager.ABILITY_PRE_DESCRIPTIONS.get(ability_id, "")
+			if desc.is_empty():
+				label.text = "%s (距离获得能力： %d)" % [name, remaining]
+			else:
+				label.text = "%s (距离获得能力： %d)： %s" % [name, remaining, desc]
+
 		ability_list.add_child(label)
 
 # ---------- 状态 ----------

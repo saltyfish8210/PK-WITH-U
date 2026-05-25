@@ -23,10 +23,15 @@ enum Phase {
 @export var game_result_ui: GameResultUI 
 @export var round_label: Label
 @export var phase_texture: TextureRect
+@export var phasebg_texture: TextureRect
 @export var morning_texture: Texture2D
 @export var afternoon_texture: Texture2D
 @export var evening_texture: Texture2D
 @export var midnight_texture: Texture2D
+@export var morningbg_texture: Texture2D
+@export var afternoonbg_texture: Texture2D
+@export var eveningbg_texture: Texture2D
+@export var midnightbg_texture: Texture2D
 
 signal turn_started(round_num: int)
 signal action_phase_started(action_name: String, order: Array)
@@ -290,6 +295,17 @@ func rpc_action_phase_started(action_name: String, order: Array):
 				phase_texture.texture = evening_texture
 			"midnight":
 				phase_texture.texture = midnight_texture
+
+	if phasebg_texture:
+		match action_name:
+			"morning":
+				phasebg_texture.texture = morningbg_texture
+			"afternoon":
+				phasebg_texture.texture = afternoonbg_texture
+			"evening":
+				phasebg_texture.texture = eveningbg_texture
+			"midnight":
+				phasebg_texture.texture = midnightbg_texture
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_active_player_changed(peer_id: int):

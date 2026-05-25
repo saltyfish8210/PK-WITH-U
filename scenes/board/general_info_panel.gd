@@ -11,7 +11,7 @@ const FACILITY_DESCRIPTIONS = {
 	"teaching_building": "自学，共同学习，冥想和少量拥挤",
 	"playground": "是接力跑的时候了，另有跑步和散步",
 	"baijiang": "真能抢到票吗",
-	"weiming": "传说湖中潜藏着秘密......你别真潜下去啊"
+	"weiming": "湖底潜藏着秘密......你别真潜下去啊"
 }
 
 # ---------- 游戏描述 ----------
