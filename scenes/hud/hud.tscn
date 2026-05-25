@@ -59,9 +59,9 @@ grow_vertical = 2
 [node name="BottomHintText" type="Label" parent="." unique_id=1065549242]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 500.0
+offset_top = 425.0
 offset_right = 1264.0
-offset_bottom = 539.0
+offset_bottom = 464.0
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_cgeww")

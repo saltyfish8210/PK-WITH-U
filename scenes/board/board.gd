@@ -8,16 +8,10 @@ extends Control
 @export var player_avatar: Avatar
 @export var others_avatar: Array[Avatar]
 
-# ---------- UI ----------
-@export var tutorial_panel: TutorialPanel
-@export var game_facility_panel: Control
-@export var player_info_panel: Control
+# ---------- 新增 UI ----------
 @export var card_selection_ui: Control
 @export var draw_selection_vbox: VBoxContainer
 @export var card_confirm_button: Button
-@export var player_list: Control
-@export var player_vbox: VBoxContainer
-@export var player_confirm_button: Button
 
 # ---------- 选择状态 ----------
 var players: Array = []
@@ -26,25 +20,25 @@ var _selection_mode: String = ""                    # "hand"/"draw"/"player"
 var _selection_count: int = 0
 var _selected_cards: Array[Card] = []
 var _hand_signal_connections: Array[Dictionary] = []
-var _player_selected_id: int = -1        # 当前选中的目标玩家 peer_id，-1 表示未选中
-var _player_buttons: Array[Button] = []  # 动态创建的按钮引用
+#var _player_selected_id: int = -1        # 当前选中的目标玩家 peer_id，-1 表示未选中
 var _draw_selected_cards: Array[Card] = []
 var _draw_buttons: Array[Button] = []
 var _draw_selection_count: int = 0
 var _draw_selection_type: String = ""
 var _ready_players: Array[int] = []
-var _tab_pressed: bool = false
-var _space_pressed: bool = false
+
 
 func _ready() -> void:
+	Bus.tutorial_finished.connect(_on_tutorial_finished)
+	Bus.player_selection_confirmed.connect(_on_player_selection_confirmed)
+	Bus.player_selection_cancelled.connect(_on_player_selection_cancelled)
 	card_confirm_button.text = "Confirm"
-	player_confirm_button.text = "Confirm"
 	add_to_group("board")
 	player_avatar.add_to_group("local_avatar")
 	turn_manager.add_to_group("turn_manager")
 
 	if not multiplayer.is_server():
-		rpc_record_players.rpc(IdName.local_player_id, IdName.local_player_name)
+		rpc_record_players.rpc(NameId.local_player_id, NameId.local_player_name)
 		var cm := player_avatar.card_manager as CardManager
 		if cm:
 			cm.visual_draw_pile = draw_pile
@@ -61,26 +55,18 @@ func _ready() -> void:
 
 	if card_selection_ui:
 		card_selection_ui.visible = false
-	if player_list:
-		player_list.visible = false
-	if player_info_panel:
-		player_info_panel.visible = false
-	if tutorial_panel:
-		tutorial_panel.visible = false
-	if game_facility_panel:
-		game_facility_panel.visible = false
 
 	if not multiplayer.is_server():
 		for avatar in others_avatar:
 			avatar.modulate.a = 0.0
 		var others = []
 		for pid in players:
-			if pid != IdName.local_player_id:
+			if pid != NameId.local_player_id:
 				others.append(pid)
 		for i in others.size():
-			others_avatar[i].player_data.player_name = IdName.players_name[others[i]]
-			others_avatar[i].player_data.player_id = others[i]
-			others_avatar[i].player_hud.initialize_display()
+			others_avatar[i].player_name = NameId.players_name[others[i]]
+			others_avatar[i].player_id = others[i]
+			others_avatar[i].initialize()
 			others_avatar[i].modulate.a = 1.0
 			sync_avatar[others[i]] = others_avatar[i]
 
@@ -95,39 +81,14 @@ func _ready() -> void:
 
 	if not multiplayer.is_server():
 		# 客户端：显示教程，确认后通知服务器
-		if tutorial_panel:
-			tutorial_panel.tutorial_finished.connect(_on_tutorial_finished)
-			call_deferred("_show_tutorial")
-		else:
-			# 如果没有教程面板，直接通知服务器就绪
-			_rpc_client_ready.rpc_id(1, multiplayer.get_unique_id())
+		call_deferred("_show_tutorial")
 	else:
 		# 服务器：初始化就绪列表
 		_ready_players.clear()
 
 func _input(event):
-	if event is InputEventKey:
-		if event.keycode == KEY_TAB:
-			if event.pressed and not _tab_pressed:
-				_tab_pressed = true
-				if player_info_panel:
-					var is_visible = player_info_panel.visible
-					player_info_panel.visible = !is_visible
-					if not is_visible:
-						player_info_panel.refresh(player_avatar.player_data)
-			elif not event.pressed:
-				_tab_pressed = false
-
-		elif event.keycode == KEY_SPACE:
-			if event.pressed and not _space_pressed:
-				_space_pressed = true
-				if game_facility_panel:
-					var is_visible = game_facility_panel.visible
-					game_facility_panel.visible = !is_visible
-					if not is_visible:
-						game_facility_panel.refresh()
-			elif not event.pressed:
-				_space_pressed = false
+	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
+		Bus.hud_toggle_player_info.emit(player_avatar)
 
 func _set_card_selection_panel(title: String, hint: String, show_list: bool) -> void:
 	var header := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/Header") as Label
@@ -153,9 +114,11 @@ func _on_drop_button_pressed() -> void:
 	var card = hand_pile.selected
 	if card != null:
 		if not player_avatar.card_manager.can_play(card):
-			#Events.hint_show_timed.emit("你不能打这张牌", 2.0)
+			Bus.update_hud_top_hint.emit("你不能打这张牌")
+			await get_tree().create_timer(2.0).timeout
+			Bus.update_hud_top_hint.emit("")
 			return
-
+		
 		card.position_offset = Vector2.ZERO
 		player_avatar.card_manager.play_card(card)
 		card.move_to(drop_pile)
@@ -188,84 +151,28 @@ func _on_draw_selection_requested(count: int, card_type_filter: String) -> void:
 		card_selection_ui.visible = true
 
 func _on_player_selection_requested(card_data: PKUCardResource, effect: Dictionary, only_after: bool) -> void:
+	var my_id = multiplayer.get_unique_id()
+	var my_idx = turn_manager.action_order.find(my_id) if turn_manager else -1
+	var targets: Array[int] = []
+	for pid in players:
+		if pid == my_id:
+			# 百年孤独能力：允许选择自己
+			if AbilityManager.is_ability_active(player_avatar, "solitude"):
+				targets.append(pid)
+			continue
+		var st = turn_manager.player_statuses.get(pid, {})
+		if st.get("immune_to_target", 0) != 0:
+			continue
+		if only_after:
+			var pid_idx = turn_manager.action_order.find(pid)
+			if pid_idx <= my_idx:
+				continue
+		targets.append(pid)
+	Bus.player_selection_started.emit(targets)
 	_selection_mode = "player"
-	_player_selected_id = -1
 	turn_manager.end_button.disabled = true
-	_show_player_buttons(only_after)
 
 # ======================== 选择玩家 ========================
-
-func _show_player_buttons(only_after: bool = false) -> void:
-	if not player_vbox or not player_list:
-		return
-
-	for btn in _player_buttons:
-		btn.queue_free()
-	_player_buttons.clear()
-
-	var my_id = multiplayer.get_unique_id()
-	var others: Array[int] = []
-	for pid in players:
-		var st = turn_manager.player_statuses.get(pid, {})
-		if pid != my_id and st.get("immune_to_target", 0) == 0:
-			others.append(pid)
-
-	# 百年孤独能力：允许选择自己
-	if AbilityManager.is_ability_active(player_avatar, "solitude"):
-		if not others.has(my_id):
-			others.append(my_id)
-
-	var my_idx = turn_manager.action_order.find(my_id) if turn_manager else -1
-
-	for pid in others:
-		# 如果 only_after 为真，则仅显示行动顺序晚于自己的玩家
-		if only_after:
-			if my_idx != -1 and pid != my_id:
-				var pid_idx = turn_manager.action_order.find(pid)
-				if pid_idx <= my_idx:
-					continue
-
-		var btn = Button.new()
-		if pid == my_id:
-			btn.text = "you"
-		else:
-			btn.text = IdName.players_name[pid]
-		btn.toggle_mode = true
-		_setup_choice_button(btn)
-		btn.pressed.connect(_on_player_button_pressed.bind(btn, pid))
-		player_vbox.add_child(btn)
-		_player_buttons.append(btn)
-
-	player_list.visible = true
-	player_confirm_button.disabled = true
-
-func _on_player_button_pressed(btn: Button, peer_id: int) -> void:
-	for b in _player_buttons:
-		if b != btn and b.button_pressed:
-			b.button_pressed = false
-	if btn.button_pressed:
-		_player_selected_id = peer_id
-		player_confirm_button.disabled = false
-	else:
-		_player_selected_id = -1
-		player_confirm_button.disabled = true
-
-func _on_player_confirm() -> void:
-	if _player_selected_id == -1:
-		return
-	player_avatar.card_manager.on_player_selected(_player_selected_id)
-	_cleanup_player_selection()
-
-func _cleanup_player_selection() -> void:
-	for btn in _player_buttons:
-		btn.queue_free()
-	_player_buttons.clear()
-	player_list.visible = false
-	_selection_mode = ""
-	_player_selected_id = -1
-	turn_manager.end_button.disabled = false
-
-
 
 func _on_confirm_selection() -> void:
 	match _selection_mode:
@@ -275,6 +182,19 @@ func _on_confirm_selection() -> void:
 		"draw":
 			player_avatar.card_manager.on_draw_selected(_draw_selected_cards)
 			_cleanup_draw_selection()
+
+func _on_player_selection_confirmed(pid: int) -> void:
+	if _selection_mode != "player":
+		return
+	player_avatar.card_manager.on_player_selected(pid)
+	_selection_mode = ""
+	turn_manager.end_button.disabled = false
+
+func _on_player_selection_cancelled() -> void:
+	if _selection_mode != "player":
+		return
+	_selection_mode = ""
+	turn_manager.end_button.disabled = false
 
 # ======================== 选择手牌 ========================
 
@@ -388,31 +308,10 @@ func _cleanup_draw_selection() -> void:
 			card_selection_ui.visible = false
 
 func _show_tutorial() -> void:
-	if tutorial_panel:
-		var text = "
-新手教程：
-1.游戏流程：
-游戏为16个回合，每个回合分为早、中、晚这3个行动阶段，
-在每个行动阶段，玩家根据随机数决定行动顺序，依据行动顺序抽牌打牌
-
-2.属性：
-知识、快乐为基础属性，在回合开始时，为你提供其数值/2的 知识/快乐 卡牌。
-行动点数为基础资源，大多数卡牌打出时需要消耗行动点数，
-金钱为特殊资源，部分卡牌打出时需要消耗金钱，
-回合结束时，知识、快乐奇数回合-1，偶数回合-2，
-金钱每4个回合+2000
-
-3.满足度：
-满足度是游戏评分，受多种因素影响，
-主要在你通关游戏，
-和每个回合结束时根据你当时的 快乐值 获得，
-计算公式为 += 10 * 通关该游戏所需次数， += 5 * 快乐值
-"
-		tutorial_panel.show_tutorial(text)
+	Bus.hud_show_tutorial.emit()
 
 func _on_tutorial_finished() -> void:
 	_rpc_client_ready.rpc_id(1, multiplayer.get_unique_id())
-	Events.update_hud_hint_text.emit("等待其他玩家阅读新手教程")
 
 @rpc("any_peer", "call_remote", "reliable")
 func _rpc_client_ready(peer_id: int) -> void:
@@ -426,4 +325,4 @@ func _rpc_client_ready(peer_id: int) -> void:
 @rpc("any_peer", "call_local", "reliable")
 func rpc_record_players(pid: int, pname: String):
 	players.append(pid)
-	IdName.players_name[pid] = pname
+	NameId.players_name[pid] = pname
