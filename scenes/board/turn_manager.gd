@@ -20,7 +20,6 @@ enum Phase {
 @export var draw_pile: CardPile
 @export var drop_pile: CardPile
 @export var game_container: VBoxContainer
-@export var game_result_ui: GameResultUI 
 @export var round_label: Label
 @export var phase_texture: TextureRect
 @export var phasebg_texture: TextureRect
@@ -173,7 +172,7 @@ func start_current_player_action():
 
 	current_phase = Phase.PLAYER_ACTION
 	var current_player = action_order[active_player_idx]
-	rpc("rpc_debug_msg","第%d回合： %s行动" % [current_round, IdName.players_name[current_player]])
+	rpc("rpc_debug_msg","第%d回合： %s行动" % [current_round, NameId.players_name[current_player]])
 	rpc("rpc_active_player_changed", current_player)
 	process_action_start_effects.rpc_id(current_player, action_names[current_action_index])
 	
@@ -243,7 +242,6 @@ func end_game():
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_game_started(round_num: int):
 	current_round = round_num
-	Events.update_hud_hint_text.emit("")
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_turn_started(round_num: int):
@@ -343,12 +341,12 @@ func _rpc_build_local_deck() -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_clear_selected_facilities() -> void:
-	if player_avatar and player_avatar.player_data:
-		player_avatar.player_data.selected_facilities.clear()
+	if player_avatar and player_avatar:
+		player_avatar.selected_facilities.clear()
 
 @rpc("any_peer", "call_local", "reliable")
 func rpc_debug_msg(msg: String):
-	Events.update_hud_hint_text.emit(msg)
+	Bus.update_hud_top_hint.emit(msg)
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_update_status(statuses: Dictionary) -> void:
@@ -363,9 +361,9 @@ func rpc_update_ability(abiities: Dictionary) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _rpc_request_satisfaction_records() -> void:
 	# 客户端收到后上报自己的记录数组
-	if player_avatar and player_avatar.player_data:
-		# 将 IdName 中的记录（Array）发送给服务器
-		_rpc_send_satisfaction_record.rpc_id(1, multiplayer.get_unique_id(), IdName.satisfaction_record)
+	if player_avatar and player_avatar:
+		# 将 NameId 中的记录（Array）发送给服务器
+		_rpc_send_satisfaction_record.rpc_id(1, multiplayer.get_unique_id(), NameId.satisfaction_record)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _rpc_send_satisfaction_record(peer_id: int, record: Array) -> void:
@@ -374,33 +372,12 @@ func _rpc_send_satisfaction_record(peer_id: int, record: Array) -> void:
 	if _temp_satisfaction_records.size() == players.size():
 		rpc("_rpc_display_game_results", _temp_satisfaction_records)
 
-@rpc("authority", "call_remote", "reliable")
-func _rpc_display_game_results(all_records: Dictionary) -> void:
-	# all_records: { peer_id: [round1_score, round2_score, ...], ... }
-	if not game_result_ui: return
-
-	# 计算最终得分（最后一回合）
-	var final_scores: Array = []
-	for pid in all_records:
-		var record: Array = all_records[pid]
-		var final = 0
-		if record.size() > 0:
-			final = record[-1]   # 最后一个元素
-		final_scores.append({
-			"peer": pid,
-			"score": final,
-			"name": IdName.players_name[pid]
-		})
-	final_scores.sort_custom(func(a, b): return a["score"] > b["score"])
-	game_container.hide()
-	game_result_ui.show_results(final_scores, all_records)
-
 # ---------- 辅助函数 ----------
 func enable_action_ui(enabled: bool) -> void:
 	if not end_button:
 		return
 	if enabled:
-		#Events.hint_show_timed.emit("轮到你行动", 3.0)
+		Bus.update_hud_top_hint.emit("轮到你行动")
 		if draw_button:
 			draw_button.disabled = false
 			if not draw_button.pressed.is_connected(_on_draw_button_pressed):
@@ -410,7 +387,7 @@ func enable_action_ui(enabled: bool) -> void:
 		await get_tree().create_timer(0.2).timeout
 		_on_draw_button_pressed()
 	else:
-		#Events.hint_show_timed.emit("轮到%s行动" % IdName.players_name[action_order[active_player_idx]], 3.0)
+		Bus.update_hud_top_hint.emit("轮到%s行动" % NameId.players_name[action_order[active_player_idx]])
 		if draw_button:
 			draw_button.disabled = true
 			if draw_button.pressed.is_connected(_on_draw_button_pressed):
@@ -424,13 +401,13 @@ func _on_endtrun_button_pressed() -> void:
 func _on_draw_button_pressed() -> void:
 	# 本地抽牌
 	if player_avatar and player_avatar.card_manager:
-		var draw_bonus = player_avatar.player_data.next_action_draw_bonus
-		if player_avatar.player_data.abilities.get("healthy_body", -1) == 0:
+		var draw_bonus = player_avatar.next_action_draw_bonus
+		if player_avatar.abilities.get("healthy_body", -1) == 0:
 			draw_bonus += 1
-		if player_avatar.player_data.abilities.get("wild_transformation", -1) == 0:
+		if player_avatar.abilities.get("wild_transformation", -1) == 0:
 			draw_bonus += 1
 		player_avatar.card_manager.draw_cards(5 + draw_bonus)
-		player_avatar.player_data.next_action_draw_bonus = 0
+		player_avatar.next_action_draw_bonus = 0
 	# 抽牌按钮完成任务，禁用并断开信号
 	if draw_button:
 		draw_button.disabled = true

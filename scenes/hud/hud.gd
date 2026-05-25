@@ -1,32 +1,49 @@
 extends Control
 
-@export var hint_text_label: Label
+@export var top_hint_text: Label
+@export var bottom_hint_text: Label
+@export var top_timer: Timer
+@export var bottom_timer: Timer
 
-var hint_timer: Timer
-var _timed_text: String = ""   
+var _top_text: String
+var _bottom_text: String
 
 func _ready() -> void:
-	Events.update_hud_hint_text.connect(_on_update_text)
-	Events.hint_show_timed.connect(_on_show_timed)
+	Bus.update_hud_top_hint.connect(_update_top_hint_text)
+	Bus.update_hud_bottom_hint.connect(_update_bottom_hint_text)
+	top_hint_text.text = ""
+	bottom_hint_text.text = ""
 
-	hint_timer = Timer.new()
-	hint_timer.one_shot = true
-	hint_timer.timeout.connect(_on_hint_timer_timeout)
-	add_child(hint_timer)
-
-func _on_update_text(text: String) -> void:
-	if hint_text_label:
-		hint_text_label.text = text
-		hint_timer.stop()
-
-func _on_show_timed(text: String, duration: float) -> void:
-	if not hint_text_label:
+func _update_top_hint_text(text: String, duration: float = 0.0) -> void:
+	if top_hint_text == null:
 		return
-	hint_text_label.text = text
-	_timed_text = text
-	hint_timer.wait_time = duration
-	hint_timer.start()
+	if top_hint_text.text != text:
+		_top_text = top_hint_text.text
+	top_hint_text.text = text
+	if duration > 0.0:
+		top_timer.start(duration)
+	else:
+		top_timer.stop()
 
-func _on_hint_timer_timeout() -> void:
-	if hint_text_label and hint_text_label.text == _timed_text:
-		hint_text_label.text = ""
+func _update_bottom_hint_text(text: String, duration: float = 0.0) -> void:
+	if bottom_hint_text == null:
+		return
+	if bottom_hint_text.text != text:
+		_bottom_text = bottom_hint_text.text
+	bottom_hint_text.text = text
+	if duration > 0.0:
+		bottom_timer.start(duration)
+	else:
+		bottom_timer.stop()
+
+func _on_top_timer_timeout() -> void:
+	if _top_text != top_hint_text.text:
+		top_hint_text.text = _top_text
+	else:
+		top_hint_text.text = ""
+
+func _on_bottom_timer_timeout() -> void:
+	if _bottom_text != bottom_hint_text.text:
+		bottom_hint_text.text = _bottom_text
+	else:
+		bottom_hint_text.text = ""

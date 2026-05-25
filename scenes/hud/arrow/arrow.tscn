@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c31ua0hg2n443"]
+
+[ext_resource type="Script" uid="uid://c11aaoukkhk7j" path="res://scenes/hud/arrow/arrow.gd" id="1_2r10q"]
+
+[sub_resource type="Curve" id="Curve_2r10q"]
+_data = [Vector2(0.11722487, 0.16742921), 0.0, 0.0, 0, 0, Vector2(0.23684208, 0.2685271), 0.0, 0.0, 0, 0, Vector2(0.4736842, 0.35178417), 0.0, 0.0, 0, 0, Vector2(0.5885167, 0.639207), 0.0, 0.0, 0, 0, Vector2(0.5885267, 0.43504125), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[node name="Arrow" type="Control" unique_id=117308044 node_paths=PackedStringArray("line")]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+script = ExtResource("1_2r10q")
+line = NodePath("Line2D")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=261899743]
+width_curve = SubResource("Curve_2r10q")
+default_color = Color(0, 0, 0, 1)

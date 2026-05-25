@@ -2,24 +2,33 @@
 
 [ext_resource type="Script" uid="uid://bisowcucn1ytr" path="res://scenes/avatar/avatar.gd" id="1_e5oh2"]
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="1_l64a6"]
-[ext_resource type="Texture2D" uid="uid://cqexvtiwwbbct" path="res://art/头像.png" id="2_kodwf"]
+[ext_resource type="Texture2D" uid="uid://ca8hmib54v370" path="res://art/头像.png" id="2_kodwf"]
 [ext_resource type="Texture2D" uid="uid://drvm1bqv2w80v" path="res://art/快乐.png" id="4_sr5dw"]
 [ext_resource type="Texture2D" uid="uid://noxdsr80n7dr" path="res://art/知识.png" id="5_trbyi"]
 [ext_resource type="Texture2D" uid="uid://b61pb4r12ysix" path="res://art/行动点数.png" id="6_jnvkr"]
-[ext_resource type="Script" uid="uid://daa1fqisrioqu" path="res://scenes/avatar/player_data.gd" id="6_ndeeq"]
 [ext_resource type="Texture2D" uid="uid://bfs012x3iremw" path="res://art/金钱.png" id="7_av88a"]
-[ext_resource type="Script" uid="uid://db11bteose4o7" path="res://scenes/avatar/player_hud.gd" id="8_gw514"]
-[ext_resource type="Script" uid="uid://cpu54qxwcf7xu" path="res://scenes/avatar/card_manager.gd" id="9_wpnwg"]
+[ext_resource type="Script" uid="uid://cob5o7mjfmg20" path="res://scenes/avatar/utils/card_manager.gd" id="9_wpnwg"]
 [ext_resource type="Resource" uid="uid://fpehkbe160wp" path="res://cards/YardCards.tres" id="10_1qfub"]
-[ext_resource type="Script" uid="uid://do8u1c0oj8rrf" path="res://scenes/avatar/status_manager.gd" id="11_sysro"]
+[ext_resource type="Script" uid="uid://cs1ulsv47l3tw" path="res://scenes/avatar/utils/status_manager.gd" id="11_sysro"]
 
-[node name="Avatar" type="HBoxContainer" unique_id=1568038150 node_paths=PackedStringArray("player_data", "player_hud", "card_manager")]
-offset_right = 222.0
-offset_bottom = 184.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qfub"]
+bg_color = Color(0.78431374, 0.5019608, 0.61960787, 1)
+
+[node name="Avatar" type="HBoxContainer" unique_id=1554362392 node_paths=PackedStringArray("background_light", "card_manager", "status_manager")]
+offset_right = 178.0
+offset_bottom = 165.0
 script = ExtResource("1_e5oh2")
-player_data = NodePath("PlayerData")
-player_hud = NodePath("PlayerHUD")
+background_light = NodePath("BGlightNode/BackgroundLight")
 card_manager = NodePath("CardManager")
+status_manager = NodePath("StatusManager")
+
+[node name="BGlightNode" type="Node2D" parent="." unique_id=1134356051]
+
+[node name="BackgroundLight" type="Panel" parent="BGlightNode" unique_id=1678581679]
+modulate = Color(1, 1, 1, 0)
+offset_right = 190.0
+offset_bottom = 165.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1qfub")
 
 [node name="AvatarName" type="VBoxContainer" parent="." unique_id=685915579]
 layout_mode = 2
@@ -91,36 +100,23 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "5"
 
-[node name="PlayerData" type="Node" parent="." unique_id=1042343831 node_paths=PackedStringArray("avatar", "player_hud", "card_manager", "status_manager")]
-script = ExtResource("6_ndeeq")
-avatar = NodePath("..")
-player_hud = NodePath("../PlayerHUD")
-card_manager = NodePath("../CardManager")
-status_manager = NodePath("../StatusManager")
-
-[node name="PlayerHUD" type="Control" parent="." unique_id=2077202897 node_paths=PackedStringArray("player_data", "name_label", "knowledge_label", "happiness_label", "money_label", "actionpoint_label")]
-layout_mode = 2
-script = ExtResource("8_gw514")
-player_data = NodePath("../PlayerData")
-name_label = NodePath("../AvatarName/Name")
-knowledge_label = NodePath("../Attributes/Knowledge/Num")
-happiness_label = NodePath("../Attributes/Happiness/Num")
-money_label = NodePath("../Attributes/Money/Num")
-actionpoint_label = NodePath("../Attributes/ActionPoint/Num")
-
-[node name="CardManager" type="Node" parent="." unique_id=489620309 node_paths=PackedStringArray("avatar", "data", "status_manager")]
+[node name="CardManager" type="Node" parent="." unique_id=489620309 node_paths=PackedStringArray("avatar", "status_manager")]
 script = ExtResource("9_wpnwg")
 CARD_REGISTRY = ExtResource("10_1qfub")
 avatar = NodePath("..")
-data = NodePath("../PlayerData")
 status_manager = NodePath("../StatusManager")
 
-[node name="StatusManager" type="Node" parent="." unique_id=336697530 node_paths=PackedStringArray("avatar", "data")]
+[node name="StatusManager" type="Node" parent="." unique_id=336697530 node_paths=PackedStringArray("avatar")]
 script = ExtResource("11_sysro")
 avatar = NodePath("..")
-data = NodePath("../PlayerData")
 
-[connection signal="actionpoint_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_actionpoint_changed"]
-[connection signal="happiness_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_happiness_changed"]
-[connection signal="knowledge_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_knowledge_changed"]
-[connection signal="money_changed" from="PlayerData" to="PlayerHUD" method="_on_player_data_money_changed"]
+[node name="ButtonNode" type="Node2D" parent="." unique_id=743218745]
+
+[node name="AvatarButton" type="Button" parent="ButtonNode" unique_id=661340466]
+offset_right = 178.0
+offset_bottom = 165.0
+flat = true
+
+[connection signal="mouse_entered" from="ButtonNode/AvatarButton" to="." method="_on_avatar_button_mouse_entered"]
+[connection signal="mouse_exited" from="ButtonNode/AvatarButton" to="." method="_on_avatar_button_mouse_exited"]
+[connection signal="pressed" from="ButtonNode/AvatarButton" to="." method="_on_avatar_button_pressed"]
