@@ -29,7 +29,7 @@ func _fill_games(played_games: Dictionary) -> void:
 		var label = Label.new()
 		var name = GameManager.GAME_NAMES.get(game_id, game_id)
 		var progress = played_games[game_id]
-		label.text = "%s (进度 %d)" % [name, progress]
+		label.text = "%s (距离通关： %d)" % [name, progress]
 		game_list.add_child(label)
 
 # ---------- 能力 ----------
@@ -44,9 +44,9 @@ func _fill_abilities(abilities: Dictionary) -> void:
 		var remaining = abilities[ability_id]
 		var desc = AbilityManager.ABILITY_DESCRIPTIONS.get(ability_id, "")
 		if desc.is_empty():
-			label.text = "%s (剩余 %d)" % [name, remaining]
+			label.text = "%s (距离获得能力： %d)" % [name, remaining]
 		else:
-			label.text = "%s (剩余 %d)： %s" % [name, remaining, desc]
+			label.text = "%s (距离获得能力： %d)： %s" % [name, remaining, desc]
 		ability_list.add_child(label)
 
 # ---------- 状态 ----------

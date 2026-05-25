@@ -75,7 +75,9 @@ const ABILITY_INIT_COUNT = {
 	"early_bird": 6,
 	"grind_king": 6,
 	"gamer": 6,
-	"truth": 8
+	"truth": 8,
+	"farewell_single": 6,
+	"bro_bro": 6
 }
 
 # 每回合提供额外卡牌的能力配置（ID -> 卡牌列表）
@@ -85,7 +87,8 @@ const ABILITY_EXTRA_CARDS = {
 	"moon_box": {"cards": ["moonlight_box"], "count": 1},
 	"divine_berry": {"cards": ["berry"], "count": 1},
 	"wild_transformation": {"cards": ["bear_claw"], "count": 1},
-	"truth": {"cards": ["tell_turth"], "count": 1}
+	"truth": {"cards": ["tell_turth"], "count": 1},
+	"bro_bro": {"cards": ["dont_look_back"], "count": 2}
 }
 
 
@@ -97,8 +100,13 @@ func changer_player_ability(ability_id: String, data: PlayerData, i: int) -> voi
 	data.abilities[ability_id] = data.abilities.get(ability_id, 0) + i
 	if data.abilities[ability_id] == 0:
 		print("%s get %s" % [data.player_name, ability_id])
+		# 新增：能力激活时的瞬时效果
+		match ability_id:
+			"farewell_single":
+				data.multiply_satisfaction(1.1)
 	else:
 		print("%s progress %s %d" % [data.player_name, ability_id, data.abilities[ability_id]])
+	# 同步逻辑保持不变
 	var tm = get_tree().get_first_node_in_group("turn_manager")
 	if tm:
 		tm.player_abilities[IdName.local_player_id] = data.abilities.duplicate()
@@ -174,6 +182,8 @@ static func _apply_turn_start_effect(ability_id: String, avatar: Avatar, round: 
 	match ability_id:
 		"guitar":
 			avatar.player_data.modify_happiness(1)
+		"farewell_single":
+			avatar.player_data.modify_happiness(1)
 		"portal":
 			var cm = avatar.card_manager
 			if cm:
@@ -181,7 +191,7 @@ static func _apply_turn_start_effect(ability_id: String, avatar: Avatar, round: 
 				var peers = cm.multiplayer.get_peers()
 				for pid in peers:
 					if pid != my_id and pid != 1:
-						for i in range(3):
+						for i in range(2):
 							cm.rpc_id(pid, "rpc_add_card_to_draw_pile", "portal", false)
 		# aftersun 和 moon_box 已通过 ABILITY_EXTRA_CARDS 自动添加，无需单独处理
 

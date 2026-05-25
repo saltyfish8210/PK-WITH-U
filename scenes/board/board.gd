@@ -8,8 +8,9 @@ extends Control
 @export var player_avatar: Avatar
 @export var others_avatar: Array[Avatar]
 
-# ---------- 新增 UI ----------
+# ---------- UI ----------
 @export var tutorial_panel: TutorialPanel
+@export var game_facility_panel: Control
 @export var player_info_panel: Control
 @export var card_selection_ui: Control
 @export var draw_selection_vbox: VBoxContainer
@@ -32,7 +33,8 @@ var _draw_buttons: Array[Button] = []
 var _draw_selection_count: int = 0
 var _draw_selection_type: String = ""
 var _ready_players: Array[int] = []
-
+var _tab_pressed: bool = false
+var _space_pressed: bool = false
 
 func _ready() -> void:
 	card_confirm_button.text = "Confirm"
@@ -65,6 +67,8 @@ func _ready() -> void:
 		player_info_panel.visible = false
 	if tutorial_panel:
 		tutorial_panel.visible = false
+	if game_facility_panel:
+		game_facility_panel.visible = false
 
 	if not multiplayer.is_server():
 		for avatar in others_avatar:
@@ -102,13 +106,28 @@ func _ready() -> void:
 		_ready_players.clear()
 
 func _input(event):
-	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
-		if player_info_panel:
-			var is_visible = player_info_panel.visible
-			player_info_panel.visible = !is_visible
-			if not is_visible:
-				# 打开前刷新数据
-				player_info_panel.refresh(player_avatar.player_data)
+	if event is InputEventKey:
+		if event.keycode == KEY_TAB:
+			if event.pressed and not _tab_pressed:
+				_tab_pressed = true
+				if player_info_panel:
+					var is_visible = player_info_panel.visible
+					player_info_panel.visible = !is_visible
+					if not is_visible:
+						player_info_panel.refresh(player_avatar.player_data)
+			elif not event.pressed:
+				_tab_pressed = false
+
+		elif event.keycode == KEY_SPACE:
+			if event.pressed and not _space_pressed:
+				_space_pressed = true
+				if game_facility_panel:
+					var is_visible = game_facility_panel.visible
+					game_facility_panel.visible = !is_visible
+					if not is_visible:
+						game_facility_panel.refresh()
+			elif not event.pressed:
+				_space_pressed = false
 
 func _set_card_selection_panel(title: String, hint: String, show_list: bool) -> void:
 	var header := card_selection_ui.get_node_or_null("CenterContainer/PanelContainer/VBoxContainer/Header") as Label
