@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://dkx1yr88glhc6" path="res://scenes/board/tutorial_panel.gd" id="17_vq54c"]
 [ext_resource type="PackedScene" uid="uid://cv4e7ad7dgcyl" path="res://scenes/hud/hud.tscn" id="18_bo4hw"]
 [ext_resource type="Script" uid="uid://dd5fu2sqghajf" path="res://scenes/board/general_info_panel.gd" id="18_s0ety"]
+[ext_resource type="FontFile" uid="uid://cm8v8uw0qug5q" path="res://assets/fonts/NotoSans/NotoSans-Bold.ttf" id="20_x2ryx"]
 [ext_resource type="Texture2D" uid="uid://cwm1hrujjnuc2" path="res://art/早晨.png" id="21_0t3ev"]
 [ext_resource type="Texture2D" uid="uid://bl0o7xtdmeix" path="res://art/下午.png" id="22_s0ety"]
 [ext_resource type="Texture2D" uid="uid://ducxaenbnut4b" path="res://art/夜晚.png" id="23_0avwi"]
@@ -481,6 +482,7 @@ theme_override_constants/separation = 12
 [node name="Header" type="Label" parent="MarginContainer/FacilitySelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=444020879]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
+theme_override_fonts/font = ExtResource("20_x2ryx")
 theme_override_font_sizes/font_size = 28
 text = "选择设施"
 horizontal_alignment = 1
@@ -548,6 +550,7 @@ theme_override_constants/separation = 12
 [node name="Header" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1020099286]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 28
 text = "选择卡牌"
 horizontal_alignment = 1
@@ -555,6 +558,7 @@ horizontal_alignment = 1
 [node name="Hint" type="Label" parent="MarginContainer/CardSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1412237706]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.24, 0.22, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 16
 text = "从手牌或从下面的列表中选择"
 horizontal_alignment = 1
@@ -623,6 +627,7 @@ theme_override_constants/separation = 12
 [node name="Header" type="Label" parent="MarginContainer/PlayerSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=1991475819]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 28
 text = "选择玩家"
 horizontal_alignment = 1
@@ -694,6 +699,7 @@ theme_override_constants/separation = 12
 [node name="Header" type="Label" parent="MarginContainer/GameSelectionUI/CenterContainer/PanelContainer/VBoxContainer" unique_id=452526958]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.1, 0.09, 1)
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 28
 text = "选择游戏"
 horizontal_alignment = 1
@@ -782,6 +788,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 theme_override_constants/line_spacing = -25
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 25
 text = "
 玩家信息
@@ -794,6 +801,7 @@ layout_mode = 2
 [node name="GameLabel" type="Label" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=39155614]
 layout_mode = 2
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 20
 text = "  游戏"
 
@@ -803,6 +811,7 @@ layout_mode = 2
 [node name="AbilityLabel" type="Label" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=2006313921]
 layout_mode = 2
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 20
 text = "  能力"
 
@@ -812,6 +821,7 @@ layout_mode = 2
 [node name="StatusLabel" type="Label" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=1809296794]
 layout_mode = 2
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 20
 text = "  状态"
 
@@ -821,6 +831,7 @@ layout_mode = 2
 [node name="EventLabel" type="Label" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=2018623]
 layout_mode = 2
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 20
 text = "  事件"
 
@@ -830,6 +841,7 @@ layout_mode = 2
 [node name="DrawLabel" type="Label" parent="MarginContainer/PlayerInfoPanel/ScrollContainer/VBoxContainer" unique_id=1536846765]
 layout_mode = 2
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 20
 text = "  抽牌堆"
 
@@ -879,6 +891,8 @@ size_flags_vertical = 3
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/TutorialPanel/ScrollContainer/VBoxContainer" unique_id=714713112]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("8_ctilb")
+bbcode_enabled = true
 text = "
 
 
@@ -940,6 +954,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 theme_override_constants/line_spacing = -25
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 25
 text = "
 通用信息
@@ -952,6 +967,7 @@ layout_mode = 2
 [node name="GameLabel" type="Label" parent="MarginContainer/GeneralInfoPanel/ScrollContainer/VBoxContainer" unique_id=1778176445]
 layout_mode = 2
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 20
 text = "  所有游戏"
 
@@ -961,6 +977,7 @@ layout_mode = 2
 [node name="FacilityLabel" type="Label" parent="MarginContainer/GeneralInfoPanel/ScrollContainer/VBoxContainer" unique_id=320134487]
 layout_mode = 2
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_ctilb")
 theme_override_font_sizes/font_size = 20
 text = "  所有设施"
 

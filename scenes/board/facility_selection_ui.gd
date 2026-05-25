@@ -7,6 +7,9 @@ extends Control
 var _selected_ids: Array[String] = []
 var _max_selection: int = 1
 
+# 预加载字体
+var _font: Font = load("res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf")
+
 func _ready() -> void:
 	hide()
 	FacilityManager.show_ui_request.connect(_on_show_ui)
@@ -37,6 +40,9 @@ func _setup_option_button(btn: Button) -> void:
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# 设置字体
+	btn.add_theme_font_override("font", _font)
+	btn.add_theme_font_size_override("font_size", 16)   # 可调整字号
 
 func _on_facility_toggled(button_pressed: bool, facility_id: String) -> void:
 	if button_pressed:

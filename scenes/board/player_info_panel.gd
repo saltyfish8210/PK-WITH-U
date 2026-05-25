@@ -7,6 +7,9 @@ extends Control
 @export var event_list: VBoxContainer
 @export var draw_pile_list: VBoxContainer
 
+# 预加载字体资源
+var _font: Font = load("res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf")
+
 func _ready() -> void:
 	hide()
 
@@ -19,6 +22,13 @@ func refresh(player_data: PlayerData) -> void:
 	_fill_events()
 	_fill_draw_pile(player_data.card_manager)
 
+# ---------- 工具方法：创建带字体的 Label ----------
+func _create_label(text: String = "") -> Label:
+	var label = Label.new()
+	label.text = text
+	label.add_theme_font_override("font", _font)
+	return label
+
 # ---------- 游戏 ----------
 func _fill_games(played_games: Dictionary) -> void:
 	_clear_container(game_list)
@@ -26,7 +36,7 @@ func _fill_games(played_games: Dictionary) -> void:
 		_add_no_label(game_list)
 		return
 	for game_id in played_games:
-		var label = Label.new()
+		var label = _create_label()
 		var name = GameManager.GAME_NAMES.get(game_id, game_id)
 		var progress = played_games[game_id]
 		label.text = "%s (距离通关： %d)" % [name, progress]
@@ -41,19 +51,17 @@ func _fill_abilities(abilities: Dictionary) -> void:
 
 	for ability_id in abilities:
 		var remaining = abilities[ability_id]
-		var label = Label.new()
+		var label = _create_label()
 		var name = AbilityManager.ABILITY_NAMES.get(ability_id, ability_id)
 		var desc = ""
 
 		if remaining == 0:
-			# 能力已激活
 			desc = AbilityManager.ABILITY_POST_DESCRIPTIONS.get(ability_id, "")
 			if desc.is_empty():
 				label.text = "%s (已获得)" % name
 			else:
 				label.text = "%s (已获得)： %s" % [name, desc]
 		else:
-			# 能力未激活
 			desc = AbilityManager.ABILITY_PRE_DESCRIPTIONS.get(ability_id, "")
 			if desc.is_empty():
 				label.text = "%s (距离获得能力： %d)" % [name, remaining]
@@ -79,7 +87,7 @@ func _fill_statuses(statuses: Dictionary) -> void:
 	for entry in active:
 		var sid: String = entry["id"]
 		var turns: int = entry["turns"]
-		var label = Label.new()
+		var label = _create_label()
 		var name = StatusManager.STATUS_NAMES.get(sid, sid)
 		var desc = StatusManager.STATUS_DESCRIPTIONS.get(sid, "")
 
@@ -107,7 +115,7 @@ func _fill_events() -> void:
 		var remaining = act["remaining_turns"]
 		var name = evt.get("name", evt.get("id", "未知事件"))
 		var desc = evt.get("description", "")
-		var label = Label.new()
+		var label = _create_label()
 		if desc.is_empty():
 			label.text = "%s (剩余 %d 回合)" % [name, remaining]
 		else:
@@ -122,7 +130,7 @@ func _fill_draw_pile(card_manager: CardManager) -> void:
 		return
 
 	for card in card_manager.visual_draw_pile.cards:
-		var label = Label.new()
+		var label = _create_label()
 		var res = card.card_data as PKUCardResource
 		if res:
 			label.text = res.card_name
@@ -132,8 +140,7 @@ func _fill_draw_pile(card_manager: CardManager) -> void:
 
 # ---------- 工具 ----------
 func _add_no_label(container: VBoxContainer) -> void:
-	var label = Label.new()
-	label.text = "无"
+	var label = _create_label("无")
 	container.add_child(label)
 
 func _clear_container(container: VBoxContainer) -> void:

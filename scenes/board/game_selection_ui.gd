@@ -7,6 +7,9 @@ extends Control
 var _selected_ids: Array[String] = []
 var _max_selection: int = 1
 
+# 预加载字体
+var _font: Font = load("res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf")
+
 func _ready() -> void:
 	hide()
 	GameManager.show_ui_request.connect(_on_show_ui)
@@ -25,7 +28,7 @@ func _on_show_ui() -> void:
 		btn.text = GameManager.GAME_NAMES.get(game_id, game_id.capitalize())
 		btn.toggle_mode = true
 		btn.button_pressed = false
-		btn.set_meta("game_id", game_id)          # ★ 存储原始ID
+		btn.set_meta("game_id", game_id)
 		_setup_option_button(btn)
 		btn.toggled.connect(_on_game_toggled.bind(game_id))
 		button_container.add_child(btn)
@@ -38,11 +41,13 @@ func _setup_option_button(btn: Button) -> void:
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# 设置字体
+	btn.add_theme_font_override("font", _font)
+	btn.add_theme_font_size_override("font_size", 16)   # 可调整字号
 
 func _on_game_toggled(pressed: bool, game_id: String) -> void:
 	if pressed:
 		if _selected_ids.size() >= _max_selection:
-			# ★ 用metadata匹配，不再依赖按钮文本
 			for child in button_container.get_children():
 				if child is Button and child.button_pressed and child.get_meta("game_id") == game_id:
 					child.set_pressed_no_signal(false)

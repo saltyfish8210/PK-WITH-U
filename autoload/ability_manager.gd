@@ -224,7 +224,7 @@ static func _apply_action_start_effect(ability_id: String, avatar: Avatar, actio
 		"ai":
 			_apply_ai_effect(avatar)
 		"crime":
-			if avatar.player_data.happiness <= 1:
+			if avatar.player_data.happiness <= 3:
 				avatar.player_data.modify_actionpoint(1)
 		"night_cat":
 			if action_name == "midnight":

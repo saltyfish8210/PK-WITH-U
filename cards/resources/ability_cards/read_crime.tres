@@ -7,7 +7,7 @@ script = ExtResource("1_4xvd1")
 card_id = "read_crime"
 card_name = "《罪与罚》"
 card_type = 1
-card_effect = "心中煎熬。 快乐<=1时,每次行动,行动点数+1"
+card_effect = "心中煎熬。 快乐<=3时,每次行动,行动点数+1"
 card_cost = 1
 effects = Array[Dictionary]([{
 "ability_id": "crime",

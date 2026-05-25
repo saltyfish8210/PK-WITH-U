@@ -3,6 +3,9 @@ extends Control
 @export var game_list: VBoxContainer
 @export var facility_list: VBoxContainer
 
+# 预加载字体资源
+var _font: Font = load("res://assets/fonts/LxgwWenkai/LXGWWenKai-Light.ttf")
+
 # ---------- 设施描述 ----------
 const FACILITY_DESCRIPTIONS = {
 	"library": "自学，共同学习，冥想和大量拥挤",
@@ -35,8 +38,7 @@ func refresh() -> void:
 	for fac_id in FacilityManager.FACILITY_IDS:
 		var name = FacilityManager.FACILITY_NAMES.get(fac_id, fac_id)
 		var desc = FACILITY_DESCRIPTIONS.get(fac_id, "")
-		var label = Label.new()
-		label.text = "%s：%s" % [name, desc]
+		var label = _create_label("%s：%s" % [name, desc])
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		facility_list.add_child(label)
 
@@ -44,10 +46,16 @@ func refresh() -> void:
 	for game_id in GameManager.GAME_IDS:
 		var name = GameManager.GAME_NAMES.get(game_id, game_id)
 		var desc = GAME_DESCRIPTIONS.get(game_id, "")
-		var label = Label.new()
-		label.text = "%s：%s" % [name, desc]
+		var label = _create_label("%s：%s" % [name, desc])
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		game_list.add_child(label)
+
+# ---------- 工具 ----------
+func _create_label(text: String = "") -> Label:
+	var label = Label.new()
+	label.text = text
+	label.add_theme_font_override("font", _font)
+	return label
 
 func _clear_container(container: VBoxContainer) -> void:
 	for child in container.get_children():
