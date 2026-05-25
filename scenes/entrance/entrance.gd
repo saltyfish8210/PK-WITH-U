@@ -21,8 +21,8 @@ func _on_name_input_text_changed(new_text: String) -> void:
 
 func _on_join_server_button_pressed() -> void:
 	join_server.emit()
-	IdName.local_player_id = multiplayer.get_unique_id()
-	IdName.local_player_name = name_input.text
+	NameId.local_player_id = multiplayer.get_unique_id()
+	NameId.local_player_name = name_input.text
 	disable_join_button()
 	cancel_button.show()
 

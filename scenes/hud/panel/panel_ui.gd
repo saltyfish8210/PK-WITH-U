@@ -1,53 +1,29 @@
 extends Control
 
-# 导出容器
+@export var tutorial_content: ScrollContainer
+@export var tutorial_label: RichTextLabel
+@export var player_info_content: ScrollContainer
 @export var game_list: VBoxContainer
 @export var ability_list: VBoxContainer
 @export var status_list: VBoxContainer
 @export var event_list: VBoxContainer
-@export var draw_pile_list: VBoxContainer  
+@export var draw_pile_list: VBoxContainer
+@export var confirm_button: Button
 
-# ---------- 名称映射（保持不变） ----------
 const ABILITY_NAMES = {
-	"early_bird": "早鸟",
-	"night_cat": "夜猫",
-	"guitar": "吉他",
-	"dragonborn": "龙裔",
-	"ai": "人工智能",
-	"portal": "传送门",
-	"healthy_body": "健康身体",
-	"untouchable": "触不可及",
-	"aftersun": "晒后假日",
-	"moon_box": "月光宝盒",
-	"crime": "罪与罚",
-	"solitude": "百年孤独",
-	"run_talk": "当我谈跑步时我谈些什么",
-	"grind_king": "卷王",
-	"gamer": "玩家",
-	"master": "大师",
-	"divine_berry": "神莓术",
-	"wild_transformation": "野性变形：熊",
-	"bear_wisdom": "熊的智慧",
-	"conqueror": "征服者",
-	"truth": "世界的真相",
-	"farewell_single": "告别单身",
-	"bro_bro": "兄弟，兄弟..."
+	"early_bird": "早鸟", "night_cat": "夜猫", "guitar": "吉他", "dragonborn": "龙裔",
+	"ai": "人工智能", "portal": "传送门", "healthy_body": "健康身体", "untouchable": "触不可及",
+	"aftersun": "晒后假日", "moon_box": "月光宝盒", "crime": "罪与罚", "solitude": "百年孤独",
+	"run_talk": "当我谈跑步时我谈些什么", "grind_king": "卷王", "gamer": "玩家", "master": "大师",
+	"divine_berry": "神莓术", "wild_transformation": "野性变形：熊", "bear_wisdom": "熊的智慧",
+	"conqueror": "征服者", "truth": "世界的真相", "farewell_single": "告别单身", "bro_bro": "兄弟，兄弟..."
 }
 
 const STATUS_NAMES = {
-	"stay_up": "熬夜",
-	"early_sleep": "早睡",
-	"defending": "防御",
-	"immune_to_target": "免疫目标",
-	"action_roll_bonus": "行动顺序加成",
-	"short_action_roll_bonus": "行动顺序加成",
-	"walk": "硬走",
-	"chat": "尬聊",
-	"straight": "异性恋",
-	"gay": "同性恋",
-	"study_alone": "已独自学习",
-	"game_alone": "已独自游戏"
-	# 继续添加更多状态...
+	"stay_up": "熬夜", "early_sleep": "早睡", "defending": "防御", "immune_to_target": "免疫目标",
+	"action_roll_bonus": "行动顺序加成", "short_action_roll_bonus": "行动顺序加成",
+	"walk": "硬走", "chat": "尬聊", "straight": "异性恋", "gay": "同性恋",
+	"study_alone": "已独自学习", "game_alone": "已独自游戏"
 }
 
 const ACTION_STATUS = ["walk", "chat", "short_action_roll_bonus"]
@@ -94,18 +70,26 @@ const STATUS_DESCRIPTIONS = {
 }
 
 func _ready() -> void:
+	Bus.hud_show_tutorial.connect(show_tutorial)
+	Bus.hud_toggle_player_info.connect(_on_toggle_player_info)
 	hide()
 
-# 外部调用刷新数据
-func refresh(player_data: PlayerData) -> void:
-	if not player_data: return
-	_fill_games(player_data.played_games)
-	_fill_abilities(player_data.abilities)
-	_fill_statuses(player_data.statuses)
-	_fill_events()
-	_fill_draw_pile(player_data.card_manager)   # 新增
+func show_tutorial() -> void:
+	tutorial_content.visible = true
+	player_info_content.visible = false
+	show()
 
-# ---------- 游戏 ----------
+func show_player_info(avatar: Avatar) -> void:
+	if not avatar: return
+	_fill_games(avatar.played_games)
+	_fill_abilities(avatar.abilities)
+	_fill_statuses(avatar.statuses)
+	_fill_events()
+	_fill_draw_pile(avatar.card_manager)
+	tutorial_content.visible = false
+	player_info_content.visible = true
+	show()
+
 func _fill_games(played_games: Dictionary) -> void:
 	_clear_container(game_list)
 	if played_games.is_empty():
@@ -113,12 +97,11 @@ func _fill_games(played_games: Dictionary) -> void:
 		return
 	for game_id in played_games:
 		var label = Label.new()
-		var name = GameManager.GAME_NAMES.get(game_id, game_id)
+		var game_name = GameManager.GAME_NAMES.get(game_id, game_id)
 		var progress = played_games[game_id]
-		label.text = "%s (进度 %d)" % [name, progress]
+		label.text = "%s (进度 %d)" % [game_name, progress]
 		game_list.add_child(label)
 
-# ---------- 能力 ----------
 func _fill_abilities(abilities: Dictionary) -> void:
 	_clear_container(ability_list)
 	if abilities.is_empty():
@@ -126,84 +109,66 @@ func _fill_abilities(abilities: Dictionary) -> void:
 		return
 	for ability_id in abilities:
 		var label = Label.new()
-		var name = ABILITY_NAMES.get(ability_id, ability_id)
+		var ability_name = ABILITY_NAMES.get(ability_id, ability_id)
 		var remaining = abilities[ability_id]
 		var desc = ABILITY_DESCRIPTIONS.get(ability_id, "")
-		if desc.is_empty():
-			label.text = "%s (剩余 %d)" % [name, remaining]
-		else:
-			label.text = "%s (剩余 %d)： %s" % [name, remaining, desc]
+		label.text = "%s (剩余 %d)" % [ability_name, remaining] if desc.is_empty() else "%s (剩余 %d)： %s" % [name, remaining, desc]
 		ability_list.add_child(label)
 
-# ---------- 状态 ----------
 func _fill_statuses(statuses: Dictionary) -> void:
 	_clear_container(status_list)
-
 	var active = []
 	for status_id in statuses:
 		var turns = statuses[status_id]
 		if turns != 0:
 			active.append({ "id": status_id, "turns": turns })
-
 	if active.is_empty():
 		_add_no_label(status_list)
 		return
-
 	for entry in active:
 		var sid: String = entry["id"]
 		var turns: int = entry["turns"]
 		var label = Label.new()
-		var name = STATUS_NAMES.get(sid, sid)
+		var status_name = STATUS_NAMES.get(sid, sid)
 		var desc = STATUS_DESCRIPTIONS.get(sid, "")
-
 		var base = ""
 		if sid in ACTION_STATUS:
-			base = "%s （该行动后结束）" % name
+			base = "%s （该行动后结束）" % status_name
 		elif sid in ROUND_STATUS:
-			base = "%s （该回合后结束）" % name
+			base = "%s （该回合后结束）" % status_name
 		else:
-			base = "%s (剩余 %d 回合)" % [name, turns]
-
+			base = "%s (剩余 %d 回合)" % [status_name, turns]
 		label.text = base if desc.is_empty() else base + "： " + desc
 		status_list.add_child(label)
 
-# ---------- 事件 ----------
 func _fill_events() -> void:
 	_clear_container(event_list)
 	var events = EventManager.active_duration_events
 	if events.is_empty():
 		_add_no_label(event_list)
 		return
-
 	for act in events:
 		var evt: Dictionary = act["event"]
 		var remaining = act["remaining_turns"]
-		var name = evt.get("name", evt.get("id", "未知事件"))
+		var event_name = evt.get("name", evt.get("id", "未知事件"))
 		var desc = evt.get("description", "")
 		var label = Label.new()
-		if desc.is_empty():
-			label.text = "%s (剩余 %d 回合)" % [name, remaining]
-		else:
-			label.text = "%s (剩余 %d 回合)： %s" % [name, remaining, desc]
+		label.text = "%s (剩余 %d 回合)" % [event_name, remaining]\
+			if desc.is_empty()\
+			else "%s (剩余 %d 回合)： %s" % [name, remaining, desc]
 		event_list.add_child(label)
 
-# ---------- 抽牌堆（新增） ----------
 func _fill_draw_pile(card_manager: CardManager) -> void:
 	_clear_container(draw_pile_list)
 	if not card_manager or not card_manager.visual_draw_pile or card_manager.visual_draw_pile.cards.is_empty():
 		_add_no_label(draw_pile_list)
 		return
-
 	for card in card_manager.visual_draw_pile.cards:
 		var label = Label.new()
 		var res = card.card_data as PKUCardResource
-		if res:
-			label.text = res.card_name
-		else:
-			label.text = "未知卡牌"
+		label.text = res.card_name if res else "未知卡牌"
 		draw_pile_list.add_child(label)
 
-# ---------- 工具 ----------
 func _add_no_label(container: VBoxContainer) -> void:
 	var label = Label.new()
 	label.text = "无"
@@ -212,3 +177,16 @@ func _add_no_label(container: VBoxContainer) -> void:
 func _clear_container(container: VBoxContainer) -> void:
 	for child in container.get_children():
 		child.queue_free()
+
+func _on_toggle_player_info(avatar: Avatar) -> void:
+	if visible and player_info_content.visible:
+		hide()
+	else:
+		show_player_info(avatar)
+
+func _on_confirm_button_pressed() -> void:
+	var was_tutorial = tutorial_content.visible
+	hide()
+	if was_tutorial:
+		Bus.tutorial_finished.emit()
+	Bus.info_panel_closed.emit()

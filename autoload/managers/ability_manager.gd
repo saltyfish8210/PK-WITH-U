@@ -93,27 +93,26 @@ static func get_ability_initial_count(ability_id: String) -> int:
 	return ABILITY_INIT_COUNT.get(ability_id, 1)
 
 
-func changer_player_ability(ability_id: String, data: PlayerData, i: int) -> void:
-	data.abilities[ability_id] = data.abilities.get(ability_id, 0) + i
-	if data.abilities[ability_id] == 0:
-		print("%s get %s" % [data.player_name, ability_id])
+func changer_player_ability(ability_id: String, avatar: Avatar, i: int) -> void:
+	avatar.abilities[ability_id] = avatar.abilities.get(ability_id, 0) + i
+	if avatar.abilities[ability_id] == 0:
+		print("%s get %s" % [avatar.player_name, ability_id])
 	else:
-		print("%s progress %s %d" % [data.player_name, ability_id, data.abilities[ability_id]])
+		print("%s progress %s %d" % [avatar.player_name, ability_id, avatar.abilities[ability_id]])
 	var tm = get_tree().get_first_node_in_group("turn_manager")
 	if tm:
-		tm.player_abilities[IdName.local_player_id] = data.abilities.duplicate()
-		tm.rpc_update_ability.rpc(data.abilities.duplicate())
+		tm.player_abilities[NameId.local_player_id] = avatar.abilities.duplicate()
+		tm.rpc_update_ability.rpc(avatar.abilities.duplicate())
 
 
 # 返回本回合应加入牌库的卡牌 ID
 static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 	var ids: Array[String] = []
-	if not avatar or not avatar.player_data:
+	if not avatar:
 		return ids
 
-	var data = avatar.player_data
-	for ability_id in data.abilities:
-		if data.abilities[ability_id] == 0:
+	for ability_id in avatar.abilities:
+		if avatar.abilities[ability_id] == 0:
 			if ABILITY_EXTRA_CARDS.has(ability_id):
 				var config = ABILITY_EXTRA_CARDS[ability_id]
 				if config is Array:
@@ -136,35 +135,31 @@ static func get_turn_cards_for_player(avatar: Avatar) -> Array[String]:
 # ---------- 回合/行动（本地玩家） ----------
 
 static func on_turn_start(avatar: Avatar, round: int) -> void:
-	if not avatar or not avatar.player_data:
+	if not avatar:
 		return
-	var data = avatar.player_data
-	for ability_id in data.abilities:
-		if data.abilities[ability_id] == 0:
+	for ability_id in avatar.abilities:
+		if avatar.abilities[ability_id] == 0:
 			_apply_turn_start_effect(ability_id, avatar, round)
 
 static func on_turn_end(avatar: Avatar, round: int) -> void:
-	if not avatar or not avatar.player_data:
+	if not avatar:
 		return
-	var data = avatar.player_data
-	for ability_id in data.abilities:
-		if data.abilities[ability_id] == 0:
+	for ability_id in avatar.abilities:
+		if avatar.abilities[ability_id] == 0:
 			_apply_turn_end_effect(ability_id, avatar, round)
 
 static func on_action_start(avatar: Avatar, action_name: String) -> void:
-	if not avatar or not avatar.player_data:
+	if not avatar:
 		return
-	var data = avatar.player_data
-	for ability_id in data.abilities:
-		if data.abilities[ability_id] == 0:
+	for ability_id in avatar.abilities:
+		if avatar.abilities[ability_id] == 0:
 			_apply_action_start_effect(ability_id, avatar, action_name)
 
 static func on_action_end(avatar: Avatar, action_name: String) -> void:
-	if not avatar or not avatar.player_data:
+	if not avatar:
 		return
-	var data = avatar.player_data
-	for ability_id in data.abilities:
-		if data.abilities[ability_id] == 0:
+	for ability_id in avatar.abilities:
+		if avatar.abilities[ability_id] == 0:
 			_apply_action_end_effect(ability_id, avatar, action_name)
 
 
@@ -173,7 +168,7 @@ static func on_action_end(avatar: Avatar, action_name: String) -> void:
 static func _apply_turn_start_effect(ability_id: String, avatar: Avatar, round: int) -> void:
 	match ability_id:
 		"guitar":
-			avatar.player_data.modify_happiness(1)
+			avatar.modify_happiness(1)
 		"portal":
 			var cm = avatar.card_manager
 			if cm:
@@ -192,15 +187,15 @@ static func _apply_turn_end_effect(ability_id: String, avatar: Avatar, round: in
 static func _apply_action_start_effect(ability_id: String, avatar: Avatar, action_name: String) -> void:
 	match ability_id:
 		"healthy_body":
-			avatar.player_data.modify_actionpoint(1)
+			avatar.modify_actionpoint(1)
 		"ai":
 			_apply_ai_effect(avatar)
 		"crime":
-			if avatar.player_data.happiness <= 1:
-				avatar.player_data.modify_actionpoint(1)
+			if avatar.happiness <= 1:
+				avatar.modify_actionpoint(1)
 		"night_cat":
 			if action_name == "midnight":
-				avatar.player_data.modify_actionpoint(1)
+				avatar.modify_actionpoint(1)
 
 static func _apply_action_end_effect(ability_id: String, avatar: Avatar, action_name: String) -> void:
 	# 暂无
@@ -237,4 +232,4 @@ static func _apply_ai_effect(avatar: Avatar) -> void:
 
 # 检查某能力是否激活
 static func is_ability_active(avatar: Avatar, ability_id: String) -> bool:
-	return avatar.player_data.abilities.get(ability_id, -1) == 0
+	return avatar.abilities.get(ability_id, -1) == 0
