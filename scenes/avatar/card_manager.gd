@@ -339,6 +339,7 @@ func _process_next_effect() -> void:
 				_versus()
 			"add_game":
 				data.owned_games.append(eff["game_id"])
+				data.played_games[eff["game_id"]] = GameManager.get_initial_play_count(eff["game_id"])
 			# ---------- 需要交互的效果：暂停执行 ----------
 			"select_cards_to_discard":
 				hand_selection_requested.emit(eff["count"])
