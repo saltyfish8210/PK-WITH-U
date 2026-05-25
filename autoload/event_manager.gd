@@ -45,7 +45,7 @@ var fixed_events: Array[Dictionary] = [
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "running", "count": 1 }
 		],
-		"description": "开启里程，每回合获得1张跑步牌，结束时满足度乘以里程/85"
+		"description": "开启里程计数，每回合获得1张跑步牌，结束时满足度乘以里程/85"
 	},
 	{
 		"id": "guitar_fever",
@@ -56,7 +56,7 @@ var fixed_events: Array[Dictionary] = [
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "guitar_fever", "count": 2 }
 		],
-		"description": "每回合从吉他池中抽取2张牌（大量练吉他，少量啊！练吉他）"
+		"description": "每回合从卡牌池中抽取2张牌（练吉他啊，练吉他）"
 	},
 	{
 		"id": "spring_sale",
@@ -67,7 +67,7 @@ var fixed_events: Array[Dictionary] = [
 		"per_turn_effects": [
 			{ "type": "draw_from_pool", "pool": "spring_sale", "count": 1 }
 		],
-		"description": "本回合向所有玩家的抽牌堆加入1张购买游戏牌"
+		"description": "回合开始时，向所有玩家的抽牌堆随机加入1张购买游戏牌"
 	},
 	{
 		"id": "love_season",
@@ -83,7 +83,7 @@ var fixed_events: Array[Dictionary] = [
 				"duration": 4
 			}
 		],
-		"description": "随机获得异性恋（75%）或同性恋（25%）状态，持续4回合"
+		"description": "进入 春天 状态，持续4回合"
 	}
 ]
 
@@ -151,6 +151,7 @@ func _client_apply_events(events: Array[Dictionary]) -> void:
 
 	for event in events:
 		# 执行立即效果（属性修改等）
+		Events.hint_show_timed.emit("事件%s发生" % event["name"], 2.0)
 		_apply_non_draw_effects(avatar, event.get("effects", []))
 
 		# 若事件有持续时间，加入本地活跃列表

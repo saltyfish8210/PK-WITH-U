@@ -84,7 +84,7 @@ func _ready() -> void:
 			others_avatar[i].modulate.a = 1.0
 			sync_avatar[others[i]] = others_avatar[i]
 
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(1.0).timeout
 
 	FacilityManager.all_players_selected.connect(turn_manager.on_all_facilities_selected)
 	GameManager.all_players_selected.connect(turn_manager.on_all_games_selected)
@@ -394,9 +394,11 @@ func _show_tutorial() -> void:
 
 [font_size=18]1. 游戏流程：[/font_size]
 游戏共 16 个回合，每个回合分为 早、中、晚 3 个行动阶段。
+在游戏开始时，你需要选择你的 初始游戏（限选1个），
+在回合开始时，你需要选择你本回合的设施（限选3个），设施会决定你本回合的牌组
 每个行动阶段，玩家根据随机数决定行动顺序，依序抽牌、打牌。
 [color=#FFD250]点击卡牌[/color]即可选取，再点击 [color=#FFD250]未名湖[/color] 即可打出。
-按下 [color=#87CEEB]Tab[/color] 键可查看 玩家信息。
+按下 [color=#87CEEB]Tab[/color] 键可查看 玩家信息（游戏进度，能力进度，所处状态，所处事件，抽牌堆卡牌）。
 按下 [color=#87CEEB]Space[/color] 键可查看 通用信息（游戏与设施介绍）。
 
 [font_size=18]2. 各项属性：[/font_size]

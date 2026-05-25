@@ -45,6 +45,7 @@ var players: Array = []             # 玩家 peer_id 列表
 var current_round: int = 1
 var current_action_index: int = 0   # 0:早, 1:中, 2:晚, 3:午夜 4:无
 var action_names = ["morning", "afternoon", "evening", "midnight", ""]
+var action_names_ch = ["早晨", "下午", "夜晚", "午夜", ""]
 var current_phase: Phase = Phase.WAITING_TO_START
 var action_order: Array = []        # 本行动阶段玩家顺序
 var active_player_idx: int = -1
@@ -202,7 +203,7 @@ func player_end_action():
 # 行动阶段清理
 func clean_up_action():
 	current_phase = Phase.ACTION_CLEANUP
-	rpc("rpc_debug_msg","%s行动结束" % action_names[current_action_index])
+	rpc("rpc_debug_msg","%s行动结束" % action_names_ch[current_action_index])
 	rpc("rpc_action_phase_cleaned_up")
 	action_phase_ended.emit(action_names[current_action_index])
 	current_action_index += 1
@@ -332,6 +333,8 @@ func rpc_action_phase_cleaned_up():
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_game_ended():
+	phasebg_texture.hide()
+	game_container.hide()
 	# 显示结束界面
 	pass
 
