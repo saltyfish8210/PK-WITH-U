@@ -68,8 +68,8 @@ static func get_cards_for_player(avatar: Avatar) -> Array[String]:
 				pool.append_array(_repeat("crowding", 4))
 				pool.append_array(_repeat("meditation", 2))
 			"canteen":
-				pool.append_array(_repeat("simple_meal", 7))
-				pool.append_array(_repeat("good_meal", 3))
+				pool.append_array(_repeat("simple_meal", 8))
+				pool.append_array(_repeat("good_meal", 2))
 				pool.append_array(_repeat("crowding", 10))
 			"dormitory":
 				pool.append_array(_repeat("stay_up", 1))
