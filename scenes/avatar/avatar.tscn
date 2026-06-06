@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bisowcucn1ytr" path="res://scenes/avatar/avatar.gd" id="1_e5oh2"]
 [ext_resource type="FontFile" uid="uid://lgwlvugrcyqd" path="res://assets/fonts/LxgwWenkai/LXGWWenKai-Regular.ttf" id="1_l64a6"]
-[ext_resource type="Texture2D" uid="uid://cqexvtiwwbbct" path="res://art/头像.png" id="2_kodwf"]
+[ext_resource type="Texture2D" uid="uid://bkaw6djk3423i" path="res://art/头像.png" id="2_kodwf"]
 [ext_resource type="Texture2D" uid="uid://drvm1bqv2w80v" path="res://art/快乐.png" id="4_sr5dw"]
 [ext_resource type="Texture2D" uid="uid://noxdsr80n7dr" path="res://art/知识.png" id="5_trbyi"]
 [ext_resource type="Texture2D" uid="uid://b61pb4r12ysix" path="res://art/行动点数.png" id="6_jnvkr"]
@@ -53,7 +53,7 @@ texture = ExtResource("4_sr5dw")
 [node name="Num" type="Label" parent="Attributes/Happiness" unique_id=493098237]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "3"
+text = "2 / 8"
 
 [node name="Knowledge" type="HBoxContainer" parent="Attributes" unique_id=304180590]
 layout_mode = 2
@@ -65,7 +65,7 @@ texture = ExtResource("5_trbyi")
 [node name="Num" type="Label" parent="Attributes/Knowledge" unique_id=1735558227]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "3"
+text = "2 / 8"
 
 [node name="ActionPoint" type="HBoxContainer" parent="Attributes" unique_id=1063023940]
 layout_mode = 2
@@ -77,7 +77,7 @@ texture = ExtResource("6_jnvkr")
 [node name="Num" type="Label" parent="Attributes/ActionPoint" unique_id=1139296538]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "3"
+text = "3 / 3"
 
 [node name="Money" type="HBoxContainer" parent="Attributes" unique_id=2055070856]
 layout_mode = 2
