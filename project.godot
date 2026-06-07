@@ -48,3 +48,4 @@ enabled=PackedStringArray("res://addons/simple_cards/plugin.cfg", "res://addons/
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
