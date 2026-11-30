@@ -5,3 +5,5 @@ addons
 *.bak
 *.tmp
 *.import
+/Builds/
+/dist/
